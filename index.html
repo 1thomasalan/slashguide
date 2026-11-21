@@ -38,7 +38,7 @@
 <section class="hero hero-solo wrap">
   <div class="hero-l">
     <h1>Type <span class="m red">/</span>. Get it done.</h1>
-    <p class="sub">Copy-ready AI prompts, each with a short slash word to remember it by, plus the real slash commands built into the apps you use. Free, no sign-up.</p>
+    <p class="sub">Start with a shortcut that says what kind of help you want, then add your context. Practical AI shortcuts, plus the real slash commands built into the apps you use. Free, no sign-up.</p>
     <form class="search" id="search" role="search" onsubmit="return false">
       <label class="vh" for="q">Search shortcuts</label>
       <span class="search-slash m" aria-hidden="true">/</span>
@@ -47,6 +47,24 @@
     </form>
     <div class="pills" role="group" aria-label="Filter by app"><button class="pill" type="button" data-sec="all" data-title="All shortcuts" aria-pressed="true">All</button><button class="pill" type="button" data-sec="ai" data-title="AI shortcuts" aria-pressed="false">AI</button><button class="pill" type="button" data-sec="slack" data-title="Slack shortcuts" aria-pressed="false">Slack</button><button class="pill" type="button" data-sec="notion" data-title="Notion shortcuts" aria-pressed="false">Notion</button><button class="pill" type="button" data-sec="discord" data-title="Discord shortcuts" aria-pressed="false">Discord</button><button class="pill" type="button" data-sec="obsidian" data-title="Obsidian shortcuts" aria-pressed="false">Obsidian</button><button class="pill" type="button" data-sec="teams" data-title="Teams shortcuts" aria-pressed="false">Teams</button><button class="pill" type="button" data-sec="copilot" data-title="Copilot shortcuts" aria-pressed="false">Copilot</button><button class="pill" type="button" data-sec="web" data-title="Web shortcuts" aria-pressed="false">Web</button></div>
   </div>
+</section>
+<section class="wrap fx" aria-labelledby="fx-h">
+  <p class="sx-k">The idea is simple</p>
+  <h2 class="sx-h" id="fx-h">Shortcut <em>+</em> context.</h2>
+  <div class="fx-eq" aria-label="Example: /bluf plus your question gives the bottom line up front">
+    <span class="fx-chip m">/bluf</span><span class="fx-op">+</span>
+    <span class="fx-ctx">should we move the launch to Friday?</span><span class="fx-op">=</span>
+    <span class="fx-out">The bottom line, up front.</span>
+  </div>
+  <div class="fx-two">
+    <p><b class="red">The shortcut</b> tells AI what kind of help you want.</p>
+    <p><b>The context</b> tells it what you actually need help with.</p>
+  </div>
+  <ul class="fx-ex">
+    <li><a href="bluf/"><span class="m red">/bluf</span><span class="fx-add">+ your topic or question</span><span class="fx-get">&rarr; Get the bottom line up front.</span></a></li>
+    <li><a href="eli5/"><span class="m red">/eli5</span><span class="fx-add">+ something you want to understand</span><span class="fx-get">&rarr; Get a simple explanation.</span></a></li>
+    <li><a href="devilsadvocate/"><span class="m red">/devilsadvocate</span><span class="fx-add">+ your idea or proposal</span><span class="fx-get">&rarr; Challenge your assumptions.</span></a></li>
+  </ul>
 </section>
 <section class="wrap sx" aria-label="Example: the same request, with and without a shortcut">
   <p class="sx-k">You asked for three bullets</p>
@@ -99,7 +117,8 @@ Message: [paste the text or describe the call; remove any personal info]" aria-l
 <section class="wrap block" id="how" aria-labelledby="how-h">
   <h2 id="how-h">How the AI shortcuts work</h2>
   <ol class="how">
-    <li><b>They're prompts, not commands.</b> No AI app has a built-in /eli5. The slash word is a label you can remember; the words after it tell the AI the job. That's why every page gives you the full prompt.</li>
+    <li><b>Not magic commands. Mental shortcuts.</b> No AI app has a built-in /eli5. The slash word helps you structure your thinking and tells AI what kind of help you want. Your context tells it what you need help with.</li>
+    <li><b>Two ways to use one.</b> Quick: type the shortcut, then your context, like <span class="m">/eli5 how do index funds work?</span> AI usually recognizes the well-known ones, such as /tldr, /eli5 and /bluf. Reliable: copy the full prompt from its page, so any AI gets the same instructions every time.</li>
     <li><b>Fill in the [brackets].</b> The details you add are what make the answer good. Each page lists what to give.</li>
     <li><b>If a menu pops up when you type /,</b> that's the app's own tool list (ChatGPT, Claude, Gemini, Perplexity and Microsoft 365 Copilot do this). Press Esc or tap away and keep typing, or paste the whole prompt in one go.</li>
     <li><b>Photos and files</b> need an app that accepts uploads. Most do, often with limits on free plans. Every page that needs one says so and gives a type-it-in option.</li>

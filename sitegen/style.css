@@ -317,3 +317,19 @@ h2{font-size:28px;letter-spacing:-.025em;line-height:1.2}
 .how b{color:var(--ink)}
 .honest a{color:inherit}
 @media (max-width:560px){.pr{flex-direction:column;gap:10px;font-size:15px}.give li{font-size:15px}}
+
+.fx{padding-top:44px;padding-bottom:8px}
+.fx-eq{display:flex;flex-wrap:wrap;align-items:center;gap:12px 14px;margin-top:26px}
+.fx-chip{background:var(--r);color:#fff;font-size:24px;font-weight:600;border-radius:12px;padding:10px 18px}
+.fx-op{font-size:28px;font-weight:700;color:var(--g)}
+.fx-ctx{border:1.5px solid var(--l);border-radius:12px;padding:10px 18px;font-size:20px;color:var(--ink2)}
+.fx-out{border:3px solid var(--r);border-radius:12px;padding:9px 18px;font-size:20px;font-weight:700}
+.fx-two{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:22px;font-size:18px;color:var(--ink2)}
+.fx-two b{color:var(--ink)}.fx-two b.red{color:var(--r)}
+.fx-ex{margin-top:22px;border-top:1.5px solid var(--l)}
+.fx-ex li{border-bottom:1.5px solid var(--l)}
+.fx-ex a{display:grid;grid-template-columns:190px 1fr auto;gap:16px;align-items:baseline;padding:14px 2px;color:inherit;text-decoration:none}
+.fx-ex .m{font-size:18px;font-weight:600}
+.fx-add{color:var(--g);font-size:17px}.fx-get{font-weight:600;font-size:17px}
+.fx-ex a:hover .fx-get{color:var(--r)}
+@media (max-width:760px){.fx{padding-top:28px}.fx-chip{font-size:20px;padding:8px 14px}.fx-ctx,.fx-out{font-size:17px}.fx-two{grid-template-columns:1fr;gap:6px;font-size:16px}.fx-ex a{grid-template-columns:1fr;gap:2px}}
