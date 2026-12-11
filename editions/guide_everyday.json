@@ -5,10 +5,11 @@
   "entries": [
    {
     "does": "Drafts a clear, polite letter for the purpose you describe.",
-    "prompt": "/letter Write a short, polite letter to [who it's to] about [what you need]. Tone: [friendly / firm / formal]. Keep it under 200 words, say clearly what I am asking for and by when, and end with a polite sign-off. If you need a detail like a name or date, leave a [blank] for me to fill in.",
-    "example": "/letter Write a short, polite letter to my landlord about fixing the dripping kitchen tap. Tone: friendly but firm. Keep it under 200 words, say clearly what I am asking for and by when, and end with a polite sign-off. If you need a detail like a name or date, leave a [blank] for me to fill in.",
+    "prompt": "/letter Today is [date]. Write a short, polite letter to [who it's to] about [what you need]. Tone: [friendly / firm / formal]. Keep it under 200 words, say clearly what I am asking for and by when, and end with a polite sign-off. Use only the facts I give you. If you need a detail like a name or date, leave a [blank] for me to fill in.",
+    "example": "/letter Today is Monday, March 2, 2026. Write a short, polite letter to my landlord about fixing the dripping kitchen tap. Tone: friendly but firm. Keep it under 200 words, say clearly what I am asking for and by when, and end with a polite sign-off. Use only the facts I give you. If you need a detail like a name or date, leave a [blank] for me to fill in.",
     "asks_ai": "You ask the AI to write a ready-to-send letter. You get a short draft with blanks for any details it doesn't know.",
     "give": [
+     "Today's date",
      "Who the letter is to",
      "What you want them to do",
      "The tone you want",
@@ -22,8 +23,8 @@
    },
    {
     "does": "Drafts a reply to a message you paste in.",
-    "prompt": "/reply Here is a message I received: [paste the message]. Write a reply that says [what you want to say back]. Match the tone of the original, keep it about the same length or shorter, and give me just the reply, ready to send.",
-    "example": "/reply Here is a message I received: \"Hi! We'd love to have you over for lunch on Saturday. Can you come around noon?\" Write a reply that says yes to Saturday, but we can only stay until 3. Match the tone of the original, keep it about the same length or shorter, and give me just the reply, ready to send.",
+    "prompt": "/reply Here is a message I received: [paste the message]. The sender is my [relationship, for example friend or landlord]. Write a reply that says [what you want to say back]. Match the tone of the original, keep it about the same length or shorter, and give me just the reply, ready to send.",
+    "example": "/reply Here is a message I received: \"Hi! We'd love to have you over for lunch on Saturday. Can you come around noon?\" The sender is my neighbor. Write a reply that says yes to Saturday, but we can only stay until 3. Match the tone of the original, keep it about the same length or shorter, and give me just the reply, ready to send.",
     "asks_ai": "You ask the AI to answer a message for you. You get one ready-to-send reply.",
     "give": [
      "The full message you received",
@@ -87,8 +88,8 @@
    },
    {
     "does": "Writes an invitation with all the key details for your event.",
-    "prompt": "/invite Write a friendly invitation for [event]. Date and time: [when]. Place: [where]. Guests should bring: [anything, or nothing]. Include how and by when to RSVP: [how]. Keep it short and easy to read, with the details on separate lines.",
-    "example": "/invite Write a friendly invitation for my 60th birthday BBQ. Date and time: Saturday, June 6, 4 pm. Place: our backyard, 12 Oak Lane. Guests should bring: a lawn chair. Include how and by when to RSVP: text me by June 1. Keep it short and easy to read, with the details on separate lines.",
+    "prompt": "/invite Write a friendly invitation for [event]. Date and time: [when]. Place: [where]. Guests should bring: [anything, or nothing]. Include how and by when to RSVP (reply to say if you are coming): [how]. Keep it short and easy to read, with the details on separate lines.",
+    "example": "/invite Write a friendly invitation for my 60th birthday BBQ. Date and time: Saturday, June 6, 4 pm. Place: our backyard, 12 Oak Lane. Guests should bring: a lawn chair. Include how and by when to RSVP (reply to say if you are coming): text me by June 1. Keep it short and easy to read, with the details on separate lines.",
     "asks_ai": "You ask the AI to write an invitation. You get a short message with the date, place and RSVP clearly listed.",
     "give": [
      "What the event is",
@@ -355,8 +356,8 @@
    },
    {
     "does": "Suggests meals from food you already have.",
-    "prompt": "/fridge Here's what I have: [attach a photo of your fridge, or list the items]. Suggest [3] meals for [number] people that I can make in [time] using mostly these items. For each, list anything extra I'd need and short steps. If you can't tell what something is in the photo, ask me.",
-    "example": "/fridge Here's what I have: eggs, half a bag of spinach, cheddar, 2 potatoes, an onion, leftover rice. Suggest 3 meals for 2 people that I can make in under 30 minutes using mostly these items. For each, list anything extra I'd need and short steps. If you can't tell what something is in the photo, ask me.",
+    "prompt": "/fridge Here's what I have: [attach a photo of your fridge, or list the items]. Suggest [3] meals for [number] people that I can make in [time] using mostly these items. For each, list anything extra I'd need and short steps. If you can't tell what something is in my list or photo, ask me.",
+    "example": "/fridge Here's what I have: eggs, half a bag of spinach, cheddar, 2 potatoes, an onion, leftover rice. Suggest 3 meals for 2 people that I can make in under 30 minutes using mostly these items. For each, list anything extra I'd need and short steps. If you can't tell what something is in my list or photo, ask me.",
     "asks_ai": "You ask the AI for meal ideas from what's on hand. You get a few quick options with steps.",
     "give": [
      "What food you have",
@@ -438,8 +439,8 @@
    },
    {
     "does": "Helps you troubleshoot simple home fixes, step by step.",
-    "prompt": "/fixit Help me fix this at home: [describe the problem, and attach a photo if you can]. What I've already tried: [what you tried]. Give me the most likely causes first, then simple numbered steps, the tools or parts I'd need, and safety steps (like turning off water or power). Tell me clearly when I should stop and call a professional.",
-    "example": "/fixit Help me fix this at home: the toilet keeps running after I flush. What I've already tried: jiggling the handle. Give me the most likely causes first, then simple numbered steps, the tools or parts I'd need, and safety steps (like turning off water or power). Tell me clearly when I should stop and call a professional.",
+    "prompt": "/fixit Help me fix this at home: [describe the problem, and attach a photo if you can]. What I've already tried: [what you tried]. Give me the most likely causes first, then simple numbered steps, the tools or parts I'd need, and safety steps (like turning off water or power). Tell me clearly when I should stop and call a professional. Keep it under 400 words.",
+    "example": "/fixit Help me fix this at home: the toilet keeps running after I flush. What I've already tried: jiggling the handle. Give me the most likely causes first, then simple numbered steps, the tools or parts I'd need, and safety steps (like turning off water or power). Tell me clearly when I should stop and call a professional. Keep it under 400 words.",
     "asks_ai": "You ask the AI to help you figure out and fix a small problem. You get likely causes, steps, tools, and when to call a pro.",
     "give": [
      "What's wrong and when it started",
@@ -511,8 +512,8 @@
   "entries": [
    {
     "does": "Drafts a day-by-day trip plan at the pace you set.",
-    "prompt": "/trip Plan a [number]-day trip to [place] for [who's going]. Our pace: [e.g. easy, lots of rest, limited walking]. Interests: [what you enjoy]. Give a day-by-day plan with morning, afternoon and evening, keep travel between stops short, and suggest a rest break each day. Note anything that needs booking ahead.",
-    "example": "/trip Plan a 4-day trip to Chicago for two people in their 60s. Our pace: easy, with limited walking and a rest each afternoon. Interests: architecture, museums, and good local food. Give a day-by-day plan with morning, afternoon and evening, keep travel between stops short, and suggest a rest break each day. Note anything that needs booking ahead.",
+    "prompt": "/trip Plan a [number]-day trip to [place] for [who's going]. Our pace: [e.g. easy, lots of rest, limited walking]. Interests: [what you enjoy]. Give a day-by-day plan with morning, afternoon and evening, keep travel between stops short, and suggest a rest break each day. Note anything that needs booking ahead. Keep it under 600 words.",
+    "example": "/trip Plan a 4-day trip to Chicago for two people in their 60s. Our pace: easy, with limited walking and a rest each afternoon. Interests: architecture, museums, and good local food. Give a day-by-day plan with morning, afternoon and evening, keep travel between stops short, and suggest a rest break each day. Note anything that needs booking ahead. Keep it under 600 words.",
     "asks_ai": "You ask the AI to sketch out your trip day by day. You get a relaxed plan with notes on what to book.",
     "give": [
      "Where and how many days",
@@ -611,8 +612,8 @@
    },
    {
     "does": "Drafts a simple day-by-day plan to ease jet lag.",
-    "prompt": "/jetlag Make a simple plan to help me adjust to jet lag.\nTrip: [from city] to [to city], leaving [date and time], landing [date and local time].\nCover the 2 days before, the flight, and the first 3 days after: when to sleep, nap, seek daylight, eat, and have caffeine.\nKeep it to short bullet points by day. Don't suggest medicines or sleep aids; tell me to ask a doctor or pharmacist about those.",
-    "example": "/jetlag Make a simple plan to help me adjust to jet lag.\nTrip: New York to London, leaving Friday at 7 pm, landing Saturday at 7 am local time.\nCover the 2 days before, the flight, and the first 3 days after: when to sleep, nap, seek daylight, eat, and have caffeine.\nKeep it to short bullet points by day. Don't suggest medicines or sleep aids; tell me to ask a doctor or pharmacist about those.",
+    "prompt": "/jetlag Make a simple plan to help me adjust to jet lag.\nTrip: [from city] to [to city], leaving [date and time], landing [date and local time].\nMy usual bedtime: [time]. Health limits: [any limits, or \"none\"].\nCover the 2 days before, the flight, and the first 3 days after: when to sleep, nap, seek daylight, eat, and have caffeine.\nKeep it to short bullet points by day. Don't suggest medicines or sleep aids; tell me to ask a doctor or pharmacist about those.",
+    "example": "/jetlag Make a simple plan to help me adjust to jet lag.\nTrip: New York to London, leaving Friday at 7 pm, landing Saturday at 7 am local time.\nMy usual bedtime: 11 pm. Health limits: none.\nCover the 2 days before, the flight, and the first 3 days after: when to sleep, nap, seek daylight, eat, and have caffeine.\nKeep it to short bullet points by day. Don't suggest medicines or sleep aids; tell me to ask a doctor or pharmacist about those.",
     "asks_ai": "You ask for a timing plan for sleep, light, meals, and caffeine around your flight. You get a short day-by-day schedule.",
     "give": [
      "Departure and arrival cities",
@@ -628,8 +629,8 @@
    },
    {
     "does": "Gives a rough trip budget by category, plus ways to save.",
-    "prompt": "/travelbudget Give me a rough budget for [length] in [destination] for [number of people], [travel style, e.g. budget, mid-range].\nBreak it into flights, lodging, food, local transport, activities, and extras, with a low and high estimate for each and a total.\nThen list 5 practical ways to save. Say clearly that prices are rough estimates and may be out of date.",
-    "example": "/travelbudget Give me a rough budget for 7 days in Portugal for 2 people, mid-range hotels, flying from Chicago.\nBreak it into flights, lodging, food, local transport, activities, and extras, with a low and high estimate for each and a total.\nThen list 5 practical ways to save. Say clearly that prices are rough estimates and may be out of date.",
+    "prompt": "/travelbudget Give me a rough budget for [length] in [destination] in [month] for [number of people], [travel style, e.g. budget, mid-range], flying from [home city].\nBreak it into flights, lodging, food, local transport, activities, and extras, with a low and high estimate for each and a total.\nThen list 5 practical ways to save. If you can search the web, use current prices. Say clearly that prices are rough estimates and may be out of date.",
+    "example": "/travelbudget Give me a rough budget for 7 days in Portugal in May for 2 people, mid-range hotels, flying from Chicago.\nBreak it into flights, lodging, food, local transport, activities, and extras, with a low and high estimate for each and a total.\nThen list 5 practical ways to save. If you can search the web, use current prices. Say clearly that prices are rough estimates and may be out of date.",
     "asks_ai": "You ask for a cost estimate by category for your trip. You get a low-to-high range per item, a total, and saving tips.",
     "give": [
      "Destination and number of days",
@@ -645,8 +646,8 @@
    },
    {
     "does": "Drafts a day-by-day road trip plan within your daily driving limit.",
-    "prompt": "/roadtrip Plan a road trip from [start] to [end] over [number] days. I want to drive no more than [hours] hours a day.\nGive a day-by-day plan: where to start and stop, rough driving time, one or two things to see, and where to stay overnight (town only).\nKeep each day to 3 or 4 short lines. Flag any day that may run over my limit.",
-    "example": "/roadtrip Plan a road trip from Denver to Yellowstone over 5 days. I want to drive no more than 4 hours a day.\nGive a day-by-day plan: where to start and stop, rough driving time, one or two things to see, and where to stay overnight (town only).\nKeep each day to 3 or 4 short lines. Flag any day that may run over my limit.",
+    "prompt": "/roadtrip Plan a road trip from [start] to [end] over [number] days. I want to drive no more than [hours] hours a day. My interests: [e.g. parks, food, history].\nGive a day-by-day plan: where to start and stop, rough driving time, one or two things to see, and where to stay overnight (town only).\nKeep each day to 3 or 4 short lines. Flag any day that may run over my limit.",
+    "example": "/roadtrip Plan a road trip from Denver to Yellowstone over 5 days. I want to drive no more than 4 hours a day. My interests: national parks and small towns.\nGive a day-by-day plan: where to start and stop, rough driving time, one or two things to see, and where to stay overnight (town only).\nKeep each day to 3 or 4 short lines. Flag any day that may run over my limit.",
     "asks_ai": "You ask for a route split into easy driving days. You get a day-by-day plan with stops and overnight towns.",
     "give": [
      "Start and end points",
@@ -700,8 +701,8 @@
    },
    {
     "does": "Organizes your symptoms and history into a one-page visit summary.",
-    "prompt": "/visitprep Help me organize what to tell my doctor. Here's what's happening: [symptoms, when they started, what makes them better or worse, what I've tried].\nTurn it into a one-page summary with short sections: main concern, timeline, what helps or hurts, medicines I take, and questions I have.\nIf something important is missing, ask me before you write it. Don't diagnose.",
-    "example": "/visitprep Help me organize what to tell my doctor. Here's what's happening: knee pain for 3 weeks, worse on stairs, a little swelling at night, ice helps, I've taken ibuprofen twice.\nTurn it into a one-page summary with short sections: main concern, timeline, what helps or hurts, medicines I take, and questions I have.\nIf something important is missing, ask me before you write it. Don't diagnose.",
+    "prompt": "/visitprep Help me organize what to tell my doctor. Here's what's happening: [symptoms, when they started, what makes them better or worse, what I've tried].\nTurn it into a one-page summary with short sections: main concern, timeline, what helps or hurts, medicines I take, and questions I have.\nWrite the summary now. Where you need a fact, write [need: what], then list up to 3 questions for me at the end. Don't diagnose.",
+    "example": "/visitprep Help me organize what to tell my doctor. Here's what's happening: knee pain for 3 weeks, worse on stairs, a little swelling at night, ice helps, I've taken ibuprofen twice.\nTurn it into a one-page summary with short sections: main concern, timeline, what helps or hurts, medicines I take, and questions I have.\nWrite the summary now. Where you need a fact, write [need: what], then list up to 3 questions for me at the end. Don't diagnose.",
     "asks_ai": "You ask the AI to turn your notes into a tidy summary for your doctor. You get a one-page outline, plus questions if details are missing.",
     "give": [
      "Symptoms and when they started",
@@ -854,8 +855,8 @@
   "entries": [
    {
     "does": "Helps troubleshoot a tech problem with simple, numbered steps.",
-    "prompt": "/techhelp Help me fix a tech problem. Device and model: [device]. Problem: [what happens]. What I've tried: [steps]. What I see on screen: [message].\nGive me numbered steps in plain words, easiest fixes first, and say what I should see after each step. If you need more details, ask me first.",
-    "example": "/techhelp Help me fix a tech problem. Device and model: iPhone 14. Problem: it won't charge past 80%. What I've tried: a different cable and restarting. What I see on screen: a message about charging being on hold.\nGive me numbered steps in plain words, easiest fixes first, and say what I should see after each step. If you need more details, ask me first.",
+    "prompt": "/techhelp Help me fix a tech problem. Device and model: [device]. Problem: [what happens]. What I've tried: [steps]. What I see on screen: [message].\nGive me numbered steps in plain words, easiest fixes first, and say what I should see after each step. Give the steps now. Where you need a detail, write [need: what], then list up to 3 questions for me at the end.",
+    "example": "/techhelp Help me fix a tech problem. Device and model: iPhone 14. Problem: it won't charge past 80%. What I've tried: a different cable and restarting. What I see on screen: a message about charging being on hold.\nGive me numbered steps in plain words, easiest fixes first, and say what I should see after each step. Give the steps now. Where you need a detail, write [need: what], then list up to 3 questions for me at the end.",
     "asks_ai": "You ask for help with a device problem. You get numbered fixes, easiest first, or questions if details are missing.",
     "give": [
      "Device and model",
@@ -935,8 +936,8 @@
    },
    {
     "does": "Suggests step-by-step fixes for slow or dropping Wi-Fi.",
-    "prompt": "/wifi Help me fix my Wi-Fi. Problem: [what happens and when]. Router: [brand or provider]. Devices affected: [devices]. Where it's worst: [room].\nGive numbered fixes, easiest and free first, in plain words. Say what each one should change. If you need more details, ask me first.",
-    "example": "/wifi Help me fix my Wi-Fi. Problem: it drops every evening. Router: provider's box in the living room. Devices affected: laptop and TV. Where it's worst: the back bedroom.\nGive numbered fixes, easiest and free first, in plain words. Say what each one should change. If you need more details, ask me first.",
+    "prompt": "/wifi Help me fix my Wi-Fi. Problem: [what happens and when]. Router: [brand or provider]. Devices affected: [devices]. Where it's worst: [room].\nGive numbered fixes, easiest and free first, in plain words. Say what each one should change. Give the fixes now. Where you need a detail, write [need: what], then list up to 3 questions for me at the end.",
+    "example": "/wifi Help me fix my Wi-Fi. Problem: it drops every evening. Router: provider's box in the living room. Devices affected: laptop and TV. Where it's worst: the back bedroom.\nGive numbered fixes, easiest and free first, in plain words. Say what each one should change. Give the fixes now. Where you need a detail, write [need: what], then list up to 3 questions for me at the end.",
     "asks_ai": "You ask for help with Wi-Fi problems. You get numbered fixes, easiest first.",
     "give": [
      "What happens and when",
@@ -984,8 +985,8 @@
    },
    {
     "does": "Helps you compare devices that fit your needs and budget.",
-    "prompt": "/whichbuy Help me choose a [type of device]. I'll use it for [uses]. Budget: [amount]. Must-haves: [features]. Already own: [devices or brand].\nFirst list the 4 or 5 features that matter most for my uses. Then suggest 2 or 3 options in a short table (price range, pros, cons) and say which you'd pick and why. Say if your product info may be out of date.",
-    "example": "/whichbuy Help me choose a tablet. I'll use it for reading and FaceTime with family. Budget: under $400. Must-haves: easy to see screen. Already own: an iPhone.\nFirst list the 4 or 5 features that matter most for my uses. Then suggest 2 or 3 options in a short table (price range, pros, cons) and say which you'd pick and why. Say if your product info may be out of date.",
+    "prompt": "/whichbuy Help me choose a [type of device]. I'll use it for [uses]. Budget: [amount]. Must-haves: [features]. Already own: [devices or brand].\nFirst list the 4 or 5 features that matter most for my uses and what to look for in each. Don't name specific models from memory, because models and prices change often. If you can search the web, look up the latest models and prices on the makers' own websites, suggest 2 or 3 in a short table (price, pros, cons, link) and say which you'd pick and why. If you can't search the web, say so and give me a short checklist to compare models on the makers' websites instead.",
+    "example": "/whichbuy Help me choose a tablet. I'll use it for reading and FaceTime with family. Budget: under $400. Must-haves: easy to see screen. Already own: an iPhone.\nFirst list the 4 or 5 features that matter most for my uses and what to look for in each. Don't name specific models from memory, because models and prices change often. If you can search the web, look up the latest models and prices on the makers' own websites, suggest 2 or 3 in a short table (price, pros, cons, link) and say which you'd pick and why. If you can't search the web, say so and give me a short checklist to compare models on the makers' websites instead.",
     "asks_ai": "You ask for help choosing a device. You get key features to look for and a short comparison.",
     "give": [
      "What you'll use it for",
@@ -995,7 +996,7 @@
     ],
     "needs": "Current models and prices work best with an AI that can search the web.",
     "fallback": "No web access? Use the feature list to compare current models in a store or online.",
-    "check": "Check current prices, models, and return policies before buying.",
+    "check": "Check the maker's website for the newest model, and check current prices and return policies before buying.",
     "level": "medium",
     "cmd": "whichbuy"
    },
@@ -1056,8 +1057,8 @@
    },
    {
     "does": "Explains a form field by field so you can fill it in.",
-    "prompt": "/formhelp Explain this form in plain words, field by field: what each box asks for and where I'd usually find that information. If I ask about one box, start there. Don't fill it in for me and don't ask for my ID, Social Security, or account numbers.\nForm: [name of form] [upload a photo, or type the box labels]\nMy question: [question]",
-    "example": "/formhelp Explain this form in plain words, field by field: what each box asks for and where I'd usually find that information. If I ask about one box, start there. Don't fill it in for me and don't ask for my ID, Social Security, or account numbers.\nForm: IRS Form W-4, Employee's Withholding Certificate\nMy question: What goes in Step 3, Claim Dependents?",
+    "prompt": "/formhelp Explain this form in plain words, field by field: what each box asks for and where I'd usually find that information. If I ask about one box, start there. Use the exact wording and amounts on my copy of the form. If you are going from memory instead, say so, because forms change every year. Don't fill it in for me and don't ask for my ID, tax, or account numbers.\nForm: [name and year of form] [upload a photo, or type the box labels]\nMy question: [question]",
+    "example": "/formhelp Explain this form in plain words, field by field: what each box asks for and where I'd usually find that information. If I ask about one box, start there. Use the exact wording and amounts on my copy of the form. If you are going from memory instead, say so, because forms change every year. Don't fill it in for me and don't ask for my ID, tax, or account numbers.\nForm: 2026 Form W-4 from the IRS (the US tax agency), Employee's Withholding Certificate. Step 3 on my copy says: \"(a) Multiply the number of qualifying children under age 17 by $2,200. (b) Multiply the number of other dependents by $500.\"\nMy question: What goes in Step 3, Claim Dependents?",
     "asks_ai": "You ask what each part of a form means. You get a plain explanation of the fields, starting with your question.",
     "give": [
      "The form's name",
@@ -1066,7 +1067,7 @@
     ],
     "needs": "An AI app that accepts photos or files (most do, some only on paid plans).",
     "fallback": "No upload? Type the form's name and the box labels you're unsure about.",
-    "check": "For tax, legal, or government forms, check the official instructions or ask a professional. Cover personal numbers before uploading.",
+    "check": "Forms change every year. For tax, legal, or government forms, check the official instructions or ask a professional. Cover personal numbers before uploading.",
     "level": "simple",
     "cmd": "formhelp"
    },
@@ -1106,10 +1107,11 @@
    },
    {
     "does": "Makes a checklist for a big task, organized by timeline.",
-    "prompt": "/checklist Make a checklist for [task]. My deadline: [date or time left]. Details: [who's involved, anything special].\nGroup tasks by when to do them (for example, weeks before), with checkboxes and short lines. Put the easy-to-forget items in bold or mark them with a star. Ask me first if anything key is missing.",
-    "example": "/checklist Make a checklist for moving house. My deadline: 6 weeks from now. Details: a 2-bedroom apartment, 2 adults and a cat, moving within the same city.\nGroup tasks by when to do them (for example, weeks before), with checkboxes and short lines. Put the easy-to-forget items in bold or mark them with a star. Ask me first if anything key is missing.",
+    "prompt": "/checklist Today is [date]. Make a checklist for [task]. My deadline: [date or time left]. Details: [who's involved, anything special].\nGroup tasks by when to do them (for example, weeks before), with checkboxes and short lines. Put the easy-to-forget items in bold or mark them with a star. Draft it now. Where you need a fact, write [need: what], then list up to 3 questions for me at the end.",
+    "example": "/checklist Today is Monday, March 2, 2026. Make a checklist for moving house. My deadline: moving day is Saturday, April 11, 2026. Details: a 2-bedroom apartment, 2 adults and a cat, moving within the same city.\nGroup tasks by when to do them (for example, weeks before), with checkboxes and short lines. Put the easy-to-forget items in bold or mark them with a star. Draft it now. Where you need a fact, write [need: what], then list up to 3 questions for me at the end.",
     "asks_ai": "You ask for a checklist for a big job. You get tasks grouped by timeline with easy-to-forget items marked.",
     "give": [
+     "Today's date",
      "The task",
      "Your deadline",
      "Who's involved",
@@ -1117,7 +1119,7 @@
     ],
     "needs": "",
     "fallback": "",
-    "check": "",
+    "check": "Adjust the list to your situation, and confirm dates and deadlines with the people or companies involved.",
     "level": "simple",
     "cmd": "checklist"
    },

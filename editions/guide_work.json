@@ -5,10 +5,11 @@
   "entries": [
    {
     "does": "Drafts a clear, ready-to-send work email from your notes.",
-    "prompt": "/email Write a work email to [recipient] asking for [what you need] by [deadline]. Tone: [tone]. Include a clear subject line, keep it under 150 words, and end with the specific ask and date. If the recipient or deadline is missing, ask me before drafting.",
-    "example": "/email Write a work email to our finance team asking for the Q3 budget numbers by Friday. Tone: friendly. Include a clear subject line, keep it under 150 words, and end with the specific ask and date. If the recipient or deadline is missing, ask me before drafting.",
+    "prompt": "/email Today is [date]. Write a work email to [recipient] asking for [what you need] by [deadline]. Tone: [tone]. Include a clear subject line, keep it under 150 words, and end with the specific ask and date. Draft it now. Where you need a fact, write [need: what], then list up to 3 questions for me at the end.",
+    "example": "/email Today is Monday, March 2, 2026. Write a work email to our finance team asking for the third-quarter (Q3) budget numbers by Friday, March 6, 2026. Tone: friendly. Include a clear subject line, keep it under 150 words, and end with the specific ask and date. Draft it now. Where you need a fact, write [need: what], then list up to 3 questions for me at the end.",
     "asks_ai": "Asks the AI to draft one short email with a subject line. You get a ready-to-edit draft.",
     "give": [
+     "Today's date",
      "Who it is to and your relationship",
      "What you need",
      "The deadline",
@@ -22,8 +23,8 @@
    },
    {
     "does": "Drafts a reply to an email you paste in.",
-    "prompt": "/reply Draft a reply to the email below. My answer: [what you want to say]. Tone: [tone]. Keep it under [number] words, respond to every question the sender asked, and give me only the reply text.\n\nEmail:\n[paste the email]",
-    "example": "/reply Draft a reply to the email below. My answer: decline the meeting politely and offer a short written update by Thursday instead. Tone: professional and warm. Keep it under 120 words, respond to every question the sender asked, and give me only the reply text.\n\nEmail:\nHi, can we set up 30 minutes Wednesday to walk through the event numbers? Also, do you have the final headcount yet? Thanks, Dana",
+    "prompt": "/reply Draft a reply to the email below. My answer: [what you want to say]. Tone: [tone]. Keep it under [number] words, respond to every question the sender asked, and give me only the reply text. If I have not told you how to answer a question, write [your answer] there instead of making one up.\n\nEmail:\n[paste the email]",
+    "example": "/reply Draft a reply to the email below. My answer: decline the meeting politely and offer a short written update by Thursday instead. Tone: professional and warm. Keep it under 120 words, respond to every question the sender asked, and give me only the reply text. If I have not told you how to answer a question, write [your answer] there instead of making one up.\n\nEmail:\nHi, can we set up 30 minutes Wednesday to walk through the event numbers? Also, do you have the final headcount yet? Thanks, Dana",
     "asks_ai": "Asks the AI to write your response to a specific email. You get the reply text only.",
     "give": [
      "The original email, pasted in full",
@@ -39,7 +40,7 @@
    {
     "does": "Shortens your draft to a target length, keeping the key points.",
     "prompt": "/tighten Shorten the draft below to under [number] words. Keep every request, date, and number. Cut filler and repetition, keep my tone, and give me only the revised text.\n\nDraft:\n[paste your draft]",
-    "example": "/tighten Shorten the draft below to under 100 words. Keep every request, date, and number. Cut filler and repetition, keep my tone, and give me only the revised text.\n\nDraft:\nHi team, I just wanted to reach out and touch base about the upcoming open house. As you may know, we have been planning this for quite a while now, and I think it is going to be a great event. I wanted to ask if everyone could please send me their volunteer availability by next Wednesday, March 4, so that I can put together the schedule. Also, please remember that the setup starts at 8 a.m. Thanks so much for all your help, I really appreciate it.",
+    "example": "/tighten Shorten the draft below to under 50 words. Keep every request, date, and number. Cut filler and repetition, keep my tone, and give me only the revised text.\n\nDraft:\nHi team, I just wanted to reach out and touch base about the upcoming open house. As you may know, we have been planning this for quite a while now, and I think it is going to be a great event. I wanted to ask if everyone could please send me their volunteer availability by next Wednesday, March 4, so that I can put together the schedule. Also, please remember that the setup starts at 8 a.m. Thanks so much for all your help, I really appreciate it.",
     "asks_ai": "Asks the AI to cut your text down without losing what matters. You get the shorter version only.",
     "give": [
      "Your draft",
@@ -70,10 +71,11 @@
    },
    {
     "does": "Drafts a polite follow-up when you are waiting on someone.",
-    "prompt": "/followup Write a short, polite follow-up email to [person] about [what I asked for], which I requested on [date]. Ask them to send it by [new deadline], offer help if something is blocking them, and keep it under 80 words. No guilt-tripping.",
-    "example": "/followup Write a short, polite follow-up email to our legal contact about the contract draft, which I requested last Tuesday. Ask them to send it by this Friday, offer help if something is blocking them, and keep it under 80 words. No guilt-tripping.",
+    "prompt": "/followup Today is [date]. Write a short, polite follow-up email to [person] about [what I asked for], which I requested on [date]. Ask them to send it by [new deadline], offer help if something is blocking them, and keep it under 80 words. No guilt-tripping.",
+    "example": "/followup Today is Monday, March 2, 2026. Write a short, polite follow-up email to our legal contact about the contract draft, which I requested on Tuesday, February 24, 2026. Ask them to send it by Friday, March 6, 2026, offer help if something is blocking them, and keep it under 80 words. No guilt-tripping.",
     "asks_ai": "Asks the AI to write a short, friendly nudge. You get a ready-to-edit email.",
     "give": [
+     "Today's date",
      "What you asked for",
      "When you asked",
      "The new deadline",
@@ -120,10 +122,11 @@
    },
    {
     "does": "Drafts a calm, factual message raising a problem to leadership.",
-    "prompt": "/escalate Write a short escalation email to [person/role]. Issue: [what happened]. Impact: [effect on cost, schedule, or people]. What I have tried: [steps]. What I need: [decision or help] by [date]. Use a calm, factual tone, lead with the impact, no blame, under 150 words.",
-    "example": "/escalate Write a short escalation email to my division director. Issue: our web vendor missed two delivery deadlines this month. Impact: the site launch on June 1 is at risk. What I have tried: two calls and a written reminder to the vendor. What I need: approval to bring in a backup developer by May 10. Use a calm, factual tone, lead with the impact, no blame, under 150 words.",
+    "prompt": "/escalate Today is [date]. Write a short escalation email to [person/role]. Issue: [what happened]. Impact: [effect on cost, schedule, or people]. What I have tried: [steps]. What I need: [decision or help] by [date]. Use a calm, factual tone, lead with the impact, no blame, under 150 words. Use only the facts I give you.",
+    "example": "/escalate Today is Monday, April 27, 2026. Write a short escalation email to my division director. Issue: our web vendor missed two delivery deadlines this month. Impact: the site launch on Monday, June 1, 2026 is at risk. What I have tried: two calls and a written reminder to the vendor. What I need: approval to bring in a backup developer by May 10, 2026. Use a calm, factual tone, lead with the impact, no blame, under 150 words. Use only the facts I give you.",
     "asks_ai": "Asks the AI to draft a factual escalation that states impact and the help you need. You get a short email.",
     "give": [
+     "Today's date",
      "The issue and its impact",
      "What you already tried",
      "The specific decision or help needed",
@@ -137,8 +140,8 @@
    },
    {
     "does": "Drafts a short email introducing two people to each other.",
-    "prompt": "/intro Write a short email introducing [person A, role] to [person B, role]. Say in one line who each is, why they should talk, and suggest a next step such as a 20-minute call. Friendly, under 100 words, addressed to both.",
-    "example": "/intro Write a short email introducing Maria, our web lead, to Ken, our new IT contractor. Say in one line who each is, why they should talk, and suggest a next step such as a 20-minute call. Friendly, under 100 words, addressed to both.",
+    "prompt": "/intro Write a short email introducing [person A, role] to [person B, role]. Say in one line who each is, why they should talk, and suggest a next step such as a 20-minute call. Friendly, under 100 words, addressed to both. Use only the facts I give you.",
+    "example": "/intro Write a short email introducing Maria, our web lead, to Ken, our new tech support contractor. They should talk about moving our website to a new host. Say in one line who each is, why they should talk, and suggest a next step such as a 20-minute call. Friendly, under 100 words, addressed to both. Use only the facts I give you.",
     "asks_ai": "Asks the AI to write a double introduction email. You get a short draft addressed to both people.",
     "give": [
      "Names and roles of both people",
@@ -154,7 +157,7 @@
    {
     "does": "Sorts pasted subject lines into reply, delegate, or ignore.",
     "prompt": "/inbox Sort the email subject lines below into three groups: Reply (I should answer), Delegate (someone else should handle it), Ignore (no action). Put the most urgent first in each group and add a few words on why. My role: [your role]. If a subject line is unclear, put it under 'Check' instead of guessing.\n\nSubject lines:\n[paste subject lines]",
-    "example": "/inbox Sort the email subject lines below into three groups: Reply (I should answer), Delegate (someone else should handle it), Ignore (no action). Put the most urgent first in each group and add a few words on why. My role: marketing manager.\n\nSubject lines:\nURGENT: Banner proof needs approval today\nReminder: annual training due Nov 30\nNewsletter: Industry news this week\nPrinter jammed on 2nd floor again\nQuestion about holiday event volunteer list\nYour password expires in 5 days",
+    "example": "/inbox Sort the email subject lines below into three groups: Reply (I should answer), Delegate (someone else should handle it), Ignore (no action). Put the most urgent first in each group and add a few words on why. My role: event coordinator. If a subject line is unclear, put it under 'Check' instead of guessing.\n\nSubject lines:\nURGENT: Banner proof needs approval today\nReminder: annual training due Nov 30\nNewsletter: Industry news this week\nPrinter jammed on 2nd floor again\nQuestion about holiday event volunteer list\nYour password expires in 5 days",
     "asks_ai": "Asks the AI to triage subject lines into action groups. You get three sorted lists with short reasons.",
     "give": [
      "Subject lines only",
@@ -192,8 +195,8 @@
    },
    {
     "does": "Helps you prepare talking points and answers for a meeting.",
-    "prompt": "/prep Help me prepare for a meeting with [who] about [topic]. My goal: [what I want to get]. Give me: 1) a one-line opening, 2) three talking points with supporting facts I should bring, 3) the three toughest questions they may ask and short answers, 4) my fallback if they say no. Keep it to one page. Ask me for facts you need rather than inventing them.",
-    "example": "/prep Help me prepare for a meeting with my VP about next year's budget. My goal: approval for one more full-time hire. Give me: 1) a one-line opening, 2) three talking points with supporting facts I should bring, 3) the three toughest questions they may ask and short answers, 4) my fallback if they say no. Keep it to one page. Ask me for facts you need rather than inventing them.",
+    "prompt": "/prep Help me prepare for a meeting with [who] about [topic]. My goal: [what I want to get]. Give me: 1) a one-line opening, 2) three talking points with supporting facts I should bring, 3) the three toughest questions they may ask and short answers, 4) my fallback if they say no. Keep it to one page. Draft the sheet now. Where you need a fact, write [need: what], then list up to 3 questions for me at the end.",
+    "example": "/prep Help me prepare for a meeting with my vice president about next year's budget. My goal: approval for one more full-time hire. Give me: 1) a one-line opening, 2) three talking points with supporting facts I should bring, 3) the three toughest questions they may ask and short answers, 4) my fallback if they say no. Keep it to one page. Draft the sheet now. Where you need a fact, write [need: what], then list up to 3 questions for me at the end.",
     "asks_ai": "Asks the AI for a one-page meeting prep sheet. You get talking points, likely questions with answers, and a fallback.",
     "give": [
      "Who is in the meeting",
@@ -210,7 +213,7 @@
    {
     "does": "Turns rough meeting notes into clean minutes.",
     "prompt": "/minutes Turn my rough notes below into meeting minutes. Format: meeting name, date, attendees; then Decisions; then Action items (owner, task, due date); then a short Discussion summary. Use only what is in my notes, and mark anything unclear as [unclear] instead of guessing.\n\nNotes:\n[paste notes]",
-    "example": "/minutes Turn my rough notes below into meeting minutes. Format: meeting name, date, attendees; then Decisions; then Action items (owner, task, due date); then a short Discussion summary. Use only what is in my notes, and mark anything unclear as [unclear] instead of guessing.\n\nNotes:\nweekly mktg mtg 11/12 - me, Tiara, Collette, Sam. agreed holiday campaign starts dec 1. Collette to draft 5 posts by 11/20. Sam check budget for boosted posts?? Tiara web banner, date tbd. talked about low IG engagement, maybe more video.",
+    "example": "/minutes Turn my rough notes below into meeting minutes. Format: meeting name, date, attendees; then Decisions; then Action items (owner, task, due date); then a short Discussion summary. Use only what is in my notes, and mark anything unclear as [unclear] instead of guessing.\n\nNotes:\nweekly mktg mtg 11/12 - me, Priya, Jordan, Sam. agreed holiday campaign starts dec 1. Jordan to draft 5 posts by 11/20. Sam check budget for boosted posts?? Priya web banner, date tbd. talked about low IG engagement, maybe more video.",
     "asks_ai": "Asks the AI to organize notes into standard minutes without adding anything. You get decisions, action items, and a summary.",
     "give": [
      "Your notes",
@@ -225,10 +228,11 @@
    },
    {
     "does": "Pulls owners, tasks, and due dates from notes into a table.",
-    "prompt": "/actions From the notes below, list every action item as a table with columns: Owner, Task, Due date. Use only what the notes say. If an owner or date is missing, write 'Not set' rather than guessing. Put items with near due dates first.\n\nNotes:\n[paste notes]",
-    "example": "/actions From the notes below, list every action item as a table with columns: Owner, Task, Due date. Use only what the notes say. If an owner or date is missing, write 'Not set' rather than guessing. Put items with near due dates first.\n\nNotes:\nJen will send the vendor list by Monday. Need someone to book the room. Ali updates the budget sheet before the 15th. Revisit signage next week.",
+    "prompt": "/actions Today is [date]. From the notes below, list every action item as a table with columns: Owner, Task, Due date. Use only what the notes say. If an owner or date is missing, write 'Not set' rather than guessing. Put items with near due dates first.\n\nNotes:\n[paste notes]",
+    "example": "/actions Today is Monday, March 2, 2026. From the notes below, list every action item as a table with columns: Owner, Task, Due date. Use only what the notes say. If an owner or date is missing, write 'Not set' rather than guessing. Put items with near due dates first.\n\nNotes:\nJen will send the vendor list by Monday. Need someone to book the room. Ali updates the budget sheet before the 15th. Revisit signage next week.",
     "asks_ai": "Asks the AI to extract tasks from notes. You get a table of owner, task, and due date, with gaps marked.",
     "give": [
+     "Today's date",
      "The notes",
      "Any deadlines not written down",
      "Team member names"
@@ -257,8 +261,8 @@
    },
    {
     "does": "Lists sharp questions to ask in a meeting or demo.",
-    "prompt": "/meetingquestions Give me [number] sharp questions to ask in a [meeting type] about [topic]. My main concerns: [concerns]. Group them by theme, put the most important first, and add one line on what a good answer would sound like. Questions only, no essay.",
-    "example": "/meetingquestions Give me 10 sharp questions to ask in a vendor demo about a new staff scheduling tool. My main concerns: cost after the first year, data security, and how long setup takes. Group them by theme, put the most important first, and add one line on what a good answer would sound like. Questions only, no essay.",
+    "prompt": "/meetingquestions Give me [number] sharp questions to ask in a [meeting type] about [topic]. My main concerns: [concerns]. Group them by theme, put the most important first, and add one line on what a good answer would sound like. Use plain words and explain any technical term. Questions only, no essay.",
+    "example": "/meetingquestions Give me 10 sharp questions to ask in a vendor demo about a new staff scheduling tool. My main concerns: cost after the first year, data security, and how long setup takes. Group them by theme, put the most important first, and add one line on what a good answer would sound like. Use plain words and explain any technical term. Questions only, no essay.",
     "asks_ai": "Asks the AI for a focused list of questions to bring to a meeting. You get grouped questions with what a good answer looks like.",
     "give": [
      "The meeting type and topic",
@@ -274,7 +278,7 @@
    {
     "does": "Formats your update as done, next, and blocked.",
     "prompt": "/standup Turn my notes below into a short standup update with three headings: Done, Next, Blocked. One line per item, plain language, no extra detail. If nothing is blocked, write 'None'.\n\nNotes:\n[your notes]",
-    "example": "/standup Turn my notes below into a short standup update with three headings: Done, Next, Blocked. One line per item, plain language, no extra detail. If nothing is blocked, write 'None'.\n\nNotes:\nfinished the customer survey, starting the summary report, waiting on IT for access to the analytics account",
+    "example": "/standup Turn my notes below into a short standup update with three headings: Done, Next, Blocked. One line per item, plain language, no extra detail. If nothing is blocked, write 'None'.\n\nNotes:\nfinished the customer survey, starting the summary report, waiting on the tech team for access to the analytics account",
     "asks_ai": "Asks the AI to format your work update. You get a three-part Done, Next, Blocked list.",
     "give": [
      "What you finished",
@@ -323,8 +327,8 @@
    },
    {
     "does": "Helps you decide if a meeting is needed or an email would do.",
-    "prompt": "/needmeeting Should this be a meeting or an email/async update? Purpose: [purpose]. Attendees: [number and roles]. Frequency: [how often]. Give me a yes or no with three short reasons. If no, suggest the replacement (format and who does what). If yes, suggest a shorter format.",
-    "example": "/needmeeting Should this be a meeting or an email/async update? Purpose: weekly status updates. Attendees: 12 people, mostly team leads. Frequency: every Monday, 60 minutes. Give me a yes or no with three short reasons. If no, suggest the replacement (format and who does what). If yes, suggest a shorter format.",
+    "prompt": "/needmeeting Should this be a meeting or an email or written update? Purpose: [purpose]. Attendees: [number and roles]. Frequency: [how often]. Give me a yes or no with three short reasons. If no, suggest the replacement (format and who does what). If yes, suggest a shorter format.",
+    "example": "/needmeeting Should this be a meeting or an email or written update? Purpose: weekly status updates. Attendees: 12 people, mostly team leads. Frequency: every Monday, 60 minutes. Give me a yes or no with three short reasons. If no, suggest the replacement (format and who does what). If yes, suggest a shorter format.",
     "asks_ai": "Asks the AI to judge whether a meeting is worth holding. You get a recommendation, reasons, and an alternative.",
     "give": [
      "The meeting purpose",
@@ -362,8 +366,8 @@
    },
    {
     "does": "Pulls the main arguments and evidence from a text.",
-    "prompt": "/keypoints From the text below, list the [number] main points. For each: the point in one line, the evidence or data the text gives, and why it matters for [my purpose]. Use only the text; say 'no evidence given' where that is true.\n\nText:\n[paste text]",
-    "example": "/keypoints From the text below, list the 5 main points. For each: the point in one line, the evidence or data the text gives, and why it matters for a 10-minute team briefing. Use only the text; say 'no evidence given' where that is true.\n\nText:\nEvent attendance across the industry rose 12% in 2025, driven mostly by family events. Survey data from 4,000 attendees shows 61% now find events through social media, up from 44% in 2022. Ticket prices rose 8%, but satisfaction held steady. Organizers who sent text reminders saw 20% fewer no-shows. Smaller venues report staffing shortages as their top concern.",
+    "prompt": "/keypoints From the text below, list the [number] main points. For each: the point in one line, the evidence or data the text gives (write 'no evidence given' if there is none), and one line on why it matters for [my purpose]. Take the points and evidence only from the text.\n\nText:\n[paste text]",
+    "example": "/keypoints From the text below, list the 5 main points. For each: the point in one line, the evidence or data the text gives (write 'no evidence given' if there is none), and one line on why it matters for a 10-minute team briefing. Take the points and evidence only from the text.\n\nText:\nEvent attendance across the industry rose 12% in 2025, driven mostly by family events. Survey data from 4,000 attendees shows 61% now find events through social media, up from 44% in 2022. Ticket prices rose 8%, but satisfaction held steady. Organizers who sent text reminders saw 20% fewer no-shows. Smaller venues report staffing shortages as their top concern.",
     "asks_ai": "Asks the AI to extract the key claims and their support. You get a short list of points with evidence and relevance.",
     "give": [
      "The text",
@@ -394,14 +398,14 @@
    },
    {
     "does": "Explains a topic in terms a specific audience understands.",
-    "prompt": "/explainto Explain [topic] to [audience]. Assume they know [what they already know]. Use plain words, one everyday example, and no jargon unless you define it. Keep it to [length], and end with the 2-3 things they most need to remember.",
-    "example": "/explainto Explain our annual budget process to a new supervisor. Assume they know basic spreadsheets but not our finance terms. Use plain words, one everyday example, and no jargon unless you define it. Keep it to about 200 words, and end with the 2-3 things they most need to remember.",
+    "prompt": "/explainto Explain [topic] to [audience]. Assume they know [what they already know]. Use plain words, one everyday example, and no jargon unless you define it. Keep it to [length], and end with the 2-3 things they most need to remember. Our own steps or rules: [paste or list them, or write none]. If I did not give them, describe a typical process and say clearly that it is a general version that may differ from ours.",
+    "example": "/explainto Explain our annual budget process to a new supervisor. Assume they know basic spreadsheets but not our finance terms. Use plain words, one everyday example, and no jargon unless you define it. Keep it to about 200 words, and end with the 2-3 things they most need to remember. Our own steps or rules: managers send requests by March 15, finance reviews them in April, the director approves in May, and the new budget starts July 1. If I did not give them, describe a typical process and say clearly that it is a general version that may differ from ours.",
     "asks_ai": "Asks the AI to tailor an explanation to one audience. You get a short, plain explanation with key takeaways.",
     "give": [
      "The topic",
      "Who the audience is",
      "What they already know",
-     "Any details specific to your organization"
+     "Your own steps or rules, if any"
     ],
     "needs": "",
     "fallback": "",
@@ -411,8 +415,8 @@
    },
    {
     "does": "Builds a plain-English glossary of terms from a document.",
-    "prompt": "/glossary From the text below, list the technical terms, acronyms, and jargon a newcomer may not know. For each, give a one-line plain-English definition based on how the text uses it. Sort A to Z. If the text does not make a term's meaning clear, say so.\n\nText:\n[paste text]",
-    "example": "/glossary From the text below, list the technical terms, acronyms, and jargon a newcomer may not know. For each, give a one-line plain-English definition based on how the text uses it. Sort A to Z. If the text does not make a term's meaning clear, say so.\n\nText:\nThe CMS will push content via API to the CDN. All assets must meet WCAG 2.1 AA and use SSO for editor access. Staging deploys run nightly.",
+    "prompt": "/glossary From the text below, list the technical terms, acronyms, and jargon a newcomer may not know. For each, give a one-line plain-English definition that fits how the text uses it. Spell out acronyms. Sort A to Z. If the text uses a term but does not explain it, give its usual meaning and add (general meaning) at the end.\n\nText:\n[paste text]",
+    "example": "/glossary From the text below, list the technical terms, acronyms, and jargon a newcomer may not know. For each, give a one-line plain-English definition that fits how the text uses it. Spell out acronyms. Sort A to Z. If the text uses a term but does not explain it, give its usual meaning and add (general meaning) at the end.\n\nText:\nThe CMS will push content via API to the CDN. All assets must meet WCAG 2.1 AA and use SSO for editor access. Staging deploys run nightly.",
     "asks_ai": "Asks the AI to pull out and define jargon from a document. You get an A-to-Z list of terms with plain definitions.",
     "give": [
      "The text",
@@ -427,8 +431,8 @@
    },
    {
     "does": "Points out weak spots in a proposal or argument.",
-    "prompt": "/critique Review the piece below as [reader, e.g. a skeptical CFO]. List the 5 biggest weaknesses: unsupported claims, missing numbers, risks not addressed, and likely objections. For each, quote the passage and suggest a fix. Be direct but fair, and end with the one change that would help most.\n\nText:\n[paste text]",
-    "example": "/critique Review the piece below as a skeptical CFO. List the 5 biggest weaknesses: unsupported claims, missing numbers, risks not addressed, and likely objections. For each, quote the passage and suggest a fix. Be direct but fair, and end with the one change that would help most.\n\nText:\nWe propose launching a member app next spring. It will increase engagement and pay for itself quickly. Development will take about 4 months with our current team.",
+    "prompt": "/critique Review the piece below as [reader, e.g. a skeptical finance director]. List the 5 biggest weaknesses: unsupported claims, missing numbers, risks not addressed, and likely objections. For each, quote the passage and suggest a fix. Be direct but fair, and end with the one change that would help most.\n\nText:\n[paste text]",
+    "example": "/critique Review the piece below as a skeptical finance director. List the 5 biggest weaknesses: unsupported claims, missing numbers, risks not addressed, and likely objections. For each, quote the passage and suggest a fix. Be direct but fair, and end with the one change that would help most.\n\nText:\nWe propose launching a member app next spring. It will increase engagement and pay for itself quickly. Development will take about 4 months with our current team.",
     "asks_ai": "Asks the AI to stress-test your draft from a tough reader's view. You get the main weaknesses with quoted passages and fixes.",
     "give": [
      "The full text",
@@ -475,8 +479,8 @@
    },
    {
     "does": "Suggests what to read to get up to speed on a topic.",
-    "prompt": "/readinglist I have [hours] hours to get up to speed on [topic] for [reason]. Suggest a reading plan in order: what to read first, why, and how long each takes. Prefer well-known, reliable sources and say which type each is (book, report, article, course). Only list sources you are confident exist; if unsure, describe what to search for instead.",
-    "example": "/readinglist I have 3 hours to get up to speed on AI governance basics for a policy meeting. Suggest a reading plan in order: what to read first, why, and how long each takes. Prefer well-known, reliable sources and say which type each is (book, report, article, course). Only list sources you are confident exist; if unsure, describe what to search for instead.",
+    "prompt": "/readinglist I have [hours] hours to get up to speed on [topic] for [reason]. Suggest a reading plan of no more than 6 items, in order: what to read first, why, and how long each takes. Prefer well-known, reliable sources and say which type each is (book, report, article, course). Only list sources you are confident exist; if unsure, describe what to search for instead. Flag anything that may be out of date, and if you can search the web, check that each source is current and give its link. If you can't search the web, say so at the top, and mark any law, policy or rule as 'check it is still in effect'. Keep it under 400 words.",
+    "example": "/readinglist I have 3 hours to get up to speed on AI governance basics for a policy meeting. Suggest a reading plan of no more than 6 items, in order: what to read first, why, and how long each takes. Prefer well-known, reliable sources and say which type each is (book, report, article, course). Only list sources you are confident exist; if unsure, describe what to search for instead. Flag anything that may be out of date, and if you can search the web, check that each source is current and give its link. If you can't search the web, say so at the top, and mark any law, policy or rule as 'check it is still in effect'. Keep it under 400 words.",
     "asks_ai": "Asks the AI for an ordered reading plan that fits your time. You get a short list of sources with reasons and time estimates.",
     "give": [
      "The topic",
@@ -486,14 +490,14 @@
     ],
     "needs": "For the newest sources, an AI app that can search the web.",
     "fallback": "No web search? Ask for topics and search terms, then look them up yourself.",
-    "check": "Confirm each title and link exists before you share the list.",
+    "check": "Confirm each title and link exists, and that any law or policy is still in effect, before you share the list.",
     "level": "medium",
     "cmd": "readinglist"
    },
    {
     "does": "Writes a one-page brief for a busy reader.",
     "prompt": "/briefing Write a one-page brief for [reader] on [topic], using only the notes below. Format: Bottom line (2 sentences), Key facts (3-5 bullets), What it means for us, Recommended action or decision needed. Under 300 words. Mark gaps as [need info].\n\nNotes:\n[paste notes or text]",
-    "example": "/briefing Write a one-page brief for my CEO on the new travel rules, using only the notes below. Format: Bottom line (2 sentences), Key facts (3-5 bullets), What it means for us, Recommended action or decision needed. Under 300 words. Mark gaps as [need info].\n\nNotes:\nNew rules start Jan 1. Requests due 21 days ahead (was 14). Cost estimate required. Exceptions need director sign-off. Last year 30% of our trips were booked under 21 days.",
+    "example": "/briefing Write a one-page brief for our executive director on the new travel rules, using only the notes below. Format: Bottom line (2 sentences), Key facts (3-5 bullets), What it means for us, Recommended action or decision needed. Under 300 words. Mark gaps as [need info].\n\nNotes:\nNew rules start Jan 1. Requests due 21 days ahead (was 14). Cost estimate required. Exceptions need director sign-off. Last year 30% of our trips were booked under 21 days.",
     "asks_ai": "Asks the AI to turn notes into a short decision-ready brief. You get a one-page brief with a bottom line and recommendation.",
     "give": [
      "Your notes or source text",
@@ -564,8 +568,8 @@
    },
    {
     "does": "Helps you investigate possible causes of a problem.",
-    "prompt": "/rootcause Help me investigate why [problem]. What I have seen: [facts and data]. Ask 'why' step by step (the 5 Whys method) to list the most likely causes. For each cause, give the evidence that supports it, what would rule it out, and a quick test or data check to confirm it. Rank them by likelihood. Ask me for missing data rather than guessing.",
-    "example": "/rootcause Help me investigate why event signups dropped 30% this year. What I have seen: we moved signups from a paper form to an online form in March, posted fewer reminders on social media, and two big events changed dates. Ask 'why' step by step (the 5 Whys method) to list the most likely causes. For each cause, give the evidence that supports it, what would rule it out, and a quick test or data check to confirm it. Rank them by likelihood. Ask me for missing data rather than guessing.",
+    "prompt": "/rootcause Help me investigate why [problem]. What I have seen: [facts and data]. Ask 'why' step by step (the 5 Whys method) to list the most likely causes. For each cause, give the evidence that supports it, what would rule it out, and a quick test or data check to confirm it. Rank them by likelihood. Give your best ranking now. Where you need data, write [need: what], then list up to 3 questions for me at the end.",
+    "example": "/rootcause Help me investigate why event signups dropped 30% this year. What I have seen: we moved signups from a paper form to an online form in March, posted fewer reminders on social media, and two big events changed dates. Ask 'why' step by step (the 5 Whys method) to list the most likely causes. For each cause, give the evidence that supports it, what would rule it out, and a quick test or data check to confirm it. Rank them by likelihood. Give your best ranking now. Where you need data, write [need: what], then list up to 3 questions for me at the end.",
     "asks_ai": "Asks the AI to suggest likely causes and how to confirm each. You get a ranked list of possible causes with evidence and tests.",
     "give": [
      "The problem and when it started",
@@ -597,8 +601,8 @@
    },
    {
     "does": "Brainstorms several possible approaches to a problem, within your limits.",
-    "prompt": "/options Give me 6 to 8 different ways to solve this problem: [problem]. My limits: [budget, time, rules, people]. Include at least two less obvious ideas. For each, give one line on how it works and one line on its main risk. Ask me first if my limits are unclear.",
-    "example": "/options Give me 6 to 8 different ways to solve this problem: cut our print costs by 20% without losing reach. My limits: no new staff, must finish by March, posters still required on base. Include at least two less obvious ideas. For each, give one line on how it works and one line on its main risk. Ask me first if my limits are unclear.",
+    "prompt": "/options Give me 6 to 8 different ways to solve this problem: [problem]. My limits: [budget, time, rules, people]. Already tried: [what you tried, or none]. Include at least two less obvious ideas. For each, give one line on how it works and one line on its main risk. Give the list now. Where you need a fact, write [need: what], then list up to 3 questions for me at the end.",
+    "example": "/options Give me 6 to 8 different ways to solve this problem: cut our print costs by 20% without losing reach. My limits: no new staff, must finish by March, printed posters still required at our locations. Already tried: switching to black and white for flyers. Include at least two less obvious ideas. For each, give one line on how it works and one line on its main risk. Give the list now. Where you need a fact, write [need: what], then list up to 3 questions for me at the end.",
     "asks_ai": "You ask for a short list of distinct options to solve a problem. You get each option with how it works and its main risk.",
     "give": [
      "The problem in one sentence",
@@ -613,8 +617,8 @@
    },
    {
     "does": "Scores your options against weighted criteria in a table.",
-    "prompt": "/weigh Compare these options: [option A, option B, option C]. Score each from 1 to 5 on these criteria and weights: [criterion = weight %]. Show a table with the scores, the weighted total for each option, and one line explaining each score. If I did not give weights, ask me for them before scoring. End with which option wins and how close it is.",
-    "example": "/weigh Compare these options: Trello, Asana, Monday.com. Score each from 1 to 5 on these criteria and weights: cost = 40%, ease of use = 35%, support = 25%. Show a table with the scores, the weighted total for each option, and one line explaining each score. If I did not give weights, ask me for them before scoring. End with which option wins and how close it is.",
+    "prompt": "/weigh Compare these options: [option A, option B, option C]. Score each from 1 to 5 on these criteria and weights: [criterion = weight %]. Show a table with the scores, the weighted total for each option, and one line explaining each score. What I know about each option: [prices, features, or none]. Base scores on my facts first. If a score relies on your own general knowledge, say so, and remind me that prices and features may be out of date. If I did not give weights, use equal weights and say so. Where you need a fact, write [need: what], then list up to 3 questions for me at the end. End with which option wins and how close it is.",
+    "example": "/weigh Compare these options: Trello, Asana, Monday.com. Score each from 1 to 5 on these criteria and weights: cost = 40%, ease of use = 35%, support = 25%. Show a table with the scores, the weighted total for each option, and one line explaining each score. What I know about each option: none. Base scores on my facts first. If a score relies on your own general knowledge, say so, and remind me that prices and features may be out of date. If I did not give weights, use equal weights and say so. Where you need a fact, write [need: what], then list up to 3 questions for me at the end. End with which option wins and how close it is.",
     "asks_ai": "You ask the AI to score your options against criteria you choose and weight. You get a table with weighted totals and a short verdict.",
     "give": [
      "The options",
@@ -646,7 +650,7 @@
    {
     "does": "Lists the hidden assumptions in a plan, ranked by risk.",
     "prompt": "/assumptions Read the plan below and list the assumptions it depends on, including ones it never states. Rank them from riskiest to safest. For each, say what happens if it is wrong and one quick way to test it.\nPlan: [paste plan]",
-    "example": "/assumptions Read the plan below and list the assumptions it depends on, including ones it never states. Rank them from riskiest to safest. For each, say what happens if it is wrong and one quick way to test it.\nPlan: Launch the new MCCS app in January. Promote it with posters and two social posts a week. Expect 5,000 downloads in 60 days. Staff will answer support emails within a day.",
+    "example": "/assumptions Read the plan below and list the assumptions it depends on, including ones it never states. Rank them from riskiest to safest. For each, say what happens if it is wrong and one quick way to test it.\nPlan: Launch our new member app in January. Promote it with posters and two social posts a week. Expect 5,000 downloads in 60 days. Staff will answer support emails within a day.",
     "asks_ai": "You ask the AI to surface what your plan takes for granted. You get a ranked list with impact and a quick test for each.",
     "give": [
      "The full plan text",
@@ -684,7 +688,7 @@
    {
     "does": "Writes a spreadsheet formula and explains how it works.",
     "prompt": "/formula Write a formula for [Excel or Google Sheets]. My data: [which columns hold what, and the row range]. I want: [the result]. Give the formula on its own line, then explain each part in plain words, and note any common mistakes.",
-    "example": "/formula Write a formula for Google Sheets. My data: column A has location names, column C has amounts, rows 2 to 500. I want: the total of column C where column A says \"Okinawa\". Give the formula on its own line, then explain each part in plain words, and note any common mistakes.",
+    "example": "/formula Write a formula for Google Sheets. My data: column A has location names, column C has amounts, rows 2 to 500. I want: the total of column C where column A says \"East\". Give the formula on its own line, then explain each part in plain words, and note any common mistakes.",
     "asks_ai": "You ask for a working spreadsheet formula. You get the formula plus a plain explanation.",
     "give": [
      "Excel or Google Sheets",
@@ -732,8 +736,8 @@
    },
    {
     "does": "Gives step-by-step instructions to tidy messy data.",
-    "prompt": "/cleandata Give me step-by-step instructions to clean this data in [Excel or Google Sheets]. The problems: [describe the mess]. Here are a few sample rows with fake values: [sample rows]. For each problem, give the formula or menu steps, in the order I should do them. Remind me to work on a copy.",
-    "example": "/cleandata Give me step-by-step instructions to clean this data in Google Sheets. The problems: names in mixed case, extra spaces, and duplicate rows. Here are a few sample rows with fake values: \"  jANE doe \", \"John SMITH\", \"John SMITH\". For each problem, give the formula or menu steps, in the order I should do them. Remind me to work on a copy.",
+    "prompt": "/cleandata Give me step-by-step instructions to clean this data in [Excel or Google Sheets]. The problems: [describe the mess]. Here are a few sample rows with fake values: [sample rows]. For each problem, give the formula or menu steps, in the order I should do them. Do the space and capital-letter fixes before removing duplicates. Remind me to work on a copy.",
+    "example": "/cleandata Give me step-by-step instructions to clean this data in Google Sheets. The problems: names in mixed case, extra spaces, and duplicate rows. Here are a few sample rows with fake values: \"  jANE doe \", \"John SMITH\", \"John SMITH\". For each problem, give the formula or menu steps, in the order I should do them. Do the space and capital-letter fixes before removing duplicates. Remind me to work on a copy.",
     "asks_ai": "You ask for a cleanup recipe for messy data. You get ordered steps with formulas or menu clicks.",
     "give": [
      "Excel or Google Sheets",
@@ -742,7 +746,7 @@
     ],
     "needs": "",
     "fallback": "",
-    "check": "Use sample rows, not real personal data, and clean a copy of the file first.",
+    "check": "Use sample rows, not real personal data, and clean a copy of the file first. In Google Sheets, Remove duplicates treats rows that differ only in capital letters as the same, but extra spaces make them look different, so use TRIM (and PROPER if you want tidy capitals) before you remove duplicates.",
     "level": "simple",
     "cmd": "cleandata"
    },
@@ -796,8 +800,8 @@
    },
    {
     "does": "Drafts a simple script to automate a repeated spreadsheet task.",
-    "prompt": "/macro Write a simple script for [Excel VBA or Google Sheets Apps Script]. The task I repeat: [steps]. When it should run: [on a button, on edit, daily]. Give the full code with short comments, step-by-step instructions to install and run it, and any permissions it will ask for. Ask me first if anything is unclear.",
-    "example": "/macro Write a simple script for Google Sheets Apps Script. The task I repeat: check column D every morning and email me at my work address a list of rows that say \"Overdue\". When it should run: daily at 8 am. Give the full code with short comments, step-by-step instructions to install and run it, and any permissions it will ask for. Ask me first if anything is unclear.",
+    "prompt": "/macro Write a simple script for [Excel VBA or Google Sheets Apps Script]. The task I repeat: [steps]. When it should run: [on a button, on edit, daily]. Give the full code with short comments, step-by-step instructions to install and run it, and any permissions it will ask for. Write it now. Where you need a detail, write [need: what] in the code or steps, then list up to 3 questions for me at the end.",
+    "example": "/macro Write a simple script for Google Sheets Apps Script. The task I repeat: check column D every morning and email me at my work address a list of rows that say \"Overdue\". When it should run: daily at 8 am. Give the full code with short comments, step-by-step instructions to install and run it, and any permissions it will ask for. Write it now. Where you need a detail, write [need: what] in the code or steps, then list up to 3 questions for me at the end.",
     "asks_ai": "You ask the AI to draft automation code for your spreadsheet. You get commented code plus install and run steps.",
     "give": [
      "Excel VBA or Google Sheets Apps Script",
@@ -867,8 +871,8 @@
    },
    {
     "does": "Drafts slide titles with one key point each.",
-    "prompt": "/slides Draft [number] slides for a presentation on [topic] for [audience]. For each slide give a headline-style title that states the point as a full sentence, and one supporting line underneath. Number the slides. Use only the facts I give you: [key facts or numbers].",
-    "example": "/slides Draft 8 slides for a presentation on quarterly results for the leadership team. For each slide give a headline-style title that states the point as a full sentence, and one supporting line underneath. Number the slides. Use only the facts I give you: revenue up 6%, app downloads 12,000, two events cancelled for weather.",
+    "prompt": "/slides Draft [number] slides for a presentation on [topic] for [audience]. For each slide give a headline-style title that states the point as a full sentence, and one supporting line underneath. Number the slides. Do not repeat a point to fill space. If my facts do not fill every slide, give fewer slides or write [add a fact here]. Use only the facts I give you: [key facts or numbers].",
+    "example": "/slides Draft 8 slides for a presentation on quarterly results for the leadership team. For each slide give a headline-style title that states the point as a full sentence, and one supporting line underneath. Number the slides. Do not repeat a point to fill space. If my facts do not fill every slide, give fewer slides or write [add a fact here]. Use only the facts I give you: revenue up 6%, app downloads 12,000, two events cancelled for weather.",
     "asks_ai": "You ask for a slide-by-slide draft. You get numbered headline titles with one point each.",
     "give": [
      "Slide count",
@@ -916,8 +920,8 @@
    },
    {
     "does": "Writes notes to say alongside each slide, timed to your limit.",
-    "prompt": "/speakernotes Write speaker notes for each slide below. Total time: [minutes]. Tone: [tone]. For each slide give what to say in short spoken sentences, a suggested time, and a transition to the next slide. Keep the total within my time limit.\nSlides: [paste slide titles and key points]",
-    "example": "/speakernotes Write speaker notes for each slide below. Total time: 12 minutes. Tone: conversational. For each slide give what to say in short spoken sentences, a suggested time, and a transition to the next slide. Keep the total within my time limit.\nSlides: 1. Why we're here 2. What changed this year 3. Results 4. What's next 5. Questions",
+    "prompt": "/speakernotes Write speaker notes for each slide below. Total time: [minutes]. Tone: [tone]. For each slide give what to say in short spoken sentences, a suggested time, and a transition to the next slide. Keep the total within my time limit and show the total. Use only the points I give you. Where a slide has no detail, write [add your point here] instead of making up facts.\nSlides: [paste slide titles and key points]",
+    "example": "/speakernotes Write speaker notes for each slide below. Total time: 12 minutes. Tone: conversational. For each slide give what to say in short spoken sentences, a suggested time, and a transition to the next slide. Keep the total within my time limit and show the total. Use only the points I give you. Where a slide has no detail, write [add your point here] instead of making up facts.\nSlides: 1. Why we're here 2. What changed this year 3. Results 4. What's next 5. Questions",
     "asks_ai": "You ask for a spoken script per slide. You get notes, timing, and transitions that fit your time.",
     "give": [
      "Slide titles and points",
@@ -932,8 +936,8 @@
    },
    {
     "does": "Turns how you do a task into a step-by-step procedure.",
-    "prompt": "/sop Turn this into an SOP (standard operating procedure). Task: [task]. How I do it: [your steps in your own words]. Format: purpose, who does it, what you need, numbered steps, and common mistakes. Use plain language a new hire can follow. Ask me about any step that is unclear instead of guessing.",
-    "example": "/sop Turn this into an SOP (standard operating procedure). Task: posting an event to the website. How I do it: get the flyer and details from the program, log into the CMS, create a new event, add the image and text, set the dates, preview, get approval, publish. Format: purpose, who does it, what you need, numbered steps, and common mistakes. Use plain language a new hire can follow. Ask me about any step that is unclear instead of guessing.",
+    "prompt": "/sop Turn this into an SOP (standard operating procedure). Task: [task]. How I do it: [your steps in your own words]. Format: purpose, who does it, what you need, numbered steps, and common mistakes. Use plain language a new hire can follow. Draft it now. Where a step is unclear, write [need: what] instead of guessing, then list up to 3 questions for me at the end.",
+    "example": "/sop Turn this into an SOP (standard operating procedure). Task: posting an event to the website. How I do it: get the flyer and details from the event organizer, log in to the content management system (CMS), create a new event, add the image and text, set the dates, preview, get approval, publish. Format: purpose, who does it, what you need, numbered steps, and common mistakes. Use plain language a new hire can follow. Draft it now. Where a step is unclear, write [need: what] instead of guessing, then list up to 3 questions for me at the end.",
     "asks_ai": "You ask the AI to write a procedure from your steps. You get a formatted SOP and questions on gaps.",
     "give": [
      "Your steps in order",
@@ -948,10 +952,11 @@
    },
    {
     "does": "Drafts a one-page proposal with the decision you need up front.",
-    "prompt": "/proposal Draft a one-page proposal for [decision maker].\nStart with the ask: what I need decided and by when.\nThen: the problem, the proposed solution, cost, benefits, risks, and next steps.\nUse only these facts: [problem, solution, cost, deadline].\nUnder 350 words, short headings, professional tone. Ask me for any missing fact instead of inventing it.",
-    "example": "/proposal Draft a one-page proposal for the facility director.\nStart with the ask: what I need decided and by when.\nThen: the problem, the proposed solution, cost, benefits, risks, and next steps.\nUse only these facts: our signs are outdated and inconsistent; replace them with a standard signage system; cost $12,000; approval needed by June 1.\nUnder 350 words, short headings, professional tone. Ask me for any missing fact instead of inventing it.",
+    "prompt": "/proposal Today is [date]. Draft a one-page proposal for [decision maker].\nStart with the ask: what I need decided and by when.\nThen: the problem, the proposed solution, cost, benefits, risks, and next steps.\nUse only these facts: [problem, solution, cost, deadline].\nUnder 350 words, short headings, professional tone. Draft it now. Where you need a fact, write [need: what], then list up to 3 questions for me at the end.",
+    "example": "/proposal Today is Monday, March 2, 2026. Draft a one-page proposal for the facility director.\nStart with the ask: what I need decided and by when.\nThen: the problem, the proposed solution, cost, benefits, risks, and next steps.\nUse only these facts: our signs are outdated and inconsistent; replace them with a standard signage system; cost $12,000; approval needed by Monday, June 1, 2026.\nUnder 350 words, short headings, professional tone. Draft it now. Where you need a fact, write [need: what], then list up to 3 questions for me at the end.",
     "asks_ai": "You ask for a short proposal that leads with the decision needed. You get a one-page draft built only from your facts.",
     "give": [
+     "Today's date",
      "The decision and deadline",
      "Problem and solution",
      "Cost",
@@ -965,8 +970,8 @@
    },
    {
     "does": "Writes a short professional bio from your facts.",
-    "prompt": "/bio Write a professional bio in [first or third] person, about [number] words, for [where it will appear]. Use only these facts: [role, employer, years of experience, key achievements, education, a personal touch]. Do not add titles or achievements I did not give.",
-    "example": "/bio Write a professional bio in third person, about 80 words, for a conference speaker page. Use only these facts: digital marketing manager, 20 years in marketing and communications, led a mobile app launch, US Marine Corps veteran, enjoys photography. Do not add titles or achievements I did not give.",
+    "prompt": "/bio Write a professional bio for [name] in [first or third] person, up to [number] words, for [where it will appear]. Use only these facts: [role, employer, years of experience, key achievements, education, a personal touch]. Do not add titles or achievements I did not give.",
+    "example": "/bio Write a professional bio for Dana Lee in third person, up to 80 words, for a conference speaker page. Use only these facts: operations manager at a regional hospital, 15 years in healthcare operations, led a patient scheduling system rollout, MBA, coaches youth soccer. Do not add titles or achievements I did not give.",
     "asks_ai": "You ask for a short bio built from your details. You get a ready-to-use paragraph.",
     "give": [
      "Your facts",
@@ -983,7 +988,7 @@
    {
     "does": "Rewrites text without jargon, keeping the meaning.",
     "prompt": "/plainlanguage Rewrite the text below in plain language. Replace jargon and acronyms with everyday words, use short sentences and active voice, and keep every fact and requirement. After the rewrite, list each term you replaced and what you used instead.\nText: [paste text]",
-    "example": "/plainlanguage Rewrite the text below in plain language. Replace jargon and acronyms with everyday words, use short sentences and active voice, and keep every fact and requirement. After the rewrite, list each term you replaced and what you used instead.\nText: Patrons must utilize designated parking areas and ensure vehicles are not left unattended in fire lanes, per installation directives, to facilitate unimpeded ingress and egress.",
+    "example": "/plainlanguage Rewrite the text below in plain language. Replace jargon and acronyms with everyday words, use short sentences and active voice, and keep every fact and requirement. After the rewrite, list each term you replaced and what you used instead.\nText: Patrons must utilize designated parking areas and ensure vehicles are not left unattended in fire lanes, per facility directives, to facilitate unimpeded ingress and egress.",
     "asks_ai": "You ask the AI to remove jargon from text. You get a plain version and a list of terms replaced.",
     "give": [
      "The text",
@@ -1003,10 +1008,11 @@
   "entries": [
    {
     "does": "Helps rank your tasks by impact, urgency, and time available.",
-    "prompt": "/prioritize Rank my tasks for [today or this week]. I have [hours] of focus time. Deadlines: [deadlines]. Rank by impact and urgency, and give one line of reasoning for each. Then say what to do first, what can wait, and what to delegate or drop.\nTasks: [paste list]",
-    "example": "/prioritize Rank my tasks for today. I have 3 focus hours. Deadlines: budget memo due 3 pm, newsletter due Friday. Rank by impact and urgency, and give one line of reasoning for each. Then say what to do first, what can wait, and what to delegate or drop.\nTasks: budget memo, reply to 20 emails, review new signage proofs, update the app banner, plan next week's posts.",
+    "prompt": "/prioritize Today is [date]. Rank my tasks for [today or this week]. I have [hours] of focus time. Deadlines: [deadlines]. Rank by impact and urgency, and give one line of reasoning for each. Then say what to do first, what can wait, and what to delegate or drop.\nTasks: [paste list]",
+    "example": "/prioritize Today is Monday, March 2, 2026. Rank my tasks for today. I have 3 focus hours. Deadlines: budget memo due 3 pm, newsletter due Friday, March 6, 2026. Rank by impact and urgency, and give one line of reasoning for each. Then say what to do first, what can wait, and what to delegate or drop.\nTasks: budget memo, reply to 20 emails, review new signage proofs, update the app banner, plan next week's posts.",
     "asks_ai": "You ask the AI to order your task list. You get a ranked plan with reasons and what to drop.",
     "give": [
+     "Today's date",
      "Your task list",
      "Deadlines",
      "Focus time available",
@@ -1020,12 +1026,14 @@
    },
    {
     "does": "Builds a realistic week plan around your meetings.",
-    "prompt": "/weekplan Build a realistic plan for my week. Projects and tasks: [list with deadlines]. Fixed meetings: [days and times]. My best focus hours: [time]. Put deep work in my best hours, leave 20% buffer, and flag anything that will not fit. Give it as a day-by-day list.",
-    "example": "/weekplan Build a realistic plan for my week. Projects and tasks: annual report draft (due Thursday), app update review, newsletter, event promo plan. Fixed meetings: Mon 1-2, Tue 9-10 and 2-3, Wed 10-11, Thu 1-3, Fri 11-12. My best focus hours: before 10 am. Put deep work in my best hours, leave 20% buffer, and flag anything that will not fit. Give it as a day-by-day list.",
+    "prompt": "/weekplan Today is [date]. Build a realistic plan for my week. Projects and tasks: [list with deadlines]. Fixed meetings: [days and times]. My work hours: [days and times]. My best focus hours: [time]. Put deep work in my best hours, leave 20% buffer, and flag anything that will not fit. Don't assume work hours I did not give you; write [need: work hours] instead. Give it as a day-by-day list.",
+    "example": "/weekplan Today is Monday, March 2, 2026. Build a realistic plan for my week. Projects and tasks: annual report draft (due Thursday, March 5, 2026), app update review, newsletter, event promo plan. Fixed meetings: Mon 1-2, Tue 9-10 and 2-3, Wed 10-11, Thu 1-3, Fri 11-12. My work hours: Monday to Friday, 8 am to 5 pm. My best focus hours: before 10 am. Put deep work in my best hours, leave 20% buffer, and flag anything that will not fit. Don't assume work hours I did not give you; write [need: work hours] instead. Give it as a day-by-day list.",
     "asks_ai": "You ask for a week plan that fits your real calendar. You get a day-by-day schedule and warnings about overload.",
     "give": [
+     "Today's date",
      "Tasks with deadlines",
      "Meeting days and times",
+     "Your work hours",
      "Your best focus hours"
     ],
     "needs": "",
@@ -1036,10 +1044,11 @@
    },
    {
     "does": "Turns a goal into objectives and measurable key results.",
-    "prompt": "/okr Turn my goal into OKRs (Objectives and Key Results: an inspiring objective plus 3 measurable results that show we got there). Goal: [goal]. Time frame: [quarter or dates]. Starting point: [current numbers]. For each key result give a number, a deadline, and how we will measure it. Ask me for the starting numbers if I did not give them.",
-    "example": "/okr Turn my goal into OKRs (Objectives and Key Results: an inspiring objective plus 3 measurable results that show we got there). Goal: grow downloads of our app. Time frame: January to March. Starting point: about 2,000 downloads a month. For each key result give a number, a deadline, and how we will measure it. Ask me for the starting numbers if I did not give them.",
+    "prompt": "/okr Today is [date]. Turn my goal into OKRs (Objectives and Key Results: an inspiring objective plus 3 measurable results that show we got there). Goal: [goal]. Time frame: [quarter or dates]. Starting point: [current numbers]. For each key result give a number, a deadline, and how we will measure it. Draft it now. Where you need a number, write [need: what], then list up to 3 questions for me at the end.",
+    "example": "/okr Today is Monday, December 14, 2026. Turn my goal into OKRs (Objectives and Key Results: an inspiring objective plus 3 measurable results that show we got there). Goal: grow downloads of our app. Time frame: January to March 2027. Starting point: about 2,000 downloads a month. For each key result give a number, a deadline, and how we will measure it. Draft it now. Where you need a number, write [need: what], then list up to 3 questions for me at the end.",
     "asks_ai": "You ask the AI to turn a goal into OKRs. You get an objective and measurable results with targets.",
     "give": [
+     "Today's date",
      "The goal",
      "Time frame",
      "Current numbers"
@@ -1068,10 +1077,11 @@
    },
    {
     "does": "Breaks a big project into small, ordered steps.",
-    "prompt": "/breakdown Break this project into steps: [project]. Deadline: [date or weeks]. Group the steps into phases, and for each step give a rough time estimate and what it depends on. Make the first step something I can start today in under 30 minutes.",
-    "example": "/breakdown Break this project into steps: produce our annual report. Deadline: 6 weeks from now. Group the steps into phases, and for each step give a rough time estimate and what it depends on. Make the first step something I can start today in under 30 minutes.",
+    "prompt": "/breakdown Today is [date]. Break this project into steps: [project]. Deadline: [date or weeks]. Group the steps into phases, and for each step give a rough time estimate and what it depends on. Make the first step something I can start today in under 30 minutes.",
+    "example": "/breakdown Today is Monday, March 2, 2026. Break this project into steps: produce our annual report. Deadline: Friday, April 10, 2026. Group the steps into phases, and for each step give a rough time estimate and what it depends on. Make the first step something I can start today in under 30 minutes.",
     "asks_ai": "You ask the AI to split a project into manageable steps. You get phases, estimates, and an easy first step.",
     "give": [
+     "Today's date",
      "The project",
      "Deadline",
      "Who helps",
@@ -1085,8 +1095,8 @@
    },
    {
     "does": "Builds a dated schedule working backward from your deadline.",
-    "prompt": "/timeline Build a backward timeline from my deadline: [date]. Today is [date]. Major steps: [list]. Work back from the deadline and give a start and finish date for each step, with buffer before the deadline. Show it as a table and flag any step that is already behind.",
-    "example": "/timeline Build a backward timeline from my deadline: November 20 (event day). Today is October 23. Major steps: book venue, design flyer, print, post on social, sell tickets, final headcount. Work back from the deadline and give a start and finish date for each step, with buffer before the deadline. Show it as a table and flag any step that is already behind.",
+    "prompt": "/timeline Build a backward timeline from my deadline: [date]. Today is [date, with the year]. Major steps: [list]. Work back from the deadline and give a start and finish date for each step, with buffer before the deadline. Show it as a table and flag any step that is already behind.",
+    "example": "/timeline Build a backward timeline from my deadline: November 20, 2026 (event day). Today is October 23, 2026. Major steps: book venue, design flyer, print, post on social, sell tickets, final headcount. Work back from the deadline and give a start and finish date for each step, with buffer before the deadline. Show it as a table and flag any step that is already behind.",
     "asks_ai": "You ask for a schedule counted back from a deadline. You get dated steps in a table.",
     "give": [
      "Deadline",
@@ -1102,7 +1112,7 @@
    {
     "does": "Writes a short end-of-day update from your notes.",
     "prompt": "/eod Write my EOD (end-of-day) update for [who]. Done today: [list]. Still in progress: [list]. Blockers or help needed: [list]. Up next: [list]. Format: [number] short bullets, plain and professional.",
-    "example": "/eod Write my EOD (end-of-day) update for my manager. Done today: sent signage proofs, fixed app banner. Still in progress: newsletter draft. Blockers or help needed: waiting on event photos from the program. Up next: finish newsletter tomorrow. Format: 3 short bullets, plain and professional.",
+    "example": "/eod Write my EOD (end-of-day) update for my manager. Done today: sent signage proofs, fixed app banner. Still in progress: newsletter draft. Blockers or help needed: waiting on event photos from the event team. Up next: finish newsletter tomorrow. Format: 3 short bullets, plain and professional.",
     "asks_ai": "You ask the AI to turn your notes into an end-of-day update. You get a few clean bullets.",
     "give": [
      "What you did",
@@ -1118,8 +1128,8 @@
    },
    {
     "does": "Writes a clear hand-off note for a task.",
-    "prompt": "/delegate Write a hand-off note for [person or role]. Task: [task]. Why it matters: [reason]. What done looks like: [result and deadline]. Include: steps or resources, decisions they can make on their own, when to check in, and who to ask for help. Keep it under 200 words and friendly.",
-    "example": "/delegate Write a hand-off note for a new analyst. Task: build the monthly web traffic report. Why it matters: leadership uses it to plan promotions. What done looks like: a 2-page report with charts, sent by the 5th of each month. Include: steps or resources, decisions they can make on their own, when to check in, and who to ask for help. Keep it under 200 words and friendly.",
+    "prompt": "/delegate Write a hand-off note for [person or role]. Task: [task]. Why it matters: [reason]. What done looks like: [result and deadline]. Include: steps or resources, decisions they can make on their own, when to check in, and who to ask for help. Use only the details I give you. Where something is missing, such as a tool, file location, or contact name, write a short placeholder in brackets. Keep it under 200 words and friendly.",
+    "example": "/delegate Write a hand-off note for a new analyst. Task: build the monthly web traffic report. Why it matters: leadership uses it to plan promotions. What done looks like: a 2-page report with charts, sent by the 5th of each month. Include: steps or resources, decisions they can make on their own, when to check in, and who to ask for help. Use only the details I give you. Where something is missing, such as a tool, file location, or contact name, write a short placeholder in brackets. Keep it under 200 words and friendly.",
     "asks_ai": "You ask for a hand-off that sets someone up to succeed. You get a short note with clear expectations.",
     "give": [
      "The task",
@@ -1135,8 +1145,8 @@
    },
    {
     "does": "Helps you take a small first step on a task you're avoiding.",
-    "prompt": "/unstuck I have been putting off [task] for [how long]. I think the reason is [why]. Ask me one or two quick questions if you need to, then give me the smallest first step I can do in 10 minutes, and two more short steps after it. Keep it practical, no pep talk.",
-    "example": "/unstuck I have been putting off a budget memo for a week. I think the reason is I don't know which numbers leadership wants to see. Ask me one or two quick questions if you need to, then give me the smallest first step I can do in 10 minutes, and two more short steps after it. Keep it practical, no pep talk.",
+    "prompt": "/unstuck I have been putting off [task] for [how long]. I think the reason is [why]. Give me the smallest first step I can do in 10 minutes, and two more short steps after it. If a quick question would help, list up to 2 for me at the end. Keep it practical, no pep talk.",
+    "example": "/unstuck I have been putting off a budget memo for a week. I think the reason is I don't know which numbers leadership wants to see. Give me the smallest first step I can do in 10 minutes, and two more short steps after it. If a quick question would help, list up to 2 for me at the end. Keep it practical, no pep talk.",
     "asks_ai": "You ask for help starting a stalled task. You get a tiny first step and a couple of next steps.",
     "give": [
      "The task",

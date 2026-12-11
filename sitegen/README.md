@@ -1,0 +1,4 @@
+# sitegen_lib: Slash Guide library build (preview)
+Run from the project root: `python3 sitegen_lib/build.py`  ->  work/site-lib/ (built in work/.site-lib-building then swapped in; never writes site/).
+Sources: work/research/out_ai_1..4.json (base), work/research/final_prompts.json (overrides prompt fields + scores when present; env SG_FINAL_PROMPTS points elsewhere), out_openai*.json and out_claude_*.json (scores if no final file), out_apps.json (app commands; skips drop + Discord giphy/tableflip/shrug), out_platforms.json (/how-to-use/), work/library-mockup/grill-me/ (SKILL.md, zip), editions/ (PDFs, redirects), work/research/editions_final/ (download page section lists), site/assets (fonts, logos, covers).
+Tested line: only models scoring 4 or 5. QA: work/qa/lib_check.py (links, dashes, names, SEO), lib_func.py (browser checks), lib_shots.py ROUND (screenshots).
