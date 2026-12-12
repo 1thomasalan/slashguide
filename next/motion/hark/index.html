@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Slash Guide motion demo: Hark</title>
+<style>
+@font-face{font-family:Inter;src:url(../fonts/inter-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Inter;src:url(../fonts/inter-600.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:Inter;src:url(../fonts/inter-700.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Mono;src:url(../fonts/mono-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Mono;src:url(../fonts/mono-600.woff2) format("woff2");font-weight:600;font-display:swap}
+:root{--bg:#fff;--ink:#171717;--muted:#555;--surface:#f5f5f3;--rule:#dadad6;--red:#c81018;--ok:#1d6b35;
+--sans:"Helvetica Neue",Helvetica,Inter,Arial,sans-serif;--mono:Mono,ui-monospace,Menlo,Consolas,monospace;
+--ease:cubic-bezier(.23,1,.32,1);--t1:160ms;--t2:600ms;--t3:1100ms}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--sans);font-size:18px;line-height:1.55;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;overflow-wrap:break-word}
+ul{list-style:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px;border-radius:4px}
+svg{flex:none}
+.i{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.i .a,.a{stroke:var(--red)}
+.a[pathLength]{stroke-dasharray:1;stroke-dashoffset:var(--ad,0);transition:stroke-dashoffset 600ms var(--ease) var(--adl,0ms)}
+.ck{stroke-dasharray:1;stroke-dashoffset:var(--cd,0);transition:stroke-dashoffset var(--cdt,0ms) var(--ease) var(--cdl,0ms)}
+.m{font-family:var(--mono)}
+.red{color:var(--red)}
+.wrap{width:min(1120px,calc(100% - 40px));margin-inline:auto}
+h1,h2,h3{line-height:1.12;letter-spacing:-.03em;text-wrap:balance}
+h1{font-size:clamp(40px,5.4vw,64px);letter-spacing:-.05em}
+h2{font-size:clamp(28px,3.2vw,38px)}
+.eyebrow{display:flex;gap:9px;margin-bottom:12px;font-weight:700}
+.eyebrow::before{content:"/";color:var(--red);font:600 24px/1.05 var(--mono)}
+.muted{color:var(--muted)}
+.lede{font-size:19px;color:var(--muted);max-width:38em;margin-top:14px}
+/* header + progress */
+.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule)}
+.top .wrap{display:flex;align-items:center;height:56px;font-weight:700;font-size:20px;letter-spacing:-.03em}
+.top .wrap span{color:var(--red);font:600 26px/1 var(--mono);margin-right:2px}
+.prog{position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:var(--red);transform:scaleX(0);transform-origin:0 50%}
+/* demo captions */
+.cap{display:inline-block;margin:0 0 16px;padding:4px 10px;border:1px dashed var(--rule);border-radius:999px;font:400 14px/1.4 var(--mono);color:var(--muted)}
+section{padding:44px 0;border-bottom:1px solid var(--rule)}
+.card{background:var(--surface);border-radius:14px;padding:16px}
+.paper{background:#fff;border:1px solid var(--rule);border-radius:10px;padding:16px}
+.replay{display:none;align-items:center;gap:8px;min-height:44px;margin-top:10px;font-weight:600;text-decoration:underline;text-underline-offset:4px}
+.anim .replay{display:inline-flex}
+
+/* 1. hero squeeze */
+.hero h1 .red{color:var(--red)}
+.sq{margin-top:28px}
+.sq h3{font-size:18px;display:flex;gap:8px;align-items:center;margin-bottom:6px}
+.sq h3 svg{width:22px;height:22px}
+.v{position:relative;white-space:nowrap}
+.v::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;background:var(--red);transform-origin:0 50%}
+.div{display:flex;align-items:center;gap:12px;margin:12px 0;color:var(--red);font:600 20px/1 var(--mono)}
+.div i{flex:1;height:1px;background:var(--ink);transform-origin:50% 50%}
+.div svg{width:20px;height:20px}
+.ans{border-left:3px solid var(--ink)}
+.ans li{padding-left:16px;position:relative;margin-top:6px}
+.ans li::before{content:"";position:absolute;left:2px;top:.7em;width:6px;height:6px;border-radius:50%;background:var(--ink)}
+.note{display:flex;gap:10px;margin-top:14px;font-size:18px}
+.note svg{width:24px;height:24px;margin-top:2px}
+.anim .sq .div i{transform:scaleX(0)}
+.anim .sq .div b{opacity:0;transform:translateY(-8px)}
+.anim .sq .ans li{clip-path:inset(0 100% 0 0)}
+.anim .sq .v::after{transform:scaleX(0)}
+.anim .sq .note{opacity:0}
+.anim .sq.go .div i{transform:none;transition:transform 500ms var(--ease)}
+.anim .sq.go .div b{opacity:1;transform:none;transition:opacity 400ms var(--ease) 150ms,transform 400ms var(--ease) 150ms}
+.anim .sq.go .ans li{clip-path:inset(0 0 0 0);transition:clip-path 650ms var(--ease) calc(350ms + var(--k)*220ms)}
+.anim .sq.go .v::after{transform:none;transition:transform 450ms var(--ease) calc(1200ms + var(--p)*260ms)}
+.anim .sq.go .note{opacity:1;transition:opacity 500ms var(--ease) 2100ms}
+
+/* 2. fill the blanks */
+.pr{font:400 18px/1.7 var(--mono);margin-top:18px}
+.pr .cmd{color:var(--red);font-weight:600}
+.bl{display:inline;border-radius:3px}
+.bl .b{color:var(--red);text-decoration:underline;text-underline-offset:3px;display:none}
+.bl .f{background:linear-gradient(var(--red),var(--red)) no-repeat 0 100%/100% 2px;padding-bottom:1px}
+.anim .fill:not(.done) .bl .b{display:inline}
+.anim .fill:not(.done) .bl .f{display:none}
+.anim .fill .bl.on .b{display:none}
+.anim .fill .bl.on .f{display:inline;animation:pop 420ms var(--ease) both}
+@keyframes pop{from{opacity:0}to{opacity:1}}
+.give{margin-top:18px;display:grid;gap:4px}
+.give li{display:flex;align-items:center;gap:12px;min-height:44px;border-bottom:1px solid var(--rule)}
+.give svg{width:24px;height:24px;color:var(--ink)}
+.anim .fill .give li{--cd:1;--cdt:380ms;--cdl:120ms}
+.anim .fill .give li.on{--cd:0}
+.seg{display:inline-flex;border:1px solid var(--rule);border-radius:999px;padding:3px;margin-top:16px}
+.seg button{min-height:44px;padding:0 14px;border-radius:999px;font-weight:600;font-size:18px}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+.seg{display:none}.anim .seg{display:inline-flex}
+
+/* 3. check table */
+.chk{position:relative;margin-top:18px}
+.chk table{width:100%;border-collapse:collapse;font:400 18px/1.4 var(--mono)}
+.chk th{font:700 18px/1.3 var(--sans);text-align:left;padding:8px 8px 8px 12px;border-bottom:1px solid var(--ink)}
+.chk td{padding:10px 8px 10px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
+.chk td:last-child{display:flex;gap:8px;align-items:flex-start}
+.chk td svg{width:20px;height:20px;color:var(--ink);margin-top:2px}
+.mark{position:absolute;left:0;top:0;width:3px;height:var(--rh,44px);background:var(--red);border-radius:2px;opacity:0}
+.tally{margin-top:14px;font-weight:600}
+.anim .chk:not(.go) td{--cd:1}
+.anim .chk:not(.go) .tally{opacity:0}
+.anim .chk.go .mark{animation:scan calc(var(--n)*340ms + 200ms) var(--ease) both}
+@keyframes scan{0%{opacity:1;transform:translateY(var(--y0))}92%{opacity:1;transform:translateY(var(--y1))}100%{opacity:0;transform:translateY(var(--y1))}}
+.anim .chk.go tr{--cdt:300ms;--cdl:calc(var(--r)*340ms + 180ms)}
+.anim .chk.go .tally{transition:opacity 400ms var(--ease) calc(var(--n)*340ms + 150ms)}
+
+/* 4. text shortcut */
+.keys{display:flex;align-items:center;gap:10px;margin-top:18px;font:600 20px/1 var(--mono)}
+.key{display:inline-flex;align-items:center;min-height:48px;padding:0 14px;border:1px solid var(--ink);border-radius:8px;box-shadow:0 3px 0 var(--ink);background:#fff}
+.key.r{color:var(--red);border-color:var(--red);box-shadow:0 3px 0 var(--red)}
+.field{margin-top:18px;min-height:56px;border:1px solid var(--ink);border-radius:10px;padding:12px 14px;font:400 18px/1.6 var(--mono);background:#fff}
+.field .typed{color:var(--red);font-weight:600}
+.field .out{display:block;white-space:pre-wrap}
+.field .car{display:none;width:2px;height:1.1em;background:var(--ink);vertical-align:-3px;margin-left:1px}
+.anim .ts .field .out{clip-path:inset(0 0 100% 0)}
+.anim .ts .field .typed{display:inline}
+.anim .ts.state1 .field .car{display:inline-block;animation:blink 1s steps(2) 2}
+@keyframes blink{50%{opacity:0}}
+.anim .ts .key.down{transform:translateY(3px);box-shadow:0 0 0 var(--ink)}
+.anim .ts .key.r.down{box-shadow:0 0 0 var(--red)}
+.anim .ts .key{transition:transform 90ms ease,box-shadow 90ms ease}
+.anim .ts.state2 .field .typed{display:none}
+.anim .ts.state2 .field .out{clip-path:inset(0 0 0 0);transition:clip-path 900ms var(--ease)}
+.ts .typed{display:none}
+.steps{margin-top:16px;font-size:18px}
+.steps b{font-weight:700}
+
+/* 5. topic tiles */
+.count{font-variant-numeric:tabular-nums}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+.tile{display:flex;flex-direction:column;gap:10px;min-height:44px;padding:14px;border:1px solid var(--rule);border-radius:10px;background:#fff;text-decoration:none;color:inherit;transition:transform var(--t1) var(--ease),border-color var(--t1)}
+.tile:hover{border-color:var(--ink);transform:translateY(-2px)}
+.tile svg{width:32px;height:32px}
+.tile b{font-size:18px;line-height:1.25}
+.tile span{font-size:18px;color:var(--muted)}
+.anim .tiles:not(.go) .tile{opacity:0;transform:translateY(14px)}
+.anim .tiles:not(.go) .tile{--ad:1}
+.anim .tiles.go .tile{transition:opacity 500ms var(--ease) calc(var(--k)*70ms),transform 500ms var(--ease) calc(var(--k)*70ms),border-color var(--t1)}
+.anim .tiles .tile{--adl:calc(var(--k)*70ms + 350ms)}
+
+/* 6. prompt card: blanks + copy */
+.pc{border:1px solid var(--rule);border-radius:14px;overflow:hidden;margin-top:18px}
+.pc .hd{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;background:var(--surface)}
+.pc .hd b{font-size:20px}
+.cp{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:8px;background:var(--ink);color:#fff;font-weight:600;font-size:18px}
+.cp svg{width:20px;height:20px}
+.cp .ok{display:none}
+.cp.done .ok{display:block}.cp.done .cpy{display:none}
+.pc .body{padding:16px;font-size:19px;line-height:1.6;white-space:pre-wrap}
+.pc .body .cmd{color:var(--red);font:600 19px var(--mono)}
+.br{color:var(--red);font-weight:700;position:relative;white-space:nowrap}
+.br::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--red);transform-origin:0 50%}
+.anim .pc:not(.go) .br::after{transform:scaleX(0)}
+.anim .pc.go .br::after{transition:transform 500ms var(--ease) calc(var(--k)*300ms + 200ms)}
+.pc .ft{padding:12px 16px;border-top:1px solid var(--rule);font-size:18px;color:var(--muted)}
+
+/* method rail */
+.rail{position:sticky;top:57px;z-index:4;background:var(--bg);border-bottom:1px solid var(--rule)}
+.rail .wrap{position:relative}
+.rail ol{display:grid;grid-template-columns:repeat(3,1fr);list-style:none}
+.rail li{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;font-size:18px;font-weight:600;color:var(--muted);transition:color var(--t1)}
+.rail li b{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;border:1px solid currentColor;font:600 14px/1 var(--mono);transition:background-color var(--t1),color var(--t1),border-color var(--t1)}
+.rail li.on{color:var(--ink)}
+.rail li.on b{background:var(--red);border-color:var(--red);color:#fff}
+.rail li.done b{background:var(--ink);border-color:var(--ink);color:#fff}
+.ind{position:absolute;left:0;bottom:-1px;height:2px;width:calc(100% / 3);background:var(--red);transform:translateX(var(--x,0)) scaleX(var(--sx,0));transform-origin:0 50%}
+.anim .ind{transition:transform 450ms var(--ease)}
+/* reveal */
+.anim .rv:not(.go){opacity:0;transform:translateY(16px)}
+.anim .rv{transition:opacity var(--t2) var(--ease),transform var(--t2) var(--ease)}
+
+@media (min-width:760px){
+ .tiles{grid-template-columns:repeat(4,1fr)}
+ .rail .wrap{width:min(560px,calc(100% - 40px));margin-left:max(20px,calc((100% - 1120px) / 2))}
+ .duo{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><span>/</span>slashguide</div><i class="prog" id="prog" aria-hidden="true"></i></header>
+
+<svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true"><defs>
+<symbol id="s-write" viewBox="0 0 32 32"><path d="M24 15v13H4V5h13M8 23l2-6L23 4a3 3 0 0 1 5 4L15 21zM20 7l5 5"/><path class="a" pathLength="1" d="M8 23l7-2"/></symbol>
+<symbol id="s-explain" viewBox="0 0 32 32"><path d="M5 5h22v17H14l-7 6v-6H5z"/><path class="a" pathLength="1" d="M13 11a3 3 0 1 1 5 2c-2 1-2 2-2 3M16 19h.1"/></symbol>
+<symbol id="s-kitchen" viewBox="0 0 32 32"><path d="M5 12h22v10a5 5 0 0 1-5 5H10a5 5 0 0 1-5-5z"/><path d="M2 15h3M27 15h3M4 9h24M13 9V6h6v3"/><path class="a" pathLength="1" d="M12 20h8"/></symbol>
+<symbol id="s-trip" viewBox="0 0 32 32"><rect x="3" y="9" width="26" height="18" rx="3"/><path d="M11 9V5h10v4M9 9v18M23 9v18M8 27v2M24 27v2"/><path class="a" pathLength="1" d="M13 16h6v4h-6z"/></symbol>
+<symbol id="s-health" viewBox="0 0 32 32"><path d="M12 6H6v23h20V6h-6M11 3h10v6H11z"/><path class="a" pathLength="1" d="M16 14v9M11.5 18.5h9"/></symbol>
+<symbol id="s-tech" viewBox="0 0 32 32"><rect x="3" y="5" width="26" height="18" rx="2"/><path d="M12 23v5M20 23v5M8 28h16"/><path class="a" pathLength="1" d="M12 10l-4 4 4 4M20 10l4 4-4 4"/></symbol>
+<symbol id="s-money" viewBox="0 0 32 32"><path d="M7 3h18v26l-3-2-3 2-3-2-3 2-3-2-3 2z"/><path d="M11 9h10M11 14h10"/><path class="a" pathLength="1" d="M11 20h5M20 20h1"/></symbol>
+<symbol id="s-copy" viewBox="0 0 32 32"><rect x="11" y="11" width="17" height="17" rx="2"/><path d="M21 11V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h5"/></symbol>
+<symbol id="s-check" viewBox="0 0 32 32"><path class="ck" pathLength="1" d="M7 16.5l6 6L25 10"/></symbol>
+<symbol id="s-document" viewBox="0 0 32 32"><path d="M7 3h12l6 6v20H7zM19 3v7h6"/><path d="M11 15h10M11 20h10M11 25h6"/></symbol>
+<symbol id="s-down" viewBox="0 0 32 32"><path d="M16 4v22M9 19l7 7 7-7"/></symbol>
+<symbol id="s-summary" viewBox="0 0 32 32"><rect x="4" y="4" width="24" height="24" rx="3"/><path d="M13 10h10M13 16h10M13 22h7"/><path class="a" d="M9 10h.1M9 16h.1M9 22h.1" stroke-width="3"/></symbol>
+<symbol id="s-lens" viewBox="0 0 32 32"><circle cx="13" cy="13" r="9"/><path class="a" d="M20 20l8 8"/></symbol>
+</defs></svg>
+
+<main>
+<!-- 1 -->
+<section class="hero"><div class="wrap duo">
+ <div>
+  <p class="cap">1. Original to answer, then the check</p>
+  <p class="eyebrow">Free prompts for artificial intelligence (AI)</p>
+  <h1>Know what to ask. See what to <span class="red">check.</span></h1>
+  <p class="lede">Copy a prompt. Add your details. Check the answer against what you know.</p>
+  <p class="lede"><span class="m red">/tldr</span> is a label, not a built-in command. The full prompt does the work.</p>
+ </div>
+ <div class="sq card" id="sq">
+  <div class="paper">
+   <h3><svg class="i"><use href="#s-document"/></svg>Original text</h3>
+   <p>Starting <span class="v" style="--p:0">January 1</span>, all travel requests must be submitted <span class="v" style="--p:1">21 days</span> before departure instead of <span class="v" style="--p:2">14</span>.</p>
+  </div>
+  <div class="div" aria-hidden="true"><i></i><b>/tldr</b><svg class="i"><use href="#s-down"/></svg><i></i></div>
+  <div class="paper ans">
+   <h3><svg class="i"><use href="#s-summary"/></svg>Answer excerpt from one of our tests</h3>
+   <ul>
+    <li style="--k:0"><b>New lead time:</b> Starting <span class="v" style="--p:0">January 1</span>, travel requests must be submitted <span class="v" style="--p:1">21 days</span> before departure (up from <span class="v" style="--p:2">14</span>).</li>
+    <li style="--k:1"><b>Cost estimate required:</b> Every request must include a cost estimate from the travel office.</li>
+   </ul>
+  </div>
+  <p class="note"><svg class="i"><use href="#s-lens"/></svg>Summaries can drop details; check the original for dates and numbers.</p>
+  <button class="replay" type="button" data-replay="sq">Play again</button>
+ </div>
+</div></section>
+
+<nav class="rail" id="rail" aria-label="The method"><div class="wrap"><ol>
+<li data-s="1"><b>1</b> Copy</li><li data-s="2"><b>2</b> Add</li><li data-s="3"><b>3</b> Check</li></ol><i class="ind" id="ind" aria-hidden="true"></i></div></nav>
+<div class="wrap" style="padding-top:16px"><p class="cap">2. The method bar follows you</p></div>
+<!-- 6 -->
+<section data-step="1"><div class="wrap">
+ <p class="cap">3. Blanks underline, copy confirms</p>
+ <p class="eyebrow">/tldr</p>
+ <h2>What is the prompt?</h2>
+ <div class="pc" id="pc">
+  <div class="hd"><b>Full prompt</b><button class="cp" id="cp" type="button"><svg class="i cpy"><use href="#s-copy"/></svg><svg class="i ok"><use href="#s-check"/></svg><span id="cpl">Copy prompt</span></button></div>
+  <div class="body" id="ptext"><span class="cmd">/tldr</span> Give me a TL;DR (too long; didn't read) of the text below: <span class="br" style="--k:0">[number]</span> bullets with the main points, then one line on what I should do, if anything. Use only what the text says.
+
+Text:
+<span class="br" style="--k:1">[paste text]</span></div>
+  <p class="ft">Paste it, then fill in the <span class="br" style="--k:2">[brackets]</span>.</p>
+ </div>
+</div></section>
+<!-- 4 -->
+<section data-step="1"><div class="wrap">
+ <p class="cap">4. Type the label, get the prompt</p>
+ <p class="eyebrow">Text shortcuts</p>
+ <h2>Type less next time.</h2>
+ <p class="lede">Save a prompt as a text replacement on your device. Your device fills it in for you.</p>
+ <div class="ts" id="ts">
+  <div class="keys" aria-hidden="true"><span class="key r" id="k1">/tldr</span><span>+</span><span class="key" id="k2">Space</span></div>
+  <div class="field" aria-label="What appears"><span class="typed" id="typed"></span><i class="car"></i><span class="out">Give me a TL;DR (too long; didn't read) of the text below: [number] bullets with the main points, then one line on what I should do, if anything. Use only what the text says.
+
+Text:
+[paste text]</span></div>
+  <p class="steps"><b>iPhone:</b> Settings › General › Keyboard › Text Replacement › +.</p>
+  <button class="replay" type="button" data-replay="ts">Play again</button>
+ </div>
+</div></section>
+
+<!-- 2 -->
+<section data-step="2"><div class="wrap">
+ <p class="cap">5. Fill the blanks</p>
+ <p class="eyebrow">The method</p>
+ <h2>A prompt. Your details.</h2>
+ <p class="lede">The <span class="m red">/letter</span> prompt has blanks. Its real example fills them like this.</p>
+ <div class="fill rv" id="fill">
+  <p class="pr"><span class="cmd">/letter</span> Today is <span class="bl" data-i="0"><span class="b">[date]</span><span class="f">Monday, March 2, 2026</span></span>. Write a short, polite letter to <span class="bl" data-i="1"><span class="b">[who it's to]</span><span class="f">my landlord</span></span> about <span class="bl" data-i="2"><span class="b">[what you need]</span><span class="f">fixing the dripping kitchen tap</span></span>. Tone: <span class="bl" data-i="3"><span class="b">[friendly / firm / formal]</span><span class="f">friendly but firm</span></span>. Keep it under 200 words, say clearly what I am asking for and by when, and end with a polite sign-off. Use only the facts I give you.</p>
+  <div class="seg" role="group" aria-label="Show the prompt"><button type="button" data-v="blank" aria-pressed="false">With blanks</button><button type="button" data-v="full" aria-pressed="true">Filled in</button></div>
+  <ul class="give" aria-label="What to give it">
+   <li data-i="0"><svg class="i"><use href="#s-check"/></svg>Today's date</li>
+   <li data-i="1"><svg class="i"><use href="#s-check"/></svg>Who the letter is to</li>
+   <li data-i="2"><svg class="i"><use href="#s-check"/></svg>What you want them to do</li>
+   <li data-i="3"><svg class="i"><use href="#s-check"/></svg>The tone you want</li>
+  </ul>
+ </div>
+</div></section>
+
+<!-- 3 -->
+<section data-step="3"><div class="wrap">
+ <p class="cap">6. The check pass</p>
+ <p class="eyebrow">/tldr</p>
+ <h2>What should I check?</h2>
+ <div class="chk" id="chk" style="--n:4">
+  <i class="mark" id="mark" aria-hidden="true"></i>
+  <table>
+   <thead><tr><th scope="col">In the original</th><th scope="col">In the answer</th></tr></thead>
+   <tbody>
+    <tr style="--r:0"><td>January 1</td><td><svg class="i" aria-hidden="true"><use href="#s-check"/></svg>January 1</td></tr>
+    <tr style="--r:1"><td>21 days</td><td><svg class="i" aria-hidden="true"><use href="#s-check"/></svg>21 days</td></tr>
+    <tr style="--r:2"><td>14</td><td><svg class="i" aria-hidden="true"><use href="#s-check"/></svg>14</td></tr>
+    <tr style="--r:3"><td>5 business days</td><td><svg class="i" aria-hidden="true"><use href="#s-check"/></svg>5 business days</td></tr>
+   </tbody>
+  </table>
+  <p class="tally">All 4 values in the answer match the original.</p>
+  <p class="muted" style="margin-top:6px">Summaries can drop details; check the original for dates and numbers.</p>
+  <button class="replay" type="button" data-replay="chk">Play again</button>
+ </div>
+</div></section>
+
+<!-- 5 -->
+<section><div class="wrap">
+ <p class="cap">7. Tiles arrive, icons ink in</p>
+ <p class="eyebrow"><span><span class="count" data-n="139">139</span> prompts in <span class="count" data-n="14">14</span> topics</span></p>
+ <h2>What do you need help with?</h2>
+ <div class="tiles" id="tiles">
+  <a class="tile" href="#" style="--k:0"><svg class="i"><use href="#s-write"/></svg><b>Write it for me</b><span>10 prompts</span></a>
+  <a class="tile" href="#" style="--k:1"><svg class="i"><use href="#s-explain"/></svg><b>Explain it to me</b><span>10 prompts</span></a>
+  <a class="tile" href="#" style="--k:2"><svg class="i"><use href="#s-kitchen"/></svg><b>Kitchen and home</b><span>10 prompts</span></a>
+  <a class="tile" href="#" style="--k:3"><svg class="i"><use href="#s-trip"/></svg><b>Trips and outings</b><span>10 prompts</span></a>
+  <a class="tile" href="#" style="--k:4"><svg class="i"><use href="#s-health"/></svg><b>Health, with your doctor</b><span>10 prompts</span></a>
+  <a class="tile" href="#" style="--k:5"><svg class="i"><use href="#s-tech"/></svg><b>Tech help</b><span>10 prompts</span></a>
+  <a class="tile" href="#" style="--k:6"><svg class="i"><use href="#s-money"/></svg><b>Money and paperwork</b><span>10 prompts</span></a>
+ </div>
+ <p class="muted" style="margin-top:28px">End of demo. With reduced motion turned on, every part above shows its finished state.</p>
+</div></section>
+</main>
+
+<script>
+(function(){
+ "use strict";
+ var root=document.documentElement;
+ var MOTION=!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)&&("IntersectionObserver" in window);
+ var $=function(id){return document.getElementById(id)};
+
+ // reading progress (fine under reduced motion: it follows the reader, it does not animate on its own)
+ var bar=$("prog");
+ function prog(){var e=document.documentElement,m=e.scrollHeight-e.clientHeight;bar.style.transform="scaleX("+(m>0?Math.min(1,scrollY/m):0)+")"}
+ addEventListener("scroll",prog,{passive:true});addEventListener("resize",prog);prog();
+
+ // copy button works with or without motion
+ var cp=$("cp"),cpl=$("cpl");
+ cp.addEventListener("click",function(){
+  var t=$("ptext").textContent;
+  var done=function(){cp.classList.add("done");cpl.textContent="Copied";setTimeout(function(){cp.classList.remove("done");cpl.textContent="Copy prompt"},2000)};
+  try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,done)}else done()}catch(e){done()}
+ });
+
+
+ // method bar: which step of the method the reader is in (works with or without motion; motion only adds the glide)
+ var rail=$("rail"),ind=$("ind"),steps=[].slice.call(rail.querySelectorAll("li")),secs=[].slice.call(document.querySelectorAll("section[data-step]"));
+ function spy(){var line=innerHeight*0.4,cur=0;secs.forEach(function(sc){if(sc.getBoundingClientRect().top<=line)cur=+sc.getAttribute("data-step")});
+  steps.forEach(function(li,i){li.classList.toggle("on",i+1===cur);li.classList.toggle("done",i+1<cur)});
+  ind.style.setProperty("--sx",cur?1:0);ind.style.setProperty("--x",(cur?cur-1:0)*100+"%")}
+ var tk=0;addEventListener("scroll",function(){if(tk)return;tk=1;requestAnimationFrame(function(){tk=0;spy()})},{passive:true});spy();
+
+ if(!MOTION)return;
+ root.classList.add("anim");
+
+ // 2. fill state set up before first paint
+ var fill=$("fill"),bls=[].slice.call(fill.querySelectorAll(".bl")),gives=[].slice.call(fill.querySelectorAll(".give li")),seg=[].slice.call(fill.querySelectorAll(".seg button")),timers=[];
+ function setFill(n){bls.forEach(function(b,i){b.classList.toggle("on",i<n)});gives.forEach(function(g,i){g.classList.toggle("on",i<n)});
+  seg.forEach(function(s){s.setAttribute("aria-pressed",String((s.getAttribute("data-v")==="full")===(n>=bls.length)))})}
+ function playFill(){timers.forEach(clearTimeout);timers=[];setFill(0);bls.forEach(function(_,i){timers.push(setTimeout(function(){setFill(i+1)},500+i*550))})}
+ setFill(0);
+ seg.forEach(function(s){s.addEventListener("click",function(){timers.forEach(clearTimeout);if(s.getAttribute("data-v")==="full")playFill();else setFill(0)})});
+
+ // 3. scan marker geometry
+ var chk=$("chk"),mark=$("mark");
+ function geo(){var rows=chk.querySelectorAll("tbody tr"),t0=chk.getBoundingClientRect().top;if(!rows.length)return;
+  var a=rows[0].getBoundingClientRect(),b=rows[rows.length-1].getBoundingClientRect();
+  chk.style.setProperty("--rh",a.height+"px");chk.style.setProperty("--y0",(a.top-t0)+"px");chk.style.setProperty("--y1",(b.top-t0)+"px")}
+ geo();addEventListener("resize",geo);
+
+ // 4. typing
+ var ts=$("ts"),typed=$("typed"),k1=$("k1"),k2=$("k2"),tt=[];
+ function playTs(){tt.forEach(clearTimeout);tt=[];ts.classList.remove("state2");ts.classList.add("state1");typed.textContent="";
+  var w="/tldr";for(var i=0;i<w.length;i++)(function(i){tt.push(setTimeout(function(){typed.textContent=w.slice(0,i+1);k1.classList.toggle("down",i===w.length-1)},150+i*130))})(i);
+  tt.push(setTimeout(function(){k1.classList.remove("down");k2.classList.add("down")},150+w.length*130+250));
+  tt.push(setTimeout(function(){k2.classList.remove("down");ts.classList.remove("state1");ts.classList.add("state2")},150+w.length*130+450))}
+
+ // 5. count up (only plain amounts)
+ [].forEach.call(document.querySelectorAll(".count"),function(el){el.textContent="0"});
+ function count(el){var n=+el.getAttribute("data-n"),t0=null,d=1000;el.textContent="0";
+  function step(t){if(!t0)t0=t;var k=Math.min((t-t0)/d,1),e=1-Math.pow(1-k,3);el.textContent=k<1?Math.round(n*e):n;if(k<1)requestAnimationFrame(step)}requestAnimationFrame(step)}
+
+ var plays={
+  sq:function(el){el.classList.remove("go");void el.offsetWidth;el.classList.add("go")},
+  chk:function(el){geo();el.classList.remove("go");void el.offsetWidth;el.classList.add("go")},
+  ts:function(){playTs()},
+  fill:function(el){el.classList.add("go");playFill()},
+  tiles:function(el){el.classList.add("go")},
+  pc:function(el){el.classList.add("go")}
+ };
+ var targets=["sq","fill","chk","ts","tiles","pc"].map($);
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;io.unobserve(e.target);plays[e.target.id](e.target)})},{threshold:.35,rootMargin:"0px 0px -6% 0px"});
+ targets.forEach(function(t){io.observe(t)});
+ [].forEach.call(document.querySelectorAll(".rv"),function(el){var o=new IntersectionObserver(function(es){if(es[0].isIntersecting){el.classList.add("go");o.disconnect()}},{threshold:.15});o.observe(el)});
+ // numbers count only when the number itself is on screen (Tech Brief rule)
+ [].forEach.call(document.querySelectorAll(".count"),function(el){var o=new IntersectionObserver(function(es){if(es[0].isIntersecting){o.disconnect();count(el)}},{threshold:.6,rootMargin:"0px 0px -10% 0px"});o.observe(el)});
+ [].forEach.call(document.querySelectorAll("[data-replay]"),function(b){b.addEventListener("click",function(){var id=b.getAttribute("data-replay");plays[id]($(id))})});
+ // safety net: anything on screen after 6 s is shown in full
+ setTimeout(function(){targets.forEach(function(t){if(t.getBoundingClientRect().top<innerHeight&&!t.classList.contains("go")&&t.id!=="ts"){plays[t.id](t)}})},6000);
+})();
+</script>
+</body>
+</html>

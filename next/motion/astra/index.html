@@ -1,0 +1,2004 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slash Guide | The red pencil</title>
+<style>
+/* Hark fix: restored the site font files (allowed by the brief) */
+@font-face{font-family:Inter;src:url(../fonts/inter-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Inter;src:url(../fonts/inter-600.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:Inter;src:url(../fonts/inter-700.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Mono;src:url(../fonts/mono-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Mono;src:url(../fonts/mono-600.woff2) format("woff2");font-weight:600;font-display:swap}
+
+:root{
+  --bg:#fff;
+  --ink:#171717;
+  --muted:#555;
+  --surface:#f5f5f3;
+  --paper:#fff;
+  --rule:#dadad6;
+  --control:#737373;
+  --red:#c81018;
+  --sans:"Helvetica Neue",Helvetica,Inter,Arial,sans-serif;
+  --mono:Mono,ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+  --ease:cubic-bezier(.23,1,.32,1);
+  --press:140ms;
+  --mark:320ms;
+  --connect:520ms;
+  color-scheme:light;
+}
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+html{
+  -webkit-text-size-adjust:100%;
+  scroll-padding-top:22px;
+}
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font:18px/1.55 var(--sans);
+  -webkit-font-smoothing:antialiased;
+  overflow-wrap:anywhere;
+}
+a{
+  color:inherit;
+  text-underline-offset:4px;
+  text-decoration-thickness:1px;
+}
+a:hover{
+  text-decoration-thickness:2px;
+}
+button{
+  font:inherit;
+  font-size:18px;
+  color:inherit;
+  cursor:pointer;
+  background:none;
+  border:0;
+  min-width:44px;
+  min-height:44px;
+  max-width:100%;
+  overflow-wrap:anywhere;
+}
+button,a{
+  -webkit-tap-highlight-color:transparent;
+}
+:focus-visible{
+  outline:3px solid var(--red);
+  outline-offset:3px;
+  border-radius:4px;
+}
+::selection{
+  background:var(--red);
+  color:#fff;
+}
+[hidden]{
+  display:none!important;
+}
+svg{
+  display:block;
+  flex:none;
+  max-width:100%;
+}
+.i{
+  width:24px;
+  height:24px;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:1.6;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+.a{
+  stroke:var(--red);
+}
+code,kbd,.m{
+  font-family:var(--mono);
+  font-size:inherit;
+  overflow-wrap:anywhere;
+}
+.red{
+  color:var(--red);
+}
+.muted{
+  color:var(--muted);
+}
+strong,b{
+  font-weight:700;
+}
+h1,h2,h3{
+  line-height:1.13;
+  letter-spacing:-.035em;
+  text-wrap:balance;
+  overflow-wrap:break-word;
+}
+h1{
+  font-size:clamp(36px,9.9vw,60px);
+  letter-spacing:-.055em;
+}
+h2{
+  font-size:clamp(29px,3.2vw,38px);
+}
+h3{
+  font-size:22px;
+  letter-spacing:-.025em;
+}
+.wrap{
+  width:min(1120px,calc(100% - 40px));
+  margin-inline:auto;
+}
+.vh{
+  position:absolute!important;
+  width:1px;
+  height:1px;
+  overflow:hidden;
+  clip:rect(0 0 0 0);
+  white-space:nowrap;
+}
+.skip{
+  position:absolute;
+  left:12px;
+  top:-100px;
+  min-width:44px;
+  min-height:44px;
+  padding:12px;
+  z-index:5;
+  color:#fff;
+  background:var(--ink);
+}
+.skip:focus{
+  top:12px;
+}
+.nav{
+  border-bottom:1px solid var(--rule);
+}
+.nav-in{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  min-height:68px;
+  gap:8px 14px;
+  padding-block:8px;
+}
+.logo{
+  display:inline-flex;
+  align-items:center;
+  min-height:44px;
+  min-width:44px;
+  font-size:22px;
+  font-weight:700;
+  letter-spacing:-.045em;
+  text-decoration:none;
+}
+.logo b{
+  color:var(--red);
+  font:600 27px/1 var(--mono);
+  margin-right:3px;
+}
+.nav-links{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:8px 24px;
+}
+.nav-links a{
+  display:inline-flex;
+  align-items:center;
+  min-height:44px;
+  min-width:44px;
+  font-size:18px;
+  font-weight:600;
+  text-decoration:none;
+}
+.nav-links a:hover{
+  text-decoration:underline;
+}
+.nav-links .wide-nav{
+  display:none;
+}
+section{
+  padding:48px 0;
+  border-bottom:1px solid var(--rule);
+}
+.hero{
+  padding-top:38px;
+}
+.caption{
+  display:flex;
+  align-items:flex-start;
+  gap:9px;
+  margin-bottom:17px;
+  font:600 18px/1.4 var(--mono);
+  color:var(--muted);
+  letter-spacing:-.025em;
+}
+.caption::before{
+  content:"/";
+  color:var(--red);
+  font:600 23px/1.1 var(--mono);
+}
+.eyebrow{
+  display:flex;
+  align-items:flex-start;
+  gap:9px;
+  font-weight:700;
+  margin-bottom:13px;
+}
+.eyebrow::before{
+  content:"/";
+  color:var(--red);
+  font:600 24px/1.1 var(--mono);
+}
+.intro{
+  margin-top:17px;
+  max-width:36em;
+}
+.explain{
+  margin-top:12px;
+  color:var(--muted);
+  max-width:36em;
+}
+.explain code{
+  color:var(--red);
+  font-weight:600;
+}
+.lede{
+  font-size:clamp(18px,1.7vw,21px);
+}
+.actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px 18px;
+  align-items:center;
+  margin-top:23px;
+}
+.primary{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:48px;
+  min-width:44px;
+  max-width:100%;
+  padding:10px 15px;
+  border-radius:8px;
+  background:var(--ink);
+  color:#fff;
+  font-size:18px;
+  font-weight:600;
+  text-decoration:none;
+}
+.link{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  font-size:18px;
+  font-weight:600;
+  min-height:44px;
+  min-width:44px;
+  max-width:100%;
+}
+.link .i{
+  width:21px;
+  height:21px;
+}
+.split{
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  gap:28px;
+  align-items:start;
+}
+.split>*{
+  min-width:0;
+}
+.paper{
+  background:var(--surface);
+  border-radius:15px;
+  padding:15px;
+  min-width:0;
+}
+.card{
+  background:var(--paper);
+  border:1px solid var(--rule);
+  border-radius:11px;
+  padding:16px;
+  min-width:0;
+}
+.card-title{
+  display:flex;
+  gap:10px;
+  align-items:center;
+  font-weight:700;
+  line-height:1.35;
+  margin-bottom:11px;
+}
+.card-title .i{
+  width:23px;
+  height:23px;
+}
+.answer{
+  border-left:3px solid var(--ink);
+}
+.note{
+  display:flex;
+  align-items:flex-start;
+  gap:10px;
+  margin-top:16px;
+}
+.note .i{
+  margin-top:3px;
+  width:23px;
+  height:23px;
+}
+.note p{
+  min-width:0;
+}
+.replay{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:4px 0;
+  font-size:18px;
+  font-weight:600;
+  line-height:1.35;
+  text-decoration:underline;
+  text-underline-offset:4px;
+  margin-top:10px;
+  text-align:left;
+}
+.replay .i{
+  width:21px;
+  height:21px;
+}
+.replay:hover{
+  text-decoration-thickness:2px;
+}
+.demo-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:6px 12px;
+  margin-bottom:12px;
+  flex-wrap:wrap;
+}
+.demo-head .caption{
+  margin:0;
+}
+.demo-head .replay{
+  margin:0;
+}
+.section-head{
+  max-width:760px;
+  margin-bottom:24px;
+}
+.section-head .explain{
+  margin-top:12px;
+}
+
+/* The finished illustration is the default. */
+
+.fact{
+  display:inline-block;
+  position:relative;
+  font-weight:600;
+  white-space:nowrap;
+}
+.fact::after{
+  content:"";
+  position:absolute;
+  left:0;
+  right:0;
+  bottom:1px;
+  height:2px;
+  background:var(--red);
+  transform-origin:left center;
+  transform:scaleX(1);
+}
+.flow{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  justify-content:center;
+  min-height:53px;
+}
+.flow::before,.flow::after{
+  content:"";
+  flex:1;
+  height:1px;
+  background:var(--control);
+}
+.flow code{
+  color:var(--red);
+  font-size:21px;
+  font-weight:600;
+}
+.flow .i{
+  width:20px;
+  height:24px;
+}
+.proof{
+  position:relative;
+  padding-right:13px;
+}
+.proof .card{
+  padding:15px 13px;
+}
+.proof-rail{
+  position:absolute;
+  right:0;
+  top:0;
+  width:14px;
+  height:100%;
+  fill:none;
+  stroke:var(--red);
+  stroke-width:1.7;
+  pointer-events:none;
+  opacity:0;
+}
+.proof-rail path{
+  vector-effect:non-scaling-stroke;
+  stroke-dasharray:1;
+  stroke-dashoffset:0;
+}
+.proof-foot{
+  margin-top:17px;
+  padding-top:14px;
+  border-top:1px solid var(--rule);
+}
+.proof-foot .note{
+  margin-top:0;
+}
+.proof-foot .link{
+  margin-top:7px;
+}
+.motion .playing .fact::after{
+  animation:underline var(--mark) var(--ease) var(--at,0ms) both;
+}
+.motion .playing .proof-rail{
+  animation:railshow 670ms linear var(--at,0ms) both;
+}
+.motion .playing .proof-rail path{
+  animation:trace 430ms var(--ease) var(--at,0ms) both;
+}
+@keyframes underline{
+  from{transform:scaleX(0)}
+  to{transform:scaleX(1)}
+}
+@keyframes trace{
+  from{stroke-dashoffset:1}
+  to{stroke-dashoffset:0}
+}
+@keyframes railshow{
+  0%{opacity:0}
+  15%,75%{opacity:1}
+  100%{opacity:0}
+}
+
+/* Instructions and example details. */
+
+.method-body{
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  align-items:stretch;
+  gap:15px;
+}
+.method-body>*{
+  min-width:0;
+}
+.method-source{
+  background:var(--surface);
+  border:1px solid var(--rule);
+  border-radius:12px;
+  padding:18px;
+}
+.method-source code{
+  display:block;
+  color:var(--red);
+  font-size:25px;
+  line-height:1.3;
+  font-weight:600;
+  margin-bottom:6px;
+}
+.detail{
+  position:relative;
+  padding:17px 0 18px 22px;
+  border-top:1px solid var(--rule);
+}
+.detail::before{
+  content:"";
+  position:absolute;
+  left:0;
+  top:0;
+  width:1px;
+  height:16px;
+  background:var(--control);
+}
+.detail h3{
+  font-size:19px;
+  line-height:1.35;
+}
+.detail-label{
+  font-size:18px;
+  color:var(--muted);
+  margin-top:12px;
+}
+.slot{
+  display:block;
+  position:relative;
+  margin-top:4px;
+  padding-left:12px;
+  font:400 18px/1.5 var(--mono);
+  overflow-wrap:anywhere;
+}
+.slot::before{
+  content:"";
+  position:absolute;
+  left:0;
+  top:3px;
+  bottom:3px;
+  width:2px;
+  background:var(--red);
+  transform-origin:top;
+}
+.slot-text{
+  color:var(--red);
+  font-weight:600;
+}
+.arr{
+  width:23px;
+  height:34px;
+  margin:7px 0;
+  color:var(--red);
+  overflow:visible;
+}
+.arr path{
+  stroke-dasharray:1;
+  stroke-dashoffset:0;
+}
+.replacement{
+  position:relative;
+  display:inline-block;
+  max-width:100%;
+  font:600 18px/1.5 var(--mono);
+  overflow-wrap:anywhere;
+  padding-bottom:4px;
+}
+.replacement::after{
+  content:"";
+  position:absolute;
+  left:0;
+  width:100%;
+  height:2px;
+  bottom:0;
+  background:var(--red);
+  transform-origin:left;
+}
+.method-check{
+  border-top:1px solid var(--rule);
+  padding-top:17px;
+  margin-top:20px;
+  display:flex;
+  align-items:flex-start;
+  gap:10px;
+}
+.method-check p{
+  min-width:0;
+}
+.method-check .i{
+  margin-top:3px;
+}
+.motion .detail.playing .slot::before{
+  animation:bracket 260ms var(--ease) var(--delay,0ms) both;
+}
+.motion .detail.playing .arr path{
+  animation:trace 320ms linear calc(var(--delay,0ms) + 130ms) both;
+}
+.motion .detail.playing .replacement::after{
+  animation:underline 320ms var(--ease) calc(var(--delay,0ms) + 330ms) both;
+}
+@keyframes bracket{
+  from{transform:scaleY(0)}
+  to{transform:scaleY(1)}
+}
+
+/* The real letter and its unfinished details. */
+
+.letter{
+  padding:18px 17px 20px;
+  border-left:3px solid var(--ink);
+}
+.letter p+p{
+  margin-top:15px;
+}
+.letter .card-title{
+  margin-bottom:18px;
+}
+.blank{
+  display:inline-block;
+  position:relative;
+  font:600 18px/1.5 var(--mono);
+  color:var(--red);
+  white-space:nowrap;
+  padding:0 1px;
+}
+.blank::after{
+  content:"";
+  position:absolute;
+  left:0;
+  right:0;
+  bottom:0;
+  height:2px;
+  background:var(--red);
+  transform-origin:left;
+}
+.blank-line{
+  position:relative;
+}
+.blank-line::before{
+  content:"";
+  position:absolute;
+  left:-19px;
+  width:3px;
+  height:26px;
+  background:var(--red);
+  top:1px;
+  transform-origin:top;
+}
+.blank-line.long::before{
+  top:auto;
+  bottom:1px;
+}
+.check-note{
+  border-left:3px solid var(--red);
+  padding:12px 5px 12px 15px;
+  margin-top:18px;
+  display:flex;
+  gap:10px;
+  align-items:flex-start;
+}
+.check-note .i{
+  margin-top:3px;
+  width:24px;
+  height:24px;
+}
+.check-note p{
+  min-width:0;
+}
+.motion .blank-line.playing .blank::after{
+  animation:underline 400ms var(--ease) var(--delay,0ms) both;
+}
+.motion .blank-line.playing::before{
+  animation:bracket 320ms var(--ease) calc(var(--delay,0ms) + 130ms) both;
+}
+.motion .check-note.playing .i{
+  animation:lens 520ms var(--ease) var(--delay,0ms) both;
+}
+@keyframes lens{
+  from{transform:translateX(-6px)}
+  to{transform:translateX(0)}
+}
+
+/* The native comparison table. */
+
+.table-paper{
+  padding:17px 12px 18px;
+}
+.compare-title{
+  margin-bottom:14px;
+  line-height:1.35;
+}
+.compare{
+  width:100%;
+  table-layout:fixed;
+  border-spacing:0;
+  border-collapse:collapse;
+}
+.compare .left-col{
+  width:44%;
+}
+.compare .middle-col{
+  width:10%;
+}
+.compare .right-col{
+  width:46%;
+}
+.compare th{
+  font:700 18px/1.3 var(--sans);
+  text-align:left;
+  vertical-align:bottom;
+  padding:0 2px 11px;
+  border-bottom:1px solid var(--control);
+  overflow-wrap:anywhere;
+}
+.compare td{
+  font:400 18px/1.45 var(--mono);
+  text-align:left;
+  vertical-align:middle;
+  padding:9px 2px;
+  border-bottom:1px solid var(--rule);
+  overflow-wrap:anywhere;
+}
+.compare .bridge{
+  padding-inline:1px;
+}
+.compare .row-arrow{
+  width:26px;
+  height:22px;
+  margin-inline:auto;
+  color:var(--red);
+}
+.row-arrow path,.tick path{
+  stroke-dasharray:1;
+  stroke-dashoffset:0;
+}
+.answer-value{
+  display:flex;
+  align-items:flex-start;
+  gap:4px;
+  min-width:0;
+}
+.answer-value>span{
+  min-width:0;
+  overflow-wrap:anywhere;
+}
+.tick{
+  width:18px;
+  height:18px;
+  margin-top:4px;
+  stroke-width:2.1;
+}
+.compare .choose{
+  display:block;
+  width:100%;
+  min-height:48px;
+  padding:6px 2px;
+  font:400 18px/1.45 var(--mono);
+  text-align:left;
+  text-decoration:underline;
+  text-decoration-thickness:1px;
+  text-underline-offset:4px;
+  overflow-wrap:anywhere;
+}
+.compare .choose:hover{
+  text-decoration-thickness:2px;
+}
+.compare .selected{
+  background:var(--paper);
+}
+.compare .selected .choose{
+  font-weight:600;
+  text-decoration-color:var(--red);
+  text-decoration-thickness:2px;
+}
+.motion .playing .row-arrow path{
+  animation:trace 320ms var(--ease) var(--at,0ms) both;
+}
+.motion .playing .tick path{
+  animation:trace 320ms var(--ease) calc(var(--at,0ms) + 220ms) both;
+}
+.table-help{
+  margin-top:15px;
+  color:var(--muted);
+}
+.context{
+  background:var(--paper);
+  border:1px solid var(--rule);
+  border-radius:10px;
+  margin-top:15px;
+  padding:15px;
+}
+.context h3{
+  font-size:20px;
+  margin-bottom:10px;
+}
+.context p+p{
+  margin-top:12px;
+}
+.context strong{
+  display:block;
+  margin-bottom:3px;
+}
+.context mark{
+  color:var(--ink);
+  background:transparent;
+  font-weight:600;
+  text-decoration:underline var(--red) 2px;
+  text-underline-offset:4px;
+}
+.context-title{
+  position:relative;
+  padding-left:12px;
+}
+.context-title::before{
+  content:"";
+  position:absolute;
+  left:0;
+  top:1px;
+  bottom:1px;
+  width:3px;
+  background:var(--red);
+  transform-origin:top;
+}
+.motion .context.changed .context-title::before{
+  animation:bracket 320ms var(--ease) both;
+}
+
+/* The device text replacement illustration. */
+
+.keyline{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:9px;
+  margin:16px 0 20px;
+}
+kbd{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:9px 11px;
+  background:var(--paper);
+  border:1px solid var(--control);
+  border-bottom-width:3px;
+  border-radius:8px;
+  min-height:48px;
+  font:600 18px/1.3 var(--mono);
+}
+.keyline .key-arrow{
+  width:29px;
+  height:25px;
+}
+.keyline .document{
+  width:33px;
+  height:33px;
+}
+.key-arrow path,.doc-lines{
+  stroke-dasharray:1;
+  stroke-dashoffset:0;
+}
+.saved{
+  position:relative;
+  padding:16px 13px 17px 24px;
+  background:var(--paper);
+  border:1px solid var(--rule);
+  border-radius:10px;
+  min-width:0;
+}
+.saved .m{
+  white-space:pre-wrap;
+  font:400 18px/1.6 var(--mono);
+  overflow-wrap:anywhere;
+  display:block;
+  min-width:0;
+}
+.saved .m b{
+  color:var(--red);
+  font-weight:600;
+}
+.saved-bracket{
+  position:absolute;
+  left:8px;
+  width:10px;
+  top:18px;
+  bottom:18px;
+  border-top:2px solid var(--red);
+  border-bottom:2px solid var(--red);
+  border-left:2px solid var(--red);
+  transform-origin:top;
+}
+.saved-title{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  font-size:18px;
+  margin-bottom:12px;
+}
+.shortcut-foot{
+  margin-top:16px;
+}
+.motion .playing .key-first{
+  animation:key 280ms var(--ease) 80ms both;
+}
+.motion .playing .key-space{
+  animation:key 280ms var(--ease) 420ms both;
+}
+.motion .playing .key-arrow path{
+  animation:trace 320ms var(--ease) 630ms both;
+}
+.motion .playing .doc-lines{
+  animation:trace 320ms var(--ease) 840ms both;
+}
+.motion .playing .saved-bracket{
+  animation:bracket 640ms var(--ease) 960ms both;
+}
+@keyframes key{
+  0%,100%{transform:translateY(0)}
+  45%{transform:translateY(2px)}
+}
+.foot{
+  padding:35px 0 56px;
+  color:var(--muted);
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+}
+.foot .link{
+  color:var(--ink);
+}
+
+/* Narrow phone adjustments. */
+
+@media(max-width:360px){
+  .wrap{
+    width:calc(100% - 32px);
+  }
+  .paper{
+    padding:12px;
+  }
+  .proof .card{
+    padding:13px 11px;
+  }
+  .keyline{
+    gap:6px;
+  }
+  kbd{
+    padding:8px;
+  }
+  .table-paper{
+    padding:14px 9px;
+  }
+  .answer-value{
+    gap:2px;
+  }
+  .tick{
+    width:16px;
+  }
+  .compare td{
+    padding-inline:1px;
+  }
+}
+
+/* Wider reading layouts. */
+
+@media(min-width:650px){
+  .nav-links .wide-nav{
+    display:inline-flex;
+  }
+  .paper{
+    padding:22px;
+  }
+  .proof .card{
+    padding:19px;
+  }
+  .proof{
+    padding-right:17px;
+  }
+  .proof-rail{
+    width:17px;
+  }
+  .method-body{
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:20px;
+  }
+  .method-source{
+    grid-column:1/-1;
+  }
+  .detail{
+    padding-left:10px;
+  }
+  .letter{
+    padding:24px;
+  }
+  .blank-line::before{
+    left:-26px;
+  }
+  .table-paper{
+    padding:24px;
+  }
+  .compare .row-arrow{
+    width:32px;
+  }
+  .answer-value{
+    gap:8px;
+  }
+  .keyline{
+    gap:15px;
+  }
+  .saved{
+    padding:21px 21px 22px 30px;
+  }
+  .saved-bracket{
+    left:12px;
+    top:23px;
+    bottom:23px;
+  }
+}
+@media(min-width:900px){
+  section{
+    padding:76px 0;
+  }
+  .hero{
+    padding:64px 0 74px;
+  }
+  .split{
+    grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr);
+    gap:55px;
+  }
+  .hero .split{
+    align-items:center;
+    gap:42px;
+  }
+  .hero h1{
+    font-size:clamp(44px,4.55vw,57px);
+  }
+  .hero .intro{
+    margin-top:22px;
+  }
+  .method-body{
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:24px;
+  }
+  .method-source{
+    grid-column:auto;
+  }
+  .detail{
+    padding:18px 0 12px 12px;
+  }
+  .detail h3{
+    min-height:52px;
+  }
+  .detail-label{
+    min-height:28px;
+  }
+  .detail .slot{
+    min-height:82px;
+  }
+  .method-check{
+    margin-top:31px;
+  }
+  .left-copy{
+    padding-top:25px;
+  }
+  .letter{
+    padding:25px 26px;
+  }
+  .blank-line::before{
+    left:-28px;
+  }
+  .section-head{
+    margin-bottom:33px;
+  }
+}
+
+/* Every instructional annotation is complete without motion. */
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    animation:none!important;
+    transition:none!important;
+    scroll-behavior:auto!important;
+  }
+  .fact::after,
+  .replacement::after,
+  .slot::before,
+  .blank::after,
+  .blank-line::before,
+  .saved-bracket,
+  .context-title::before{
+    transform:none!important;
+  }
+  .arr path,
+  .row-arrow path,
+  .tick path,
+  .key-arrow path,
+  .doc-lines{
+    stroke-dashoffset:0!important;
+  }
+  .proof-rail{
+    opacity:0!important;
+  }
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0"
+     style="position:absolute;overflow:hidden"
+     aria-hidden="true">
+<defs>
+  <symbol id="s-document" viewBox="0 0 32 32">
+    <path d="M7 3h12l6 6v20H7zM19 3v7h6"/>
+    <path d="M11 15h10M11 20h10M11 25h6"/>
+  </symbol>
+  <symbol id="s-summary" viewBox="0 0 32 32">
+    <rect x="4" y="4" width="24" height="24" rx="3"/>
+    <path d="M13 10h10M13 16h10M13 22h7"/>
+    <path d="M9 10h.1M9 16h.1M9 22h.1" stroke-width="3"/>
+  </symbol>
+  <symbol id="s-lens" viewBox="0 0 32 32">
+    <circle cx="13" cy="13" r="9"/>
+    <path class="a" d="M20 20l8 8"/>
+  </symbol>
+  <symbol id="s-arrow" viewBox="0 0 32 32">
+    <path d="M3 16h25M21 9l7 7-7 7"/>
+  </symbol>
+  <symbol id="s-down" viewBox="0 0 32 32">
+    <path d="M16 4v22M9 19l7 7 7-7"/>
+  </symbol>
+  <symbol id="s-replay" viewBox="0 0 32 32">
+    <path d="M6 13a11 11 0 1 1 2 10M6 5v8h8"/>
+  </symbol>
+  <symbol id="s-write" viewBox="0 0 32 32">
+    <path d="M24 15v13H4V5h13M8 23l2-6L23 4a3 3 0 0 1 5 4L15 21zM20 7l5 5"/>
+    <path class="a" d="M8 23l7-2"/>
+  </symbol>
+</defs>
+</svg>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" id="top">
+  <div class="wrap nav-in">
+    <a href="#top" class="logo" aria-label="Slash Guide">
+      <b>/</b>slashguide
+    </a>
+    <nav class="nav-links" aria-label="On this page">
+      <a class="wide-nav" href="#method">The method</a>
+      <a class="wide-nav" href="#letter">Letter</a>
+      <a class="wide-nav" href="#check">Check an answer</a>
+      <a href="#shortcut">Text shortcuts</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" id="main">
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="split">
+    <div>
+      <p class="eyebrow">Free prompts for artificial intelligence (AI)</p>
+      <h1 id="hero-title">Know what to ask.<br>See what to <span class="red">check.</span></h1>
+      <p class="intro lede">Copy a prompt. Add your details. Check the answer against what you know.</p>
+      <p class="explain"><code>/tldr</code> is a label, not a built-in command. The full prompt does the work.</p>
+      <div class="actions">
+        <a class="primary" href="#prompt">See the prompt</a>
+        <a class="link" href="#method">
+          See the method
+          <svg class="i" aria-hidden="true"><use href="#s-arrow"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <div>
+      <div class="demo-head">
+        <p class="caption">Follow the fact</p>
+        <button class="replay" type="button"
+                data-replay="proof"
+                aria-label="Replay Follow the fact" hidden>
+          <svg class="i" aria-hidden="true"><use href="#s-replay"/></svg>
+          Replay
+        </button>
+      </div>
+
+      <div class="paper">
+        <div class="proof" id="proof"
+             data-motion data-duration="2200">
+          <div class="card">
+            <div class="card-title">
+              <svg class="i" aria-hidden="true">
+                <use href="#s-document"/>
+              </svg>
+              Original text
+            </div>
+            <p>Starting <span class="fact" style="--at:280ms">January 1</span>, all travel requests must be submitted <span class="fact" style="--at:980ms">21 days</span> before departure instead of <span class="fact" style="--at:1680ms">14</span>.</p>
+          </div>
+
+          <div class="flow">
+            <code>/tldr</code>
+            <svg class="i" aria-hidden="true">
+              <use href="#s-down"/>
+            </svg>
+          </div>
+
+          <div class="card answer">
+            <div class="card-title">
+              <svg class="i" aria-hidden="true">
+                <use href="#s-summary"/>
+              </svg>
+              Answer excerpt from one of our tests
+            </div>
+            <p><strong>New lead time:</strong> Starting <span class="fact" style="--at:100ms">January 1</span>, travel requests must be submitted <span class="fact" style="--at:800ms">21 days</span> before departure (up from <span class="fact" style="--at:1500ms">14</span>).</p>
+          </div>
+
+          <svg class="proof-rail"
+               style="--at:100ms"
+               viewBox="0 0 14 100"
+               preserveAspectRatio="none" aria-hidden="true">
+            <path d="M1 77H10V21H1" pathLength="1"/>
+          </svg>
+          <svg class="proof-rail"
+               style="--at:800ms"
+               viewBox="0 0 14 100"
+               preserveAspectRatio="none" aria-hidden="true">
+            <path d="M1 82H10V26H1" pathLength="1"/>
+          </svg>
+          <svg class="proof-rail"
+               style="--at:1500ms"
+               viewBox="0 0 14 100"
+               preserveAspectRatio="none" aria-hidden="true">
+            <path d="M1 87H10V31H1" pathLength="1"/>
+          </svg>
+        </div>
+
+        <div class="proof-foot">
+          <div class="note">
+            <svg class="i" aria-hidden="true">
+              <use href="#s-lens"/>
+            </svg>
+            <p>Summaries can drop details; check the original for dates and numbers.</p>
+          </div>
+          <a class="link" href="#check">
+            Compare the figures
+            <svg class="i" aria-hidden="true">
+              <use href="#s-arrow"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="method" aria-labelledby="method-title">
+  <div class="section-head">
+    <p class="caption">Put the details in</p>
+    <h2 id="method-title">A prompt. Three details.</h2>
+    <p class="explain">Here is how the details fit into the letter prompt, using its real example.</p>
+  </div>
+
+  <div class="method-body" id="details">
+    <div class="method-source">
+      <code>/letter</code>
+      <p>about fixing the dripping kitchen tap</p>
+    </div>
+
+    <div class="detail"
+         data-motion data-group="method"
+         data-order="0" data-duration="700">
+      <h3>Who is it for?</h3>
+      <p class="detail-label">In the prompt</p>
+      <div class="slot">
+        <span class="slot-text">[who it's to]</span>
+      </div>
+      <svg class="i arr" viewBox="0 0 24 34" aria-hidden="true">
+        <path pathLength="1" d="M12 3v26M6 23l6 6 6-6"/>
+      </svg>
+      <span class="replacement">my landlord</span>
+    </div>
+
+    <div class="detail"
+         data-motion data-group="method"
+         data-order="1" data-duration="700">
+      <h3>What matters?</h3>
+      <p class="detail-label">In the prompt</p>
+      <div class="slot">Tone: <span class="slot-text">[friendly / firm / formal]</span></div>
+      <svg class="i arr" viewBox="0 0 24 34" aria-hidden="true">
+        <path pathLength="1" d="M12 3v26M6 23l6 6 6-6"/>
+      </svg>
+      <span class="replacement">Tone: friendly but firm</span>
+    </div>
+
+    <div class="detail"
+         data-motion data-group="method"
+         data-order="2" data-duration="700">
+      <h3>What do you need back?</h3>
+      <p class="detail-label">Keep this instruction</p>
+      <div class="slot">Write a short, polite letter</div>
+      <svg class="i arr" viewBox="0 0 24 34" aria-hidden="true">
+        <path pathLength="1" d="M12 3v26M6 23l6 6 6-6"/>
+      </svg>
+      <span class="replacement">a short, polite letter</span>
+    </div>
+  </div>
+
+  <div class="method-check">
+    <svg class="i" aria-hidden="true"><use href="#s-write"/></svg>
+    <p>Replace the words in brackets with your details. Keep the instructions that describe what you want back.</p>
+  </div>
+
+  <div class="actions">
+    <a class="link" href="#letter">
+      See the test answer
+      <svg class="i" aria-hidden="true"><use href="#s-arrow"/></svg>
+    </a>
+    <button class="replay" type="button"
+            data-replay="details"
+            aria-label="Replay Put the details in" hidden>
+      <svg class="i" aria-hidden="true"><use href="#s-replay"/></svg>
+      Replay
+    </button>
+  </div>
+</section>
+
+<section id="letter" aria-labelledby="letter-title">
+  <div class="split">
+    <div class="left-copy">
+      <p class="caption">Find the unfinished letter</p>
+      <p class="eyebrow">Write it for me</p>
+      <h2 id="letter-title" class="m"><span class="red">/</span>letter</h2>
+      <p class="intro lede">Drafts a clear, polite letter for the purpose you describe.</p>
+      <p class="explain">You get a short draft with blanks for any details it doesn't know.</p>
+      <p class="intro"><strong>What still needs filling in?</strong></p>
+      <button class="replay" type="button"
+              data-replay="letter-demo" hidden>
+        <svg class="i" aria-hidden="true"><use href="#s-replay"/></svg>
+        Show the blanks again
+      </button>
+    </div>
+
+    <div class="paper" id="letter-demo">
+      <article class="card letter" aria-labelledby="letter-answer-title">
+        <div class="card-title" id="letter-answer-title">
+          <svg class="i" aria-hidden="true">
+            <use href="#s-summary"/>
+          </svg>
+          Answer excerpt from one of our tests
+        </div>
+
+        <p>March 2, 2026</p>
+
+        <p class="blank-line"
+           data-motion data-group="letter"
+           data-order="0" data-duration="520">Dear <span class="blank">[blank]</span>,</p>
+
+        <p>I hope you are doing well.</p>
+
+        <p class="blank-line long"
+           data-motion data-group="letter"
+           data-order="1" data-duration="520">I am writing to formally request a repair for the kitchen tap, which is currently dripping. To prevent unnecessary water waste and ensure everything remains in proper working order, I ask that you please arrange to have the tap fixed by <span class="blank">[blank]</span>.</p>
+
+        <p>Please let me know what day and time someone will be coming to complete the repair. Thank you for your prompt attention to this matter.</p>
+
+        <p>Sincerely,</p>
+
+        <p class="blank-line"
+           data-motion data-group="letter"
+           data-order="2" data-duration="520"><span class="blank">[blank]</span></p>
+      </article>
+
+      <div class="check-note"
+           data-motion data-group="letter"
+           data-order="3" data-duration="550">
+        <svg class="i" aria-hidden="true"><use href="#s-lens"/></svg>
+        <p><strong>Check:</strong> Read it before sending and fill in every [blank] with the right names, dates and facts.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="check" aria-labelledby="check-title">
+  <div class="split">
+    <div class="left-copy">
+      <p class="caption">Read across</p>
+      <p class="eyebrow">Summarizing and reading</p>
+      <h2 id="check-title">What should I check?</h2>
+      <p class="intro lede"><code class="red">/tldr</code> summarizes long text to the length you choose.</p>
+      <p class="explain">Read each date and number in the original. Then find the same detail in the answer.</p>
+
+      <div class="note">
+        <svg class="i" aria-hidden="true"><use href="#s-lens"/></svg>
+        <p>These values match in this test. Check your own answer against your own text.</p>
+      </div>
+
+      <button class="replay" type="button"
+              data-replay="table-demo" hidden>
+        <svg class="i" aria-hidden="true"><use href="#s-replay"/></svg>
+        Replay the comparison
+      </button>
+    </div>
+
+    <div class="paper table-paper">
+      <h3 class="compare-title" id="table-title">Dates and numbers</h3>
+
+      <table class="compare" id="table-demo"
+             aria-labelledby="table-title"
+             data-motion data-duration="1800">
+        <colgroup>
+          <col class="left-col">
+          <col class="middle-col">
+          <col class="right-col">
+        </colgroup>
+        <thead>
+          <tr>
+            <th scope="col">In the original</th>
+            <th scope="col"><span class="vh">Compare</span></th>
+            <th scope="col">In the answer</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr data-index="0" style="--at:0ms">
+            <td class="source-value">January 1</td>
+            <td class="bridge">
+              <svg class="i row-arrow" viewBox="0 0 32 24"
+                   aria-hidden="true">
+                <path pathLength="1" d="M3 12H28M22 6l6 6-6 6"/>
+              </svg>
+            </td>
+            <td>
+              <div class="answer-value">
+                <svg class="i tick" viewBox="0 0 32 32"
+                     aria-hidden="true">
+                  <path pathLength="1" d="M7 16.5l6 6L25 10"/>
+                </svg>
+                <span>January 1<span class="vh">, matches</span></span>
+              </div>
+            </td>
+          </tr>
+
+          <tr data-index="1" style="--at:390ms">
+            <td class="source-value">21 days</td>
+            <td class="bridge">
+              <svg class="i row-arrow" viewBox="0 0 32 24"
+                   aria-hidden="true">
+                <path pathLength="1" d="M3 12H28M22 6l6 6-6 6"/>
+              </svg>
+            </td>
+            <td>
+              <div class="answer-value">
+                <svg class="i tick" viewBox="0 0 32 32"
+                     aria-hidden="true">
+                  <path pathLength="1" d="M7 16.5l6 6L25 10"/>
+                </svg>
+                <span>21 days<span class="vh">, matches</span></span>
+              </div>
+            </td>
+          </tr>
+
+          <tr data-index="2" style="--at:780ms">
+            <td class="source-value">14</td>
+            <td class="bridge">
+              <svg class="i row-arrow" viewBox="0 0 32 24"
+                   aria-hidden="true">
+                <path pathLength="1" d="M3 12H28M22 6l6 6-6 6"/>
+              </svg>
+            </td>
+            <td>
+              <div class="answer-value">
+                <svg class="i tick" viewBox="0 0 32 32"
+                     aria-hidden="true">
+                  <path pathLength="1" d="M7 16.5l6 6L25 10"/>
+                </svg>
+                <span>14<span class="vh">, matches</span></span>
+              </div>
+            </td>
+          </tr>
+
+          <tr data-index="3" style="--at:1170ms">
+            <td class="source-value">5 business days</td>
+            <td class="bridge">
+              <svg class="i row-arrow" viewBox="0 0 32 24"
+                   aria-hidden="true">
+                <path pathLength="1" d="M3 12H28M22 6l6 6-6 6"/>
+              </svg>
+            </td>
+            <td>
+              <div class="answer-value">
+                <svg class="i tick" viewBox="0 0 32 32"
+                     aria-hidden="true">
+                  <path pathLength="1" d="M7 16.5l6 6L25 10"/>
+                </svg>
+                <span>5 business days<span class="vh">, matches</span></span>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p class="table-help" id="table-help" hidden>
+        Choose a value in the original to see the words around it.
+      </p>
+
+      <div class="context" id="context"
+           role="region" aria-labelledby="context-title"
+           aria-live="polite" aria-atomic="true">
+        <h3 class="context-title" id="context-title">Check January 1</h3>
+        <p><strong>In the original</strong><span id="original-context">Starting <mark>January 1</mark>, all travel requests must be submitted 21 days before departure instead of 14.</span></p>
+        <p><strong>In the answer</strong><span id="answer-context">New lead time: Starting <mark>January 1</mark>, travel requests must be submitted 21 days before departure (up from 14).</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="shortcut" aria-labelledby="shortcut-title">
+  <div class="split">
+    <div class="left-copy">
+      <p class="caption">The saved words</p>
+      <p class="eyebrow">Text shortcuts</p>
+      <h2 id="shortcut-title">Type less next time.</h2>
+      <p class="intro lede">Save a prompt as a text replacement on your device. Your device fills it in for you.</p>
+      <p class="explain"><code>/tldr</code> is a label, not a built-in command. The full prompt does the work.</p>
+
+      <p class="intro"><strong>On iPhone</strong></p>
+      <p class="muted">Settings &gt; General &gt; Keyboard &gt; Text Replacement &gt; +</p>
+
+      <button class="replay" type="button"
+              data-replay="keys" hidden>
+        <svg class="i" aria-hidden="true"><use href="#s-replay"/></svg>
+        Replay the shortcut
+      </button>
+    </div>
+
+    <div class="paper" id="keys" data-motion data-duration="1650">
+      <h3>After you set it up</h3>
+
+      <div class="keyline">
+        <kbd class="red key-first">/tldr</kbd>
+        <span>+</span>
+        <kbd class="key-space">Space</kbd>
+        <svg class="i key-arrow" viewBox="0 0 32 24"
+             aria-hidden="true">
+          <path pathLength="1" d="M3 12H28M21 5l7 7-7 7"/>
+        </svg>
+        <svg class="i document" viewBox="0 0 32 32"
+             aria-hidden="true">
+          <path d="M7 3h12l6 6v20H7zM19 3v7h6"/>
+          <path class="doc-lines" pathLength="1"
+                d="M11 15h10M11 20h10M11 25h6"/>
+        </svg>
+      </div>
+
+      <div id="prompt" class="saved">
+        <span class="saved-bracket" aria-hidden="true"></span>
+        <div class="saved-title">
+          <svg class="i" aria-hidden="true">
+            <use href="#s-document"/>
+          </svg>
+          <strong>The full prompt</strong>
+        </div>
+        <code class="m"><b>/tldr</b> Give me a TL;DR (too long; didn't read) of the text below: <b>[number]</b> bullets with the main points, then one line on what I should do, if anything. Use only what the text says.
+
+Text:
+<b>[paste text]</b></code>
+      </div>
+
+      <p class="shortcut-foot">Paste it, then fill in the <strong class="red">[brackets]</strong>.</p>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <p>Know what to ask. See what to check.</p>
+  <a class="link" href="#top">Back to the top</a>
+</footer>
+
+</main>
+
+<script>
+(function(){
+  "use strict";
+
+  const root = document.documentElement;
+  const preference = typeof window.matchMedia === "function"
+    ? window.matchMedia("(prefers-reduced-motion: reduce)")
+    : null;
+
+  const scenes = Array.from(
+    document.querySelectorAll("[data-motion]")
+  );
+
+  const replayButtons = Array.from(
+    document.querySelectorAll("[data-replay]")
+  );
+
+  const timers = new Map();
+  const played = new Set();
+  const observedTargets = new Map();
+
+  let observer = null;
+  let enabled = false;
+
+  function clearTimer(scene){
+    if(timers.has(scene)){
+      window.clearTimeout(timers.get(scene));
+      timers.delete(scene);
+    }
+  }
+
+  function observationTarget(scene){
+    if(scene.classList.contains("blank-line")){
+      return scene.querySelector(".blank") || scene;
+    }
+    return scene;
+  }
+
+  function stopObserving(scene){
+    if(!observer) return;
+    const target = observationTarget(scene);
+    observer.unobserve(target);
+    observedTargets.delete(target);
+  }
+
+  function finish(scene){
+    if(!scene) return;
+    clearTimer(scene);
+    scene.classList.remove("playing");
+    scene.style.removeProperty("--delay");
+    played.add(scene);
+    stopObserving(scene);
+  }
+
+  function play(scene,delay,manual){
+    if(!scene || !enabled) return;
+
+    clearTimer(scene);
+    stopObserving(scene);
+    scene.classList.remove("playing");
+
+    if(manual){
+      void scene.offsetWidth;
+    }
+
+    const wait = Math.max(0,Number(delay) || 0);
+
+    scene.style.setProperty("--delay",wait + "ms");
+    scene.classList.add("playing");
+    played.add(scene);
+
+    const duration = Number(scene.dataset.duration) || 2000;
+
+    timers.set(scene,window.setTimeout(function(){
+      finish(scene);
+    },duration + wait + 80));
+  }
+
+  function disableMotion(){
+    enabled = false;
+    root.classList.remove("motion");
+
+    if(observer){
+      observer.disconnect();
+      observer = null;
+    }
+
+    observedTargets.clear();
+
+    scenes.forEach(function(scene){
+      clearTimer(scene);
+      scene.classList.remove("playing");
+      scene.style.removeProperty("--delay");
+    });
+
+    replayButtons.forEach(function(button){
+      button.hidden = true;
+    });
+  }
+
+  function onIntersection(entries){
+    if(!enabled) return;
+
+    const ready = [];
+
+    entries.forEach(function(entry){
+      const scene = observedTargets.get(entry.target);
+
+      if(!scene || played.has(scene)) return;
+
+      if(entry.boundingClientRect.bottom <= 0){
+        finish(scene);
+        return;
+      }
+
+      if(!entry.isIntersecting) return;
+
+      const tall = entry.boundingClientRect.height >
+        window.innerHeight * 0.72;
+
+      const required = tall ? 0.28 : 0.45;
+
+      if(entry.intersectionRatio >= required){
+        ready.push(scene);
+      }
+    });
+
+    ready.sort(function(a,b){
+      return (Number(a.dataset.order) || 0) -
+        (Number(b.dataset.order) || 0);
+    });
+
+    const groupCount = Object.create(null);
+
+    ready.forEach(function(scene){
+      const group = scene.dataset.group;
+      let delay = 0;
+
+      if(group){
+        const position = groupCount[group] || 0;
+        const interval = group === "method" ? 620 : 450;
+        delay = position * interval;
+        groupCount[group] = position + 1;
+      }
+
+      play(scene,delay,false);
+    });
+  }
+
+  function configureMotion(){
+    disableMotion();
+
+    if(
+      !preference ||
+      preference.matches ||
+      typeof window.IntersectionObserver !== "function"
+    ){
+      return;
+    }
+
+    try{
+      observer = new IntersectionObserver(onIntersection,{
+        rootMargin:"0px 0px -7% 0px",
+        threshold:[0,0.28,0.45,0.65]
+      });
+
+      enabled = true;
+      root.classList.add("motion");
+
+      scenes.forEach(function(scene){
+        if(played.has(scene)) return;
+
+        const target = observationTarget(scene);
+        const bounds = target.getBoundingClientRect();
+
+        if(bounds.bottom <= 0){
+          played.add(scene);
+          return;
+        }
+
+        observedTargets.set(target,scene);
+        observer.observe(target);
+      });
+
+      replayButtons.forEach(function(button){
+        const target = document.getElementById(
+          button.dataset.replay
+        );
+        button.hidden = !target;
+      });
+    }catch(error){
+      disableMotion();
+    }
+  }
+
+  function replayGroup(container){
+    if(!container || !enabled) return;
+
+    if(container.hasAttribute("data-motion")){
+      play(container,0,true);
+      return;
+    }
+
+    const members = Array.from(
+      container.querySelectorAll("[data-motion]")
+    );
+
+    members.forEach(function(scene,index){
+      const interval = scene.dataset.group === "method"
+        ? 620
+        : 450;
+
+      play(scene,index * interval,true);
+    });
+  }
+
+  replayButtons.forEach(function(button){
+    button.addEventListener("click",function(){
+      const target = document.getElementById(
+        button.dataset.replay
+      );
+      replayGroup(target);
+    });
+  });
+
+  /*
+    The table is useful without motion or an observer.
+    Its interaction is initialized independently.
+  */
+
+  function setupComparison(){
+    const table = document.getElementById("table-demo");
+    const context = document.getElementById("context");
+    const title = document.getElementById("context-title");
+    const original = document.getElementById("original-context");
+    const answer = document.getElementById("answer-context");
+    const help = document.getElementById("table-help");
+
+    if(!table || !context || !title || !original ||
+       !answer || !help){
+      return;
+    }
+
+    const firstOriginal =
+      "Starting January 1, all travel requests must be submitted 21 days before departure instead of 14.";
+
+    const firstAnswer =
+      "New lead time: Starting January 1, travel requests must be submitted 21 days before departure (up from 14).";
+
+    const comparisons = [
+      {
+        value:"January 1",
+        original:firstOriginal,
+        answer:firstAnswer
+      },
+      {
+        value:"21 days",
+        original:firstOriginal,
+        answer:firstAnswer
+      },
+      {
+        value:"14",
+        original:firstOriginal,
+        answer:firstAnswer
+      },
+      {
+        value:"5 business days",
+        original:"Reimbursement claims are due within 5 business days of return.",
+        answer:"Exceptions and reimbursement: Exceptions to the rules need written director approval, and reimbursement claims are due within 5 business days of returning."
+      }
+    ];
+
+    const controls = [];
+
+    function showMarkedText(element,text,value){
+      const start = text.indexOf(value);
+      element.textContent = "";
+
+      if(start < 0){
+        element.textContent = text;
+        return;
+      }
+
+      element.appendChild(
+        document.createTextNode(text.slice(0,start))
+      );
+
+      const mark = document.createElement("mark");
+      mark.textContent = value;
+      element.appendChild(mark);
+
+      element.appendChild(
+        document.createTextNode(
+          text.slice(start + value.length)
+        )
+      );
+    }
+
+    function selectRow(index){
+      const item = comparisons[index];
+      if(!item) return;
+
+      controls.forEach(function(control){
+        const selected = control.index === index;
+
+        control.button.setAttribute(
+          "aria-pressed",String(selected)
+        );
+
+        control.row.classList.toggle("selected",selected);
+      });
+
+      title.textContent = "Check " + item.value;
+
+      showMarkedText(original,item.original,item.value);
+      showMarkedText(answer,item.answer,item.value);
+
+      context.classList.remove("changed");
+
+      if(enabled){
+        void context.offsetWidth;
+        context.classList.add("changed");
+      }
+    }
+
+    const rows = table.querySelectorAll("tbody tr[data-index]");
+
+    rows.forEach(function(row){
+      const index = Number(row.dataset.index);
+      const item = comparisons[index];
+      const cell = row.querySelector(".source-value");
+
+      if(!item || !cell) return;
+
+      const button = document.createElement("button");
+
+      button.type = "button";
+      button.className = "choose";
+      button.textContent = item.value;
+
+      button.setAttribute("aria-controls","context");
+      button.setAttribute("aria-pressed",String(index === 0));
+
+      button.setAttribute(
+        "aria-label",
+        "Compare " + item.value +
+        " in the original and the answer"
+      );
+
+      cell.textContent = "";
+      cell.appendChild(button);
+
+      row.classList.toggle("selected",index === 0);
+
+      controls.push({
+        index:index,
+        button:button,
+        row:row
+      });
+
+      button.addEventListener("click",function(){
+        selectRow(index);
+      });
+    });
+
+    if(controls.length){
+      help.hidden = false;
+    }
+  }
+
+  setupComparison();
+  configureMotion();
+
+  if(preference){
+    if(typeof preference.addEventListener === "function"){
+      preference.addEventListener("change",configureMotion);
+    }else if(typeof preference.addListener === "function"){
+      preference.addListener(configureMotion);
+    }
+  }
+
+  document.addEventListener("visibilitychange",function(){
+    if(!document.hidden) return;
+
+    scenes.forEach(function(scene){
+      if(scene.classList.contains("playing")){
+        finish(scene);
+      }
+    });
+  });
+
+  /*
+    An observer that never fires cannot hide content.
+    The final page is already visible without animation.
+  */
+
+  window.setTimeout(function(){
+    if(!enabled || !observer) return;
+
+    scenes.forEach(function(scene){
+      if(played.has(scene)) return;
+
+      const target = observationTarget(scene);
+      const bounds = target.getBoundingClientRect();
+
+      if(bounds.bottom <= 0){
+        finish(scene);
+        return;
+      }
+
+      if(
+        bounds.top < window.innerHeight * 0.75 &&
+        bounds.bottom > 0
+      ){
+        finish(scene);
+      }
+    });
+  },6000);
+})();
+</script>
+</body>
+</html>

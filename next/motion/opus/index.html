@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Slash Guide motion proposal: The red pencil</title>
+<style>
+@font-face{font-family:Inter;src:url(../fonts/inter-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Inter;src:url(../fonts/inter-600.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:Inter;src:url(../fonts/inter-700.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Mono;src:url(../fonts/mono-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Mono;src:url(../fonts/mono-600.woff2) format("woff2");font-weight:600;font-display:swap}
+:root{--bg:#fff;--ink:#171717;--muted:#555;--surface:#f5f5f3;--paper:#fff;--rule:#dadad6;--control:#737373;--red:#c81018;--red-ink:#c81018;
+--sans:"Helvetica Neue",Helvetica,Inter,Arial,sans-serif;--mono:Mono,ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+--ease:cubic-bezier(0.23,1,0.32,1);color-scheme:light}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:var(--sans);font-size:18px;line-height:1.55;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;overflow-wrap:break-word;overflow-x:clip}
+[hidden]{display:none!important}
+svg{display:block;flex:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+ul,ol{list-style:none}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px;border-radius:4px}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.i{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.i .a{stroke:var(--red)}
+.wrap{width:min(1120px,calc(100% - 40px));margin-inline:auto}
+h1,h2,h3{line-height:1.12;letter-spacing:-.03em;text-wrap:balance}
+h1{font-size:clamp(40px,5.4vw,64px);letter-spacing:-.05em}
+h2{font-size:clamp(28px,3.2vw,38px)}
+h3{font-size:19px;letter-spacing:-.01em}
+.muted{color:var(--muted)}
+.red{color:var(--red-ink)}
+.m{font-family:var(--mono)}
+.eyebrow{display:flex;gap:9px;align-items:flex-start;margin-bottom:12px;font-weight:700}
+.eyebrow::before{content:"/";color:var(--red-ink);font:600 24px/1.05 var(--mono)}
+.lede{font-size:clamp(19px,2.1vw,21px);color:var(--muted);max-width:38em}
+.nav{border-bottom:1px solid var(--rule)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;min-height:68px;gap:12px}
+.logo{font-weight:700;font-size:22px;letter-spacing:-.04em;white-space:nowrap}
+.logo b{color:var(--red);font-family:var(--mono);font-weight:600;font-size:26px;margin-right:2px}
+.tag{font-size:16px;color:var(--muted);text-align:right}
+.intro{padding:32px 0 8px}
+.intro p{max-width:36em}
+section{padding:44px 0 52px;border-top:1px solid var(--rule)}
+.intro+section{border-top:0}
+.cap{display:inline-block;font:600 16px/1.35 var(--mono);color:var(--muted);border:1px solid var(--rule);border-radius:6px;padding:6px 10px;margin-bottom:22px}
+.cap span{color:var(--red-ink)}
+.rp{min-height:44px;padding:0 16px;margin-top:16px;border:1px solid var(--control);border-radius:8px;font-size:17px;font-weight:600;display:inline-flex;align-items:center}
+.rp:hover{border-color:var(--ink)}
+
+/* 1 hero */
+.hero h1 em{font-style:normal;color:var(--red-ink)}
+.hero .lede{margin:18px 0 10px}
+.panel{background:var(--surface);border-radius:14px;padding:12px;margin-top:28px}
+.card{background:var(--paper);border:1px solid var(--rule);border-radius:10px;padding:16px}
+.card h3{display:flex;gap:10px;align-items:center;margin-bottom:8px}
+.card h3 .i{width:22px;height:22px}
+.card.ans{border-left:3px solid var(--ink)}
+.card.ans ul{list-style:disc;padding-left:22px}
+.v{position:relative;font-weight:600;white-space:nowrap}
+.v::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;background:var(--red);transform-origin:left}
+.anim .v::after{transform:scaleX(0);transition:transform .45s var(--ease) var(--d,0s)}
+.anim .is-in .v::after{transform:none}
+.div{display:flex;align-items:center;gap:10px;padding:12px 0;color:var(--red-ink);font:600 19px var(--mono)}
+.div::before,.div::after{content:"";flex:1;height:1px;background:var(--rule)}
+.div .i{width:20px;height:20px;color:var(--ink)}
+.anim .div .i{transform:translateY(-6px);opacity:.3;transition:transform .5s var(--ease) .1s,opacity .5s .1s}
+.anim .is-in .div .i{transform:none;opacity:1}
+.note{display:flex;gap:12px;padding:12px 4px 4px}
+.note .i{width:22px;height:22px;margin-top:3px}
+
+/* 2 method */
+.mgrid{display:grid;gap:22px;margin-top:22px}
+.mcard{position:relative;background:var(--surface);border:1px solid var(--rule);border-radius:10px;padding:16px}
+.mcard .cmd{font:600 28px/1.2 var(--mono);color:var(--red-ink)}
+.det{border-left:1px solid var(--ink);margin:0 0 0 16px}
+.det li{position:relative;padding:12px 0 12px 22px}
+.det b{display:block}
+.det .m{font-size:18px}
+.bar::after{content:"";position:absolute;left:-2px;top:8px;bottom:8px;width:3px;background:var(--red);transform-origin:top}
+.mcard.bar::after{top:12px;bottom:12px}
+.anim .bar::after{transform:scaleY(0);transition:transform .45s var(--ease) var(--d,0s)}
+.anim .is-in .bar::after{transform:none}
+.pr{border:1px solid var(--rule);border-radius:10px;padding:18px;line-height:1.75}
+.pr h3{line-height:1.3;margin-bottom:8px}
+.bk{position:relative;font:18px/1.4 var(--mono);color:var(--muted);white-space:nowrap}
+.bk::after{content:"";position:absolute;left:-2px;right:-2px;top:52%;height:2px;background:var(--red);transform-origin:left}
+.anim .bk::after{transform:scaleX(0);transition:transform .4s var(--ease) var(--d,0s)}
+.anim .is-in .bk::after{transform:none}
+.key-note{margin-top:12px;color:var(--muted)}
+.chkline{margin-top:16px;color:var(--muted)}
+
+/* 3 check table */
+.chk{position:relative;padding:4px 0 4px 18px;margin-top:20px}
+.chk::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--red);transform-origin:top}
+.anim .chk::before{transform:scaleY(0);transition:transform 1.6s var(--ease) .2s}
+.anim .is-in.chk::before{transform:none}
+table{width:100%;border-collapse:collapse;margin:12px 0}
+th{text-align:left;font-size:18px;padding:8px 6px;border-bottom:1px solid var(--ink)}
+td{font:18px/1.4 var(--mono);padding:10px 6px;border-bottom:1px solid var(--rule);vertical-align:top}
+td .w{display:flex;gap:8px;align-items:flex-start}
+.ck{width:18px;height:18px;margin-top:3px;color:var(--ink)}
+.ck path,.ok path{stroke-dasharray:1;stroke-dashoffset:0}
+.anim .ck path{stroke-dashoffset:1;transition:stroke-dashoffset .4s var(--ease) var(--d,0s)}
+.anim .is-in .ck path{stroke-dashoffset:0}
+.tally{font-weight:600}
+
+/* 4 shortcut */
+.keys{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:20px 0}
+.key{display:inline-flex;align-items:center;min-height:44px;font:600 18px var(--mono);border:1px solid var(--ink);border-bottom-width:3px;border-radius:8px;padding:6px 14px;background:var(--paper)}
+.key.red{color:var(--red-ink)}
+.keys .i{width:28px;height:28px}
+.out{position:relative;border:1px solid var(--rule);border-radius:10px;padding:16px;background:var(--paper)}
+.out h3{margin-bottom:8px}
+.typed{position:absolute;left:16px;top:52px;font:600 22px var(--mono);color:var(--red-ink);opacity:0;display:flex;align-items:center}
+.car{display:inline-block;width:2px;height:24px;background:var(--red);margin-left:2px}
+.anim .sc .typed{opacity:1}
+.anim .sc .ch{opacity:0}
+.anim .sc.is-in .ch{opacity:1;transition:opacity .01s linear calc(var(--i)*70ms)}
+.anim .sc.is-in .typed{opacity:0;transition:opacity .2s .45s}
+.anim .sc.is-in .sp{animation:press .3s var(--ease) .32s}
+@keyframes press{50%{transform:translateY(3px)}}
+.anim .sc .full{clip-path:inset(0 0 100% 0)}
+.anim .sc.is-in .full{clip-path:inset(0);transition:clip-path .6s var(--ease) .45s}
+.full .b{color:var(--red-ink);font-weight:600;text-decoration:underline;text-underline-offset:4px}
+.steps{margin-top:22px;display:grid;gap:12px}
+.steps dt{font-weight:700}
+.steps dd{color:var(--muted)}
+
+/* 5 copy */
+.pc{border:1px solid var(--rule);border-radius:12px;overflow:hidden;margin-top:20px;max-width:640px}
+.pc-h{background:var(--surface);padding:16px;border-bottom:1px solid var(--rule)}
+.pc-h h3{font-size:22px;margin-bottom:12px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 18px;background:var(--ink);color:#fff;border-radius:8px;font-weight:600}
+.ic{position:relative;width:20px;height:20px}
+.ic svg{position:absolute;inset:0;width:20px;height:20px}
+.cp{transition:opacity .16s,transform .16s var(--ease)}
+.done .cp{opacity:0;transform:scale(.7)}
+.ok path{stroke-dashoffset:1;transition:stroke-dashoffset .35s var(--ease) .08s}
+.done .ok path{stroke-dashoffset:0}
+.blk{position:relative;padding:16px}
+.blk::after{content:"";position:absolute;inset:6px;border:2px solid var(--red);border-radius:8px;opacity:0;pointer-events:none}
+.blk.flash::after{animation:fl 1.4s var(--ease)}
+@keyframes fl{from{opacity:1}to{opacity:0}}
+.blk .r{color:var(--red-ink);font-family:var(--mono)}
+.blk .b{color:var(--red-ink);font-weight:600;text-decoration:underline;text-underline-offset:4px}
+.pc-f{border-top:1px solid var(--rule);padding:12px 16px;color:var(--muted)}
+.pc-f b{color:var(--red-ink)}
+footer{border-top:1px solid var(--rule);padding:28px 0 48px;color:var(--muted)}
+
+.now,.now::before,.now::after,.now *,.now *::before,.now *::after{transition:none!important;animation:none!important}
+@media (min-width:900px){
+ .hero .wrap{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+ .panel{margin-top:0}
+ .mgrid{grid-template-columns:5fr 7fr;align-items:start}
+ .sgrid{display:grid;grid-template-columns:7fr 5fr;gap:48px;align-items:start}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true"><defs>
+<symbol id="s-document" viewBox="0 0 32 32"><path d="M7 3h12l6 6v20H7zM19 3v7h6"/><path d="M11 15h10M11 20h10M11 25h6"/></symbol>
+<symbol id="s-summary" viewBox="0 0 32 32"><rect x="4" y="4" width="24" height="24" rx="3"/><path d="M13 10h10M13 16h10M13 22h7"/><path class="a" d="M9 10h.1M9 16h.1M9 22h.1" stroke-width="3"/></symbol>
+<symbol id="s-down" viewBox="0 0 32 32"><path d="M16 4v22M9 19l7 7 7-7"/></symbol>
+<symbol id="s-lens" viewBox="0 0 32 32"><circle cx="13" cy="13" r="9"/><path class="a" d="M20 20l8 8"/></symbol>
+<symbol id="s-arrow" viewBox="0 0 32 32"><path d="M3 12h25M21 5l7 7-7 7"/></symbol>
+<symbol id="s-paper" viewBox="0 0 32 32"><path d="M7 3h12l6 6v20H7zM19 3v7h6"/><path d="M11 14h10M11 18h10M11 22h10M11 26h7"/></symbol>
+<symbol id="s-copy" viewBox="0 0 32 32"><rect x="11" y="11" width="17" height="17" rx="2"/><path d="M21 11V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h5"/></symbol>
+</defs></svg>
+
+<header class="nav"><div class="wrap"><span class="logo"><b>/</b>slashguide</span><span class="tag">Motion proposal: The red pencil</span></div></header>
+
+<main>
+<div class="intro wrap">
+<p class="muted">Every motion here does what a careful reader does with a red pencil: underline the facts, strike out the blanks and write in your details, tick off what matches. Each plays once.</p>
+</div>
+
+<section class="hero" aria-labelledby="h1">
+<div class="wrap">
+<div>
+<p class="cap"><span>1.</span> Carry the facts across: home hero</p>
+<p class="eyebrow">Free prompts for artificial intelligence (AI)</p>
+<h1 id="h1">Know what to ask. See what to <em>check.</em></h1>
+<p class="lede">Copy a prompt. Add your details. Check the answer against what you know.</p>
+<p class="muted"><span class="red m">/tldr</span> is a label, not a built-in command. The full prompt does the work.</p>
+</div>
+<div class="panel" data-m="load">
+<div class="card">
+<h3><svg class="i" aria-hidden="true"><use href="#s-document"/></svg>Original text</h3>
+<p>Starting <span class="v" style="--d:.3s">January 1</span>, all travel requests must be submitted <span class="v" style="--d:.9s">21 days</span> before departure instead of <span class="v" style="--d:1.5s">14</span>.</p>
+</div>
+<div class="div" aria-hidden="true">/tldr<svg class="i"><use href="#s-down"/></svg></div>
+<div class="card ans">
+<h3><svg class="i" aria-hidden="true"><use href="#s-summary"/></svg>Answer excerpt from one of our tests</h3>
+<ul><li><b>New lead time:</b> Starting <span class="v" style="--d:.6s">January 1</span>, travel requests must be submitted <span class="v" style="--d:1.2s">21 days</span> before departure (up from <span class="v" style="--d:1.8s">14</span>).</li></ul>
+</div>
+<p class="note"><svg class="i" aria-hidden="true"><use href="#s-lens"/></svg><span>Summaries can drop details; check the original for dates and numbers.</span></p>
+<button class="rp" type="button" data-replay hidden>Play again</button>
+</div>
+</div>
+</section>
+
+<section aria-labelledby="h2m">
+<div class="wrap">
+<p class="cap"><span>2.</span> Fill the blanks: the method</p>
+<p class="eyebrow">The method</p>
+<h2 id="h2m">A prompt. Three details.</h2>
+<p class="lede" style="margin-top:12px">Here is how the details fit into the letter prompt, using its real example.</p>
+<div class="mgrid" data-m>
+<div>
+<div class="mcard bar" style="--d:.8s"><p class="cmd">/letter</p><p class="muted">about fixing the dripping kitchen tap</p></div>
+<ul class="det">
+<li class="bar" style="--d:1.2s"><b>Who is it for?</b><span class="m">my landlord</span></li>
+<li class="bar" style="--d:1.6s"><b>What matters?</b><span class="m">Tone: friendly but firm</span></li>
+<li class="bar" style="--d:1.8s"><b>What do you need back?</b><span class="m">a short, polite letter</span></li>
+</ul>
+</div>
+<div>
+<div class="pr">
+<h3>The prompt with your details</h3>
+<p><span class="red m">/letter</span> Today is <span class="bk" style="--d:.2s">[date]</span> <span class="v" style="--d:.4s">Monday, March 2, 2026</span>. Write a <span class="v" style="--d:1.8s">short, polite letter</span> to <span class="bk" style="--d:1s">[who it's to]</span> <span class="v" style="--d:1.2s">my landlord</span> about <span class="bk" style="--d:.6s">[what you need]</span> <span class="v" style="--d:.8s">fixing the dripping kitchen tap</span>. Tone: <span class="bk" style="--d:1.4s">[friendly / firm / formal]</span> <span class="v" style="--d:1.6s">friendly but firm</span>. Keep it under 200 words, say clearly what I am asking for and by when, and end with a polite sign-off. Use only the facts I give you. If you need a detail like a name or date, leave a [blank] for me to fill in.</p>
+</div>
+<p class="key-note">Struck in red: the blank in the prompt. Underlined in red: the detail you give it.</p>
+<p class="chkline">Read it before sending and fill in every [blank] with the right names, dates and facts.</p>
+<button class="rp" type="button" data-replay hidden>Play again</button>
+</div>
+</div>
+</div>
+</section>
+
+<section aria-labelledby="h2c">
+<div class="wrap">
+<p class="cap"><span>3.</span> Tick it off: /tldr check table</p>
+<h2 id="h2c">What should I check?</h2>
+<div class="chk" data-m>
+<table>
+<thead><tr><th scope="col">In the original</th><th scope="col">In the answer</th></tr></thead>
+<tbody>
+<tr><td>January 1</td><td><span class="w"><svg class="i ck" viewBox="0 0 32 32" aria-hidden="true" style="--d:.35s"><path d="M7 16.5l6 6L25 10" pathLength="1"/></svg>January 1</span></td></tr>
+<tr><td>21 days</td><td><span class="w"><svg class="i ck" viewBox="0 0 32 32" aria-hidden="true" style="--d:.65s"><path d="M7 16.5l6 6L25 10" pathLength="1"/></svg>21 days</span></td></tr>
+<tr><td>14</td><td><span class="w"><svg class="i ck" viewBox="0 0 32 32" aria-hidden="true" style="--d:.95s"><path d="M7 16.5l6 6L25 10" pathLength="1"/></svg>14</span></td></tr>
+<tr><td>5 business days</td><td><span class="w"><svg class="i ck" viewBox="0 0 32 32" aria-hidden="true" style="--d:1.25s"><path d="M7 16.5l6 6L25 10" pathLength="1"/></svg>5 business days</span></td></tr>
+</tbody>
+</table>
+<p class="tally">Values that match: <span data-count="4">4</span> of 4</p>
+<p class="muted">Summaries can drop details; check the original for dates and numbers.</p>
+<button class="rp" type="button" data-replay hidden>Play again</button>
+</div>
+</div>
+</section>
+
+<section aria-labelledby="h2s">
+<div class="wrap sgrid">
+<div>
+<p class="cap"><span>4.</span> The shortcut types itself: text shortcuts</p>
+<p class="eyebrow">Text shortcuts</p>
+<h2 id="h2s">Type less next time.</h2>
+<p class="lede" style="margin-top:12px">Save a prompt as a text replacement on your device. Your device fills it in for you.</p>
+<div class="sc" data-m>
+<p class="vh">After you set it up, type /tldr, then press Space.</p>
+<div class="keys" aria-hidden="true">
+<span class="key red">/tldr</span><span>+</span><span class="key sp">Space</span>
+<svg class="i"><use href="#s-arrow"/></svg><svg class="i"><use href="#s-paper"/></svg>
+</div>
+<div class="out">
+<h3>What appears</h3>
+<div class="typed" aria-hidden="true"><span class="ch" style="--i:0">/</span><span class="ch" style="--i:1">t</span><span class="ch" style="--i:2">l</span><span class="ch" style="--i:3">d</span><span class="ch" style="--i:4">r</span><span class="car"></span></div>
+<p class="full"><span class="red m">/tldr</span> Give me a TL;DR (too long; didn't read) of the text below: <span class="b">[number]</span> bullets with the main points, then one line on what I should do, if anything. Use only what the text says.<br><br>Text:<br><span class="b">[paste text]</span></p>
+</div>
+<button class="rp" type="button" data-replay hidden>Play again</button>
+</div>
+</div>
+<dl class="steps">
+<div><dt>iPhone</dt><dd>Settings &gt; General &gt; Keyboard &gt; Text Replacement &gt; +</dd></div>
+<div><dt>Mac</dt><dd>System Settings &gt; Keyboard &gt; Text Replacements &gt; +</dd></div>
+<div><dt>Android</dt><dd>Gboard has no official text shortcut. Pin the prompt in the Gboard clipboard instead.</dd></div>
+<div><dt>Windows</dt><dd>Press Windows logo key + V to open clipboard history, then pin the prompt.</dd></div>
+</dl>
+</div>
+</section>
+
+<section aria-labelledby="h2p">
+<div class="wrap">
+<p class="cap"><span>5.</span> Copy, then confirm: prompt page</p>
+<h2 id="h2p" class="m"><span class="red">/</span>tldr</h2>
+<p class="lede" style="margin-top:8px">Summarizes long text to the length you choose.</p>
+<p class="muted" style="margin-top:8px"><span class="red m">/tldr</span> is a label, not a built-in command. The full prompt does the work.</p>
+<div class="pc">
+<div class="pc-h">
+<h3>What is the prompt?</h3>
+<button class="btn" type="button" data-copy="p-tldr"><span class="ic" aria-hidden="true"><svg class="i cp" viewBox="0 0 32 32"><use href="#s-copy"/></svg><svg class="i ok" viewBox="0 0 32 32"><path d="M7 16.5l6 6L25 10" pathLength="1"/></svg></span><span class="lab">Copy prompt</span></button>
+<span class="vh" aria-live="polite"></span>
+</div>
+<div class="blk"><p id="p-tldr"><span class="r">/tldr</span> Give me a TL;DR (too long; didn't read) of the text below: <span class="b">[number]</span> bullets with the main points, then one line on what I should do, if anything. Use only what the text says.<br><br>Text:<br><span class="b">[paste text]</span></p></div>
+<p class="pc-f">Paste it, then fill in the <b>[brackets]</b>.</p>
+</div>
+</div>
+</section>
+</main>
+
+<footer><div class="wrap"><p>Demo built only from Slash Guide content. With reduced motion turned on, this page is complete and still.</p></div></footer>
+
+<script>
+(function(){
+var d=document,root=d.documentElement;
+function fb(t){try{var a=d.createElement("textarea");a.value=t;a.setAttribute("readonly","");a.style.position="absolute";a.style.left="-9999px";d.body.appendChild(a);a.select();d.execCommand("copy");d.body.removeChild(a)}catch(e){}}
+[].forEach.call(d.querySelectorAll("[data-copy]"),function(b){
+ var lab=b.querySelector(".lab"),live=b.parentNode.querySelector("[aria-live]"),src=d.getElementById(b.getAttribute("data-copy"));
+ if(!lab||!live||!src)return;
+ var blk=src.parentNode;
+ b.addEventListener("click",function(){
+  var t=src.innerText;
+  function ok(){b.classList.add("done");lab.textContent="Copied";live.textContent="Prompt copied.";blk.classList.remove("flash");void blk.offsetWidth;blk.classList.add("flash");clearTimeout(b._t);b._t=setTimeout(function(){b.classList.remove("done");lab.textContent="Copy prompt";live.textContent=""},2000)}
+  try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,function(){fb(t);ok()})}else{fb(t);ok()}}catch(e){fb(t);ok()}
+ });
+});
+
+var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+if(reduce||!("IntersectionObserver" in window))return;
+root.classList.add("anim");
+var els=[].slice.call(d.querySelectorAll("[data-m]"));
+[].forEach.call(d.querySelectorAll("[data-count]"),function(c){c.textContent="0"});
+
+function clearT(el){(el._t||[]).forEach(clearTimeout);el._t=[]}
+function play(el){
+ el.classList.add("is-in");
+ var c=el.querySelector("[data-count]");
+ if(!c)return;
+ var n=+c.getAttribute("data-count");
+ clearT(el);c.textContent="0";
+ for(var i=1;i<=n;i++)(function(i){el._t.push(setTimeout(function(){c.textContent=String(i)},700+300*(i-1)))})(i);
+}
+function finish(el){
+ clearT(el);
+ el.classList.add("now","is-in");
+ var c=el.querySelector("[data-count]");if(c)c.textContent=c.getAttribute("data-count");
+}
+function replay(el){
+ clearT(el);
+ el.classList.add("now");el.classList.remove("is-in");
+ void el.offsetWidth;
+ el.classList.remove("now");
+ void el.offsetWidth;
+ requestAnimationFrame(function(){requestAnimationFrame(function(){play(el)})});
+}
+[].forEach.call(d.querySelectorAll("[data-replay]"),function(b){
+ var el=b.closest("[data-m]");if(!el)return;
+ b.hidden=false;
+ b.addEventListener("click",function(){replay(el)});
+});
+
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){play(e.target);io.unobserve(e.target)}})},{threshold:.25,rootMargin:"0px 0px -8% 0px"});
+els.forEach(function(el){
+ if(el.getAttribute("data-m")==="load"){requestAnimationFrame(function(){requestAnimationFrame(function(){play(el)})})}
+ else io.observe(el);
+});
+var pend=false;
+function check(){pend=false;els.forEach(function(el){if(!el.classList.contains("is-in")&&el.getBoundingClientRect().bottom<0){io.unobserve(el);finish(el)}})}
+addEventListener("scroll",function(){if(!pend){pend=true;requestAnimationFrame(check)}},{passive:true});
+setTimeout(function(){els.forEach(function(el){if(el.classList.contains("is-in"))return;var r=el.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0){io.unobserve(el);play(el)}})},6000);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Slash Guide: Motion System Demo (The Editor's Red Pencil)</title>
+<script>
+(function(){
+  try{
+    if(window.matchMedia && !window.matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window){
+      document.documentElement.classList.add('sg-anim');
+    }
+  }catch(e){}
+})();
+</script>
+<style>
+@font-face{font-family:Inter;src:url(../fonts/inter-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Inter;src:url(../fonts/inter-600.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:Inter;src:url(../fonts/inter-700.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Mono;src:url(../fonts/mono-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Mono;src:url(../fonts/mono-600.woff2) format("woff2");font-weight:600;font-display:swap}
+
+:root{
+  --bg:#fff;--ink:#171717;--muted:#555;--surface:#f5f5f3;--paper:#fff;--rule:#dadad6;--control:#737373;
+  --red:#c81018;--red-ink:#c81018;--btn:#171717;--btn-ink:#fff;--ok:#1d6b35;
+  --sans:"Helvetica Neue",Helvetica,Inter,Arial,sans-serif;
+  --mono:Mono,ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+  --ease-ink:cubic-bezier(0.22,1,0.36,1);
+  --ease-snap:cubic-bezier(0.2,0.8,0.2,1);
+  --dur-fast:160ms;--dur-mark:280ms;--dur-reveal:500ms;
+  color-scheme:light;
+}
+[data-theme=dark]{
+  --bg:#141414;--ink:#f2f2f0;--muted:#bdbdb8;--surface:#1e1e1e;--paper:#232323;--rule:#3a3a3a;--control:#8c8c8c;
+  --red:#ff6b70;--red-ink:#ff8085;--btn:#f2f2f0;--btn-ink:#141414;--ok:#6fd68f;color-scheme:dark;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme=light]){
+    --bg:#141414;--ink:#f2f2f0;--muted:#bdbdb8;--surface:#1e1e1e;--paper:#232323;--rule:#3a3a3a;--control:#8c8c8c;
+    --red:#ff6b70;--red-ink:#ff8085;--btn:#f2f2f0;--btn-ink:#141414;--ok:#6fd68f;color-scheme:dark;
+  }
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:76px;overflow-x:clip}
+body{
+  font-family:var(--sans);font-size:18px;line-height:1.55;color:var(--ink);background:var(--bg);
+  -webkit-font-smoothing:antialiased;overflow-wrap:break-word;overflow-x:clip;
+}
+a{color:inherit;text-underline-offset:4px;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+svg{display:block;flex:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+ul,ol{list-style:none}
+::selection{background:var(--red);color:#fff}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px;border-radius:4px}
+.m,code,kbd{font-family:var(--mono)}
+.red{color:var(--red-ink)}
+.muted{color:var(--muted)}
+.sr-only{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wrap{width:min(1120px,calc(100% - 32px));margin-inline:auto}
+@media (min-width:720px){.wrap{width:min(1120px,calc(100% - 48px))}}
+
+/* Reading progress hairline */
+.progress{
+  position:fixed;top:0;left:0;right:0;height:2px;background:var(--red);
+  transform-origin:left center;transform:scaleX(0);z-index:40;pointer-events:none;
+}
+
+/* Icons */
+.i{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.i .a{stroke:var(--red)}
+.i-sm{width:20px;height:20px}
+
+/* Nav */
+.nav{position:sticky;top:0;z-index:20;border-bottom:1px solid var(--rule);background:var(--bg)}
+.nav-in{display:flex;align-items:center;gap:18px;min-height:64px}
+.logo{
+  display:inline-flex;align-items:center;font-weight:700;font-size:21px;
+  letter-spacing:-.04em;text-decoration:none;white-space:nowrap;min-height:44px;
+}
+.logo b{color:var(--red);font-family:var(--mono);font-weight:600;font-size:25px;margin-right:2px}
+.links{display:none;gap:20px;font-size:17px}
+.links a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;color:var(--muted)}
+.links a:hover{color:var(--ink);text-decoration:underline}
+.nav-r{margin-left:auto;display:flex;align-items:center;gap:6px}
+.ib{width:44px;height:44px;display:grid;place-items:center;border-radius:8px}
+.ib:hover{background:var(--surface)}
+.ib .i{width:22px;height:22px}
+.theme .i-sun{display:none}
+[data-theme=dark] .theme .i-sun{display:block}[data-theme=dark] .theme .i-moon{display:none}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme=light]) .theme .i-sun{display:block}
+  :root:not([data-theme=light]) .theme .i-moon{display:none}
+}
+@media (min-width:860px){.links{display:flex}}
+
+/* Demo section framing */
+.demo-sec{padding:44px 0 52px;border-bottom:1px solid var(--rule)}
+.demo-sec:last-of-type{border-bottom:0}
+@media (min-width:900px){.demo-sec{padding:60px 0 68px}}
+.cap{
+  display:inline-flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:24px;
+  font-family:var(--mono);font-size:14px;line-height:1.35;color:var(--muted);
+  padding:5px 10px;border:1px solid var(--rule);border-radius:6px;background:var(--surface);
+}
+.cap b{color:var(--red-ink);font-weight:600}
+
+/* Typography & controls */
+h1,h2,h3{line-height:1.1;letter-spacing:-.03em;text-wrap:balance}
+h1{font-size:clamp(36px,9.4vw,58px);letter-spacing:-.045em}
+h2{font-size:clamp(28px,5vw,38px)}
+h3{font-size:21px;letter-spacing:-.02em}
+.eyebrow{display:flex;gap:8px;align-items:flex-start;margin-bottom:12px;font-weight:700;font-size:18px}
+.eyebrow::before{content:"/";color:var(--red-ink);font:600 22px/1.15 var(--mono)}
+.lede{font-size:clamp(18px,2.2vw,20px);color:var(--muted);max-width:38em}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:44px;min-width:44px;
+  padding:10px 18px;border-radius:8px;font-weight:600;font-size:18px;text-decoration:none;
+  background:var(--btn);color:var(--btn-ink);border:1px solid var(--btn);
+  transition:transform var(--dur-fast) var(--ease-snap),opacity var(--dur-fast) var(--ease-snap);
+}
+.btn:active{transform:translateY(1px)}
+.btn-ghost{background:var(--paper);color:var(--ink);border:1px solid var(--control)}
+.btn-ghost:hover{border-color:var(--ink);background:var(--surface)}
+.btn-sm{font-size:16px;padding:8px 14px}
+.link{
+  display:inline-flex;align-items:center;gap:7px;font-weight:600;min-height:44px;
+  text-decoration:underline;text-underline-offset:4px;
+}
+.link .arr{display:inline-block;transition:transform var(--dur-fast) var(--ease-snap)}
+.link:hover .arr,.link:focus-visible .arr{transform:translateX(4px)}
+
+/* =====================================================================
+   ANIMATION 01: Hero Proof-Trace
+   ===================================================================== */
+.hero-grid{display:grid;gap:28px;align-items:start}
+@media (min-width:900px){.hero-grid{grid-template-columns:1.05fr 1fr;gap:48px}}
+.hero-copy p{margin-top:16px}
+.hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;margin-top:24px}
+
+.trace-card{
+  background:var(--surface);border:1px solid var(--rule);border-radius:14px;padding:18px;
+}
+@media (min-width:600px){.trace-card{padding:22px}}
+.doc-box{
+  background:var(--paper);border:1px solid var(--rule);border-radius:10px;padding:16px 18px;
+}
+.doc-box.answer{border-left:3px solid var(--ink)}
+.doc-head{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;margin-bottom:10px}
+.doc-body{font-size:18px;line-height:1.58}
+.doc-body li{padding-left:18px;position:relative}
+.doc-body li::before{content:"\2022";position:absolute;left:0;color:var(--ink);font-weight:700}
+
+/* Fact underline pair (red pencil mark, solid outline on hover pair) */
+.fact{position:relative;display:inline;font-weight:600;padding:0 2px;border-radius:3px}
+.fact::after{
+  content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--red);
+  transform-origin:left center;transform:scaleX(1);
+}
+.fact.is-lit{outline:2px solid var(--red);outline-offset:1px}
+
+/* Divider with /tldr arrow */
+.trace-mid{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;margin:14px 0}
+.trace-rule{height:1px;background:var(--control);transform-origin:center;transform:scaleX(1)}
+.trace-tag{
+  display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-weight:600;
+  color:var(--red-ink);font-size:18px;
+}
+.trace-arrow{width:16px;height:20px;stroke:var(--red);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.trace-arrow path{stroke-dasharray:102;stroke-dashoffset:0}
+
+.trace-foot{margin-top:16px;padding-top:4px}
+.trace-note{display:flex;gap:10px;align-items:flex-start;font-size:18px;color:var(--ink)}
+.trace-note-ico{width:22px;height:22px;margin-top:3px;flex:none}
+.trace-check{
+  width:20px;height:20px;stroke:var(--ok);fill:none;stroke-width:2.2;
+  stroke-linecap:round;stroke-linejoin:round;margin-top:4px;flex:none;
+}
+.trace-check path{stroke-dasharray:102;stroke-dashoffset:0}
+.trace-foot-bar{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;
+}
+
+/* Opt-in pre-states for Animation 01 (text stays opacity 1) */
+.sg-anim .trace-card .trace-rule{transform:scaleX(0)}
+.sg-anim .trace-card .trace-arrow path{stroke-dashoffset:102}
+.sg-anim .trace-card .fact::after{transform:scaleX(0)}
+.sg-anim .trace-card .trace-check path{stroke-dashoffset:102}
+
+.sg-anim .trace-card.is-in .trace-rule{
+  transform:scaleX(1);transition:transform 420ms var(--ease-ink) 180ms;
+}
+.sg-anim .trace-card.is-in .trace-arrow path{
+  stroke-dashoffset:0;transition:stroke-dashoffset 440ms var(--ease-ink) 260ms;
+}
+.sg-anim .trace-card.is-in .fact::after{
+  transform:scaleX(1);transition:transform var(--dur-mark) var(--ease-ink) var(--fd,0ms);
+}
+.sg-anim .trace-card.is-in .trace-check path{
+  stroke-dashoffset:0;transition:stroke-dashoffset 340ms var(--ease-ink) 1740ms;
+}
+
+/* =====================================================================
+   ANIMATION 02: Method Assembly and Bracket Fill
+   ===================================================================== */
+.method-head{display:grid;gap:14px;margin-bottom:24px}
+@media (min-width:860px){
+  .method-head{grid-template-columns:1fr 1fr;align-items:end;gap:32px}
+}
+.method-grid{display:grid;gap:18px}
+@media (min-width:860px){
+  .method-grid{grid-template-columns:1.25fr 1fr 1fr 1fr;gap:22px;align-items:stretch}
+}
+.method-base{
+  background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:18px 20px;
+}
+.method-base .cmd{font-family:var(--mono);font-size:24px;font-weight:600;color:var(--red-ink);display:block;margin-bottom:6px}
+.detail-col{position:relative;padding:10px 0 10px 16px}
+.detail-rule{
+  position:absolute;left:0;top:6px;bottom:6px;width:2px;background:var(--control);
+  transform-origin:top center;transform:scaleY(1);
+}
+@media (min-width:860px){
+  .detail-col{padding:16px 0 0 0}
+  .detail-rule{left:0;right:0;top:0;bottom:auto;width:auto;height:2px;transform-origin:left center;transform:scaleX(1)}
+}
+.detail-col.is-filled .detail-rule{background:var(--red)}
+.detail-q{font-weight:700;font-size:18px;margin-bottom:4px}
+.detail-a{font-family:var(--mono);font-size:18px;color:var(--muted)}
+.detail-col.is-filled .detail-a{color:var(--ink)}
+
+/* Live prompt slot preview */
+.slot-bar{
+  margin-top:24px;background:var(--paper);border:1px solid var(--rule);border-radius:12px;padding:18px 20px;
+}
+.slot-top{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;
+}
+.slot-label{font-weight:700;font-size:18px}
+.slot-text{font-size:18px;line-height:1.68;color:var(--ink)}
+.slot-tok{
+  display:inline;font-family:var(--mono);font-size:.95em;font-weight:600;
+  color:var(--red-ink);border-bottom:2px solid var(--red);padding:0 2px;
+  transition:opacity 180ms var(--ease-ink);
+}
+.slot-tok.is-swapping{opacity:0}
+.slot-tok.is-done{color:var(--ink);border-bottom-color:var(--ink);background:var(--surface)}
+.method-foot{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:18px;
+}
+
+/* Opt-in pre-states for Animation 02 */
+.sg-anim .method-sec .method-base{opacity:0;transform:translateY(14px)}
+.sg-anim .method-sec .detail-col{opacity:0;transform:translateY(12px)}
+.sg-anim .method-sec .detail-rule{transform:scaleY(0)}
+@media (min-width:860px){.sg-anim .method-sec .detail-rule{transform:scaleX(0)}}
+
+.sg-anim .method-sec.is-in .method-base{
+  opacity:1;transform:none;transition:opacity 480ms var(--ease-ink),transform 520ms var(--ease-ink);
+}
+.sg-anim .method-sec.is-in .detail-col{
+  opacity:1;transform:none;
+  transition:opacity 440ms var(--ease-ink) var(--d,0ms),transform 480ms var(--ease-ink) var(--d,0ms);
+}
+.sg-anim .method-sec.is-in .detail-rule{
+  transform:scaleY(1);transition:transform 420ms var(--ease-ink) var(--d,0ms);
+}
+@media (min-width:860px){
+  .sg-anim .method-sec.is-in .detail-rule{transform:scaleX(1)}
+}
+
+/* =====================================================================
+   ANIMATION 03: Prompt Bracket Scan and Copy Confirmation
+   ===================================================================== */
+.prompt-layout{display:grid;gap:24px}
+@media (min-width:900px){.prompt-layout{grid-template-columns:1.45fr 1fr;gap:36px;align-items:start}}
+.prompt-card{
+  position:relative;overflow:hidden;
+  background:var(--paper);border:1px solid var(--rule);border-radius:14px;
+}
+.copy-sweep{
+  position:absolute;top:0;left:0;right:0;height:3px;background:var(--red);
+  transform-origin:left center;transform:scaleX(0);opacity:0;pointer-events:none;
+}
+.copy-sweep.is-go{
+  transform:scaleX(1);opacity:1;
+  transition:transform 420ms var(--ease-ink),opacity 120ms linear;
+}
+.copy-sweep.is-fade{
+  transform:scaleX(1);opacity:0;transition:opacity 420ms var(--ease-ink);
+}
+.prompt-head{background:var(--surface);border-bottom:1px solid var(--rule);padding:18px 20px}
+.prompt-head h2{font-size:22px;margin-bottom:14px}
+.copy-btn .ico-wrap{position:relative;width:20px;height:20px}
+.copy-btn .ico-copy,.copy-btn .ico-ok{
+  position:absolute;inset:0;transition:opacity 150ms var(--ease-snap),transform 150ms var(--ease-snap);
+}
+.copy-btn .ico-ok{opacity:0;transform:scale(.85)}
+.copy-btn .ico-ok path{stroke-dasharray:102;stroke-dashoffset:102}
+.copy-btn.is-copied .ico-copy{opacity:0;transform:scale(.85)}
+.copy-btn.is-copied .ico-ok{opacity:1;transform:scale(1)}
+.copy-btn.is-copied .ico-ok path{
+  stroke-dashoffset:0;transition:stroke-dashoffset 300ms var(--ease-ink) 80ms;
+}
+
+.prompt-body{padding:20px}
+.prompt-body p{font-size:18px;line-height:1.65}
+.brk{position:relative;display:inline;font-weight:700;color:var(--red-ink)}
+.brk::after{
+  content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--red);
+  transform-origin:left center;transform:scaleX(1);
+}
+.prompt-tip{
+  margin-top:18px;padding-top:14px;border-top:1px solid var(--rule);
+  color:var(--muted);font-size:18px;
+}
+
+.give-box{
+  background:var(--surface);border:1px solid var(--rule);border-radius:14px;padding:20px;
+}
+.give-box h3{margin-bottom:14px}
+.give-list li{
+  display:flex;align-items:flex-start;gap:10px;padding:8px 0;
+  border-bottom:1px solid var(--rule);font-size:18px;
+}
+.give-list li:last-child{border-bottom:0;padding-bottom:0}
+.give-num{
+  font-family:var(--mono);font-size:16px;font-weight:600;color:var(--red-ink);
+  min-width:24px;margin-top:2px;
+}
+
+/* Opt-in pre-states for Animation 03 (text stays opacity 1) */
+.sg-anim .prompt-sec .brk::after{transform:scaleX(0)}
+.sg-anim .prompt-sec.is-in .brk::after{
+  transform:scaleX(1);transition:transform 260ms var(--ease-ink) var(--bd,0ms);
+}
+.sg-anim .prompt-sec .give-list li{opacity:0;transform:translateY(8px)}
+.sg-anim .prompt-sec.is-in .give-list li{
+  opacity:1;transform:none;
+  transition:opacity 360ms var(--ease-ink) var(--gd,0ms),transform 380ms var(--ease-ink) var(--gd,0ms);
+}
+
+/* =====================================================================
+   ANIMATION 04: Fact-Check Ledger (/tldr)
+   ===================================================================== */
+.ledger-wrap{max-width:680px}
+.ledger{
+  position:relative;background:var(--surface);border-radius:0 12px 12px 0;
+  padding:20px 20px 20px 24px;
+}
+.ledger-bar{
+  position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--red);
+  transform-origin:top center;transform:scaleY(1);
+}
+.ledger-head{
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:14px;
+  padding-bottom:10px;border-bottom:2px solid var(--ink);font-weight:700;font-size:18px;
+}
+.ledger-row{
+  position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:14px;
+  padding:13px 0;font-family:var(--mono);font-size:18px;align-items:baseline;
+}
+.ledger-row::after{
+  content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--rule);
+  transform-origin:left center;transform:scaleX(1);
+}
+.ledger-ans{display:flex;align-items:flex-start;gap:8px}
+.ledger-chk{
+  width:18px;height:18px;margin-top:5px;stroke:var(--ok);fill:none;
+  stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round;flex:none;
+}
+.ledger-chk path{stroke-dasharray:102;stroke-dashoffset:0}
+.ledger-note{margin-top:16px;font-size:18px;color:var(--ink)}
+.ledger-actions{margin-top:16px}
+
+/* Opt-in pre-states for Animation 04 */
+.sg-anim .ledger-sec .ledger-bar{transform:scaleY(0)}
+.sg-anim .ledger-sec .ledger-orig{opacity:0;transform:translateX(-6px)}
+.sg-anim .ledger-sec .ledger-ans{opacity:0;transform:translateX(-4px)}
+.sg-anim .ledger-sec .ledger-row::after{transform:scaleX(0)}
+.sg-anim .ledger-sec .ledger-chk path{stroke-dashoffset:102}
+
+.sg-anim .ledger-sec.is-in .ledger-bar{
+  transform:scaleY(1);transition:transform 600ms var(--ease-ink);
+}
+.sg-anim .ledger-sec.is-in .ledger-orig{
+  opacity:1;transform:none;
+  transition:opacity 320ms var(--ease-ink) var(--rd,0ms),transform 340ms var(--ease-ink) var(--rd,0ms);
+}
+.sg-anim .ledger-sec.is-in .ledger-row::after{
+  transform:scaleX(1);transition:transform 340ms var(--ease-ink) var(--rd,0ms);
+}
+.sg-anim .ledger-sec.is-in .ledger-ans{
+  opacity:1;transform:none;
+  transition:opacity 320ms var(--ease-ink) calc(var(--rd,0ms) + 110ms),transform 340ms var(--ease-ink) calc(var(--rd,0ms) + 110ms);
+}
+.sg-anim .ledger-sec.is-in .ledger-chk path{
+  stroke-dashoffset:0;transition:stroke-dashoffset 300ms var(--ease-ink) calc(var(--rd,0ms) + 140ms);
+}
+
+/* =====================================================================
+   ANIMATION 05: Text Shortcut Unfold (/tldr + Space)
+   ===================================================================== */
+.shortcut-grid{display:grid;gap:24px}
+@media (min-width:900px){.shortcut-grid{grid-template-columns:1.25fr 1fr;gap:36px;align-items:start}}
+.shortcut-stage{
+  background:var(--surface);border:1px solid var(--rule);border-radius:14px;padding:18px;
+}
+@media (min-width:600px){.shortcut-stage{padding:22px}}
+.keys-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:16px}
+.keycap{
+  display:inline-flex;align-items:center;justify-content:center;min-height:42px;
+  padding:6px 14px;background:var(--paper);border:1px solid var(--control);border-bottom-width:3px;
+  border-radius:8px;font-family:var(--mono);font-size:18px;font-weight:600;
+  transition:transform 140ms var(--ease-snap);
+}
+.keycap.is-active{border-color:var(--ink)}
+.keycap.is-down{transform:translateY(2px);border-bottom-width:1px;background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.keys-plus{font-family:var(--mono);color:var(--muted);font-weight:600}
+.keys-arrow{width:24px;height:18px;stroke:var(--ink);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.keys-arrow path{stroke-dasharray:102;stroke-dashoffset:0}
+.keys-arrow.is-reset path{stroke-dashoffset:102}
+.keys-arrow.is-draw path{stroke-dashoffset:0;transition:stroke-dashoffset 260ms var(--ease-ink)}
+
+.sim-input{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;
+  background:var(--paper);border:1px solid var(--rule);border-radius:8px 8px 0 0;
+  padding:10px 14px;font-family:var(--mono);font-size:18px;border-bottom:1px dashed var(--rule);
+}
+.sim-typed{color:var(--red-ink);font-weight:600;min-height:1.4em}
+.sim-badge{font-size:15px;color:var(--muted)}
+.sim-out{
+  background:var(--paper);border:1px solid var(--rule);border-top:0;border-radius:0 0 8px 8px;
+  padding:16px 14px;font-size:18px;line-height:1.6;
+  clip-path:inset(0 0 0 0);
+}
+.sim-out.is-closed{clip-path:inset(0 0 100% 0);opacity:0}
+.sim-out.is-open{
+  clip-path:inset(0 0 0 0);opacity:1;
+  transition:clip-path 520ms var(--ease-ink),opacity 220ms linear;
+}
+.sim-out .s-brk{position:relative;font-weight:700;color:var(--red-ink);display:inline}
+.sim-out .s-brk::after{
+  content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--red);
+  transform-origin:left center;transform:scaleX(1);
+}
+.sim-out.is-closed .s-brk::after{transform:scaleX(0)}
+.sim-out.is-open .s-brk::after{
+  transform:scaleX(1);transition:transform 280ms var(--ease-ink) 420ms;
+}
+.shortcut-bar{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:16px}
+.shortcut-status{font-size:18px;color:var(--muted)}
+
+/* Device setup tabs with sliding red indicator */
+.setup-card{background:var(--paper);border:1px solid var(--rule);border-radius:14px;padding:20px}
+.setup-card h3{margin-bottom:12px}
+.tabs{
+  position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+  border-bottom:1px solid var(--rule);margin-bottom:16px;
+}
+.tab{min-height:44px;padding:8px 2px;font-size:16px;font-weight:600;color:var(--muted);text-align:center}
+.tab[aria-selected="true"]{color:var(--ink)}
+.tab-ind{
+  position:absolute;left:0;bottom:-1px;height:2px;width:25%;background:var(--red);
+  transform:translateX(0);transition:transform 240ms var(--ease-snap);pointer-events:none;
+}
+.tab-panel{font-size:18px;line-height:1.55}
+.tab-panel.is-swap{opacity:0;transform:translateY(4px)}
+.tab-panel.is-show{opacity:1;transform:none;transition:opacity 200ms var(--ease-ink),transform 220ms var(--ease-ink)}
+.path-code{
+  display:inline-block;margin-top:8px;padding:10px 12px;border-radius:8px;
+  background:var(--surface);border:1px solid var(--rule);font-family:var(--mono);font-size:18px;
+  overflow-wrap:anywhere;max-width:100%;
+}
+
+.foot{padding:32px 0 48px;color:var(--muted);font-size:18px}
+
+/* =====================================================================
+   REDUCED MOTION BACKSTOP (complete, still page; zero hidden elements)
+   ===================================================================== */
+@media (prefers-reduced-motion:reduce){
+  .progress{display:none!important}
+  *,*::before,*::after{
+    animation:none!important;transition:none!important;scroll-behavior:auto!important;
+  }
+  .sg-anim .trace-card .trace-rule,
+  .sg-anim .trace-card .fact::after,
+  .sg-anim .method-sec .detail-rule,
+  .sg-anim .prompt-sec .brk::after,
+  .sg-anim .ledger-sec .ledger-bar,
+  .sg-anim .ledger-sec .ledger-row::after,
+  .sim-out .s-brk::after{transform:none!important}
+  .sg-anim .trace-card .trace-arrow path,
+  .sg-anim .trace-card .trace-check path,
+  .sg-anim .ledger-sec .ledger-chk path,
+  .keys-arrow path,
+  .copy-btn.is-copied .ico-ok path{stroke-dashoffset:0!important}
+  .sg-anim .method-sec .method-base,
+  .sg-anim .method-sec .detail-col,
+  .sg-anim .prompt-sec .give-list li,
+  .sg-anim .ledger-sec .ledger-orig,
+  .sg-anim .ledger-sec .ledger-ans{opacity:1!important;transform:none!important}
+  .sim-out{clip-path:none!important;opacity:1!important}
+}
+</style>
+</head>
+<body>
+
+<!-- Reusable SVG icon sprite from Slash Guide mock -->
+<svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true">
+  <defs>
+    <symbol id="s-document" viewBox="0 0 32 32"><path d="M7 3h12l6 6v20H7zM19 3v7h6"/><path d="M11 15h10M11 20h10M11 25h6"/></symbol>
+    <symbol id="s-summary" viewBox="0 0 32 32"><rect x="4" y="4" width="24" height="24" rx="3"/><path d="M13 10h10M13 16h10M13 22h7"/><path class="a" d="M9 10h.1M9 16h.1M9 22h.1" stroke-width="3"/></symbol>
+    <symbol id="s-lens" viewBox="0 0 32 32"><circle cx="13" cy="13" r="9"/><path class="a" d="M20 20l8 8"/></symbol>
+    <symbol id="s-copy" viewBox="0 0 32 32"><rect x="11" y="11" width="17" height="17" rx="2"/><path d="M21 11V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h5"/></symbol>
+    <symbol id="s-paper" viewBox="0 0 32 32"><path d="M7 3h12l6 6v20H7zM19 3v7h6"/><path d="M11 14h10M11 18h10M11 22h10M11 26h7"/></symbol>
+    <symbol id="s-moon" viewBox="0 0 32 32"><path d="M26 19.5A11 11 0 0 1 12.5 6a11 11 0 1 0 13.5 13.5z"/></symbol>
+    <symbol id="s-sun" viewBox="0 0 32 32"><circle cx="16" cy="16" r="5.5"/><path d="M16 3v3M16 26v3M3 16h3M26 16h3M6.8 6.8l2.1 2.1M23.1 23.1l2.1 2.1M6.8 25.2l2.1-2.1M23.1 8.9l2.1-2.1"/></symbol>
+  </defs>
+</svg>
+
+<div class="progress" id="progressBar" aria-hidden="true"></div>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="logo" href="#anim-1"><b>/</b>slashguide</a>
+    <nav class="links" aria-label="Demo sections">
+      <a href="#anim-1">1. Proof trace</a>
+      <a href="#anim-2">2. Method</a>
+      <a href="#anim-3">3. Copy &amp; scan</a>
+      <a href="#anim-4">4. Check table</a>
+      <a href="#anim-5">5. Shortcut</a>
+    </nav>
+    <div class="nav-r">
+      <button class="ib theme" id="themeBtn" type="button" aria-label="Switch color theme">
+        <svg class="i i-moon" aria-hidden="true"><use href="#s-moon"/></svg>
+        <svg class="i i-sun" aria-hidden="true"><use href="#s-sun"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- =================================================================
+     ANIMATION 01: Hero Proof-Trace
+     ================================================================= -->
+<section class="demo-sec" id="anim-1" aria-labelledby="h-hero">
+  <div class="wrap">
+    <p class="cap"><b>Animation 01</b> Hero Proof-Trace (plays once on load; hover underlined values or tap Replay trace)</p>
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">Free prompts for artificial intelligence (AI)</p>
+        <h1 id="h-hero">Know what to ask. See what to <span class="red">check.</span></h1>
+        <p class="lede">Copy a prompt. Add your details. Check the answer against what you know.</p>
+        <p class="muted"><code class="red m">/tldr</code> is a label, not a built-in command. The full prompt does the work.</p>
+        <div class="hero-actions">
+          <a class="btn" href="#anim-3">See a prompt</a>
+          <a class="link" href="#anim-2">See the method <span class="arr" aria-hidden="true">&rarr;</span></a>
+        </div>
+      </div>
+
+      <div class="trace-card" id="heroTrace" role="region" aria-label="Example showing original text and summary excerpt with matching dates and numbers">
+        <div class="doc-box">
+          <div class="doc-head">
+            <svg class="i i-sm" aria-hidden="true"><use href="#s-document"/></svg>
+            <span>Original text</span>
+          </div>
+          <p class="doc-body">
+            Starting <span class="fact" data-fact="1" style="--fd:620ms">January 1</span>, all travel requests must be submitted <span class="fact" data-fact="2" style="--fd:1000ms">21 days</span> before departure instead of <span class="fact" data-fact="3" style="--fd:1380ms">14</span>.
+          </p>
+        </div>
+
+        <div class="trace-mid" aria-hidden="true">
+          <span class="trace-rule"></span>
+          <span class="trace-tag">
+            /tldr
+            <svg class="trace-arrow" viewBox="0 0 16 20">
+              <path pathLength="100" d="M8 2v14M3.5 11.5L8 16l4.5-4.5"/>
+            </svg>
+          </span>
+          <span class="trace-rule"></span>
+        </div>
+
+        <div class="doc-box answer">
+          <div class="doc-head">
+            <svg class="i i-sm" aria-hidden="true"><use href="#s-summary"/></svg>
+            <span>Answer excerpt from one of our tests</span>
+          </div>
+          <ul class="doc-body">
+            <li>
+              <strong>New lead time:</strong> Starting <span class="fact" data-fact="1" style="--fd:740ms">January 1</span>, travel requests must be submitted <span class="fact" data-fact="2" style="--fd:1120ms">21 days</span> before departure (up from <span class="fact" data-fact="3" style="--fd:1500ms">14</span>).
+            </li>
+          </ul>
+        </div>
+
+        <div class="trace-foot">
+          <div class="trace-note">
+            <svg class="i trace-note-ico" aria-hidden="true"><use href="#s-lens"/></svg>
+            <p>Summaries can drop details; check the original for dates and numbers.</p>
+            <svg class="trace-check" viewBox="0 0 24 24" aria-hidden="true">
+              <path pathLength="100" d="M5 12.5l4.5 4.5L19 7.5"/>
+            </svg>
+          </div>
+          <div class="trace-foot-bar">
+            <a class="link" href="#anim-4">See the check table <span class="arr" aria-hidden="true">&rarr;</span></a>
+            <button class="btn btn-ghost btn-sm" id="replayTrace" type="button">Replay trace</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =================================================================
+     ANIMATION 02: Method Assembly and Bracket Fill
+     ================================================================= -->
+<section class="demo-sec method-sec" id="anim-2" data-observe aria-labelledby="h-method">
+  <div class="wrap">
+    <p class="cap"><b>Animation 02</b> Method Assembly &amp; Bracket Fill (scroll reveal + interactive fill)</p>
+    <div class="method-head">
+      <div>
+        <p class="eyebrow">The method</p>
+        <h2 id="h-method">A prompt. Three details.</h2>
+      </div>
+      <p class="muted">Here is how the details fit into the letter prompt, using its real example.</p>
+    </div>
+
+    <div class="method-grid">
+      <div class="method-base">
+        <span class="cmd">/letter</span>
+        <p class="muted">about fixing the dripping kitchen tap</p>
+      </div>
+
+      <div class="detail-col" data-detail="1" style="--d:180ms">
+        <span class="detail-rule" aria-hidden="true"></span>
+        <p class="detail-q">Who is it for?</p>
+        <p class="detail-a">my landlord</p>
+      </div>
+
+      <div class="detail-col" data-detail="2" style="--d:340ms">
+        <span class="detail-rule" aria-hidden="true"></span>
+        <p class="detail-q">What matters?</p>
+        <p class="detail-a">Tone: friendly but firm</p>
+      </div>
+
+      <div class="detail-col" data-detail="3" style="--d:500ms">
+        <span class="detail-rule" aria-hidden="true"></span>
+        <p class="detail-q">What do you need back?</p>
+        <p class="detail-a">a short, polite letter</p>
+      </div>
+    </div>
+
+    <div class="slot-bar">
+      <div class="slot-top">
+        <span class="slot-label">See the details slot into <code class="red m">/letter</code></span>
+        <button class="btn btn-ghost btn-sm" id="fillToggle" type="button" aria-pressed="false">Fill in the example details</button>
+      </div>
+      <p class="slot-text" id="slotSentence">
+        <code class="red m">/letter</code> Today is <span class="slot-tok" data-empty="[date]" data-filled="Monday, March 2, 2026">[date]</span>. Write a short, polite letter to <span class="slot-tok" data-empty="[who it's to]" data-filled="my landlord">[who it's to]</span> about <span class="slot-tok" data-empty="[what you need]" data-filled="fixing the dripping kitchen tap">[what you need]</span>. Tone: <span class="slot-tok" data-empty="[friendly / firm / formal]" data-filled="friendly but firm">[friendly / firm / formal]</span>.
+      </p>
+    </div>
+
+    <div class="method-foot">
+      <p class="muted">Read it before sending and fill in every [blank] with the right names, dates and facts.</p>
+      <a class="link" href="#anim-3">See the letter prompt <span class="arr" aria-hidden="true">&rarr;</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- =================================================================
+     ANIMATION 03: Prompt Bracket Scan and Copy Confirmation
+     ================================================================= -->
+<section class="demo-sec prompt-sec" id="anim-3" data-observe aria-labelledby="h-prompt">
+  <div class="wrap">
+    <p class="cap"><b>Animation 03</b> Prompt Bracket Scan &amp; Copy Confirmation (scroll underline scan + tap copy)</p>
+    <p class="eyebrow">/letter</p>
+    <div class="prompt-layout">
+      <div class="prompt-card">
+        <span class="copy-sweep" id="copySweep" aria-hidden="true"></span>
+        <div class="prompt-head">
+          <h2 id="h-prompt">What is the prompt?</h2>
+          <button class="btn copy-btn" id="copyBtn" type="button">
+            <span class="ico-wrap" aria-hidden="true">
+              <svg class="i ico-copy" viewBox="0 0 32 32"><use href="#s-copy"/></svg>
+              <svg class="i ico-ok" viewBox="0 0 32 32"><path pathLength="100" d="M7 16.5l6 6L25 10"/></svg>
+            </span>
+            <span id="copyLabel">Copy prompt</span>
+          </button>
+          <span class="sr-only" id="copyLive" aria-live="polite"></span>
+        </div>
+        <div class="prompt-body">
+          <p id="letterPromptText">
+            <span class="m red">/letter</span> Today is <span class="brk" style="--bd:120ms">[date]</span>. Write a short, polite letter to <span class="brk" style="--bd:210ms">[who it's to]</span> about <span class="brk" style="--bd:300ms">[what you need]</span>. Tone: <span class="brk" style="--bd:390ms">[friendly / firm / formal]</span>. Keep it under 200 words, say clearly what I am asking for and by when, and end with a polite sign-off. Use only the facts I give you. If you need a detail like a name or date, leave a <span class="brk" style="--bd:480ms">[blank]</span> for me to fill in.
+          </p>
+          <p class="prompt-tip">Paste it, then fill in the <span class="brk" style="--bd:570ms">[brackets]</span>.</p>
+        </div>
+      </div>
+
+      <aside class="give-box" aria-labelledby="h-give">
+        <h3 id="h-give">What should I give it?</h3>
+        <ol class="give-list">
+          <li style="--gd:120ms"><span class="give-num">01</span><span>Today's date</span></li>
+          <li style="--gd:200ms"><span class="give-num">02</span><span>Who the letter is to</span></li>
+          <li style="--gd:280ms"><span class="give-num">03</span><span>What you want them to do</span></li>
+          <li style="--gd:360ms"><span class="give-num">04</span><span>The tone you want</span></li>
+          <li style="--gd:440ms"><span class="give-num">05</span><span>Any deadline or key facts</span></li>
+        </ol>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- =================================================================
+     ANIMATION 04: Fact-Check Ledger (/tldr)
+     ================================================================= -->
+<section class="demo-sec ledger-sec" id="anim-4" data-observe aria-labelledby="h-ledger">
+  <div class="wrap">
+    <p class="cap"><b>Animation 04</b> Fact-Check Ledger (red margin draw + row-by-row check marks)</p>
+    <p class="eyebrow">/tldr</p>
+    <div class="ledger-wrap">
+      <div class="ledger" id="ledgerBox">
+        <span class="ledger-bar" aria-hidden="true"></span>
+        <h2 id="h-ledger" style="font-size:24px;margin-bottom:16px">What should I check?</h2>
+
+        <div role="table" aria-labelledby="h-ledger">
+          <div role="rowgroup">
+            <div class="ledger-head" role="row">
+              <span role="columnheader">In the original</span>
+              <span role="columnheader">In the answer</span>
+            </div>
+          </div>
+
+          <div role="rowgroup">
+            <div class="ledger-row" role="row" style="--rd:140ms">
+              <span class="ledger-orig" role="cell">January 1</span>
+              <span class="ledger-ans" role="cell">
+                <svg class="ledger-chk" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="100" d="M4.5 12.5l4.8 4.8L19.5 7"/></svg>
+                <span>January 1</span>
+              </span>
+            </div>
+
+            <div class="ledger-row" role="row" style="--rd:380ms">
+              <span class="ledger-orig" role="cell">21 days</span>
+              <span class="ledger-ans" role="cell">
+                <svg class="ledger-chk" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="100" d="M4.5 12.5l4.8 4.8L19.5 7"/></svg>
+                <span>21 days</span>
+              </span>
+            </div>
+
+            <div class="ledger-row" role="row" style="--rd:620ms">
+              <span class="ledger-orig" role="cell">14</span>
+              <span class="ledger-ans" role="cell">
+                <svg class="ledger-chk" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="100" d="M4.5 12.5l4.8 4.8L19.5 7"/></svg>
+                <span>14</span>
+              </span>
+            </div>
+
+            <div class="ledger-row" role="row" style="--rd:860ms">
+              <span class="ledger-orig" role="cell">5 business days</span>
+              <span class="ledger-ans" role="cell">
+                <svg class="ledger-chk" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="100" d="M4.5 12.5l4.8 4.8L19.5 7"/></svg>
+                <span>5 business days</span>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <p class="ledger-note">Summaries can drop details; check the original for dates and numbers.</p>
+      </div>
+      <div class="ledger-actions">
+        <button class="btn btn-ghost btn-sm" id="replayLedger" type="button">Replay checks</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =================================================================
+     ANIMATION 05: Text Shortcut Unfold (/tldr + Space)
+     ================================================================= -->
+<section class="demo-sec" id="anim-5" aria-labelledby="h-shortcut">
+  <div class="wrap">
+    <p class="cap"><b>Animation 05</b> Text Shortcut Unfold (user-started key sequence + sliding device tabs)</p>
+    <p class="eyebrow">Text shortcuts</p>
+    <h2 id="h-shortcut" style="margin-bottom:10px">Type less next time.</h2>
+    <p class="lede" style="margin-bottom:26px">Save a prompt as a text replacement on your device. Your device fills it in for you.</p>
+
+    <div class="shortcut-grid">
+      <div class="shortcut-stage">
+        <div class="keys-row" role="group" aria-label="Shortcut sequence: /tldr plus Space expands to the full prompt">
+          <kbd class="keycap red" id="keySlash">/tldr</kbd>
+          <span class="keys-plus" aria-hidden="true">+</span>
+          <kbd class="keycap" id="keySpace">Space</kbd>
+          <svg class="keys-arrow" id="keysArrow" viewBox="0 0 24 18" aria-hidden="true">
+            <path pathLength="100" d="M2 9h19M15 3.5L21 9l-6 5.5"/>
+          </svg>
+          <svg class="i" style="width:24px;height:24px" aria-hidden="true"><use href="#s-paper"/></svg>
+        </div>
+
+        <div class="sim-input">
+          <span class="sim-typed" id="simTyped">/tldr + Space</span>
+          <span class="sim-badge" id="simBadge">Expanded prompt</span>
+        </div>
+
+        <div class="sim-out" id="simOut">
+          <p><span class="m red">/tldr</span> Give me a TL;DR (too long; didn't read) of the text below: <span class="s-brk">[number]</span> bullets with the main points, then one line on what I should do, if anything. Use only what the text says.</p>
+          <p style="margin-top:12px">Text:<br><span class="s-brk">[paste text]</span></p>
+        </div>
+
+        <div class="shortcut-bar">
+          <button class="btn" id="playShortcut" type="button">Watch /tldr + Space expand</button>
+          <span class="shortcut-status" id="shortcutStatus" aria-live="polite">Your device fills in the full prompt; /tldr is a label you save as a text shortcut.</span>
+        </div>
+      </div>
+
+      <div class="setup-card">
+        <h3>Set it up on your device</h3>
+        <div class="tabs" role="tablist" aria-label="Device setup steps">
+          <button class="tab" type="button" role="tab" aria-selected="true" data-idx="0" id="t-iphone" aria-controls="setupPanel">iPhone</button>
+          <button class="tab" type="button" role="tab" aria-selected="false" data-idx="1" id="t-mac" aria-controls="setupPanel">Mac</button>
+          <button class="tab" type="button" role="tab" aria-selected="false" data-idx="2" id="t-android" aria-controls="setupPanel">Android</button>
+          <button class="tab" type="button" role="tab" aria-selected="false" data-idx="3" id="t-windows" aria-controls="setupPanel">Windows</button>
+          <span class="tab-ind" id="tabInd" aria-hidden="true"></span>
+        </div>
+        <div class="tab-panel" id="setupPanel" role="tabpanel" aria-labelledby="t-iphone">
+          <p>Open text replacement settings and add <code class="m red">/tldr</code> as the shortcut:</p>
+          <p class="path-code">Settings &gt; General &gt; Keyboard &gt; Text Replacement &gt; +</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="wrap foot">
+  Slash Guide motion system demo. White paper, ink #171717, one red #C81018. Respects prefers-reduced-motion.
+</footer>
+
+<script>
+(function(){
+  'use strict';
+
+  var root = document.documentElement;
+  var mq = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : {matches:false};
+  function isReduced(){ return !!mq.matches; }
+
+  /* -----------------------------------------------------------------
+     Theme toggle (light / dark preview)
+     ----------------------------------------------------------------- */
+  var themeBtn = document.getElementById('themeBtn');
+  if(themeBtn){
+    themeBtn.addEventListener('click', function(){
+      var dark = root.getAttribute('data-theme') === 'dark' ||
+        (!root.getAttribute('data-theme') && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      root.setAttribute('data-theme', dark ? 'light' : 'dark');
+    });
+  }
+
+  /* -----------------------------------------------------------------
+     Reading progress hairline (passive scroll, transform only)
+     ----------------------------------------------------------------- */
+  var progressBar = document.getElementById('progressBar');
+  var rafPending = false;
+  function updateProgress(){
+    rafPending = false;
+    if(!progressBar || isReduced()) return;
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    var ratio = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+    progressBar.style.transform = 'scaleX(' + ratio.toFixed(4) + ')';
+  }
+  window.addEventListener('scroll', function(){
+    if(!rafPending){ rafPending = true; requestAnimationFrame(updateProgress); }
+  }, {passive:true});
+  updateProgress();
+
+  /* -----------------------------------------------------------------
+     Shared one-shot IntersectionObserver + safety nets
+     ----------------------------------------------------------------- */
+  var observed = Array.prototype.slice.call(document.querySelectorAll('[data-observe]'));
+  function reveal(el){ el.classList.add('is-in'); }
+
+  function activateAll(){
+    var hero = document.getElementById('heroTrace');
+    if(hero) hero.classList.add('is-in');
+    observed.forEach(reveal);
+  }
+
+  if(!isReduced() && 'IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          reveal(entry.target);
+          io.unobserve(entry.target);
+        }
+      });
+    }, {threshold:0.22, rootMargin:'0px 0px -6% 0px'});
+
+    observed.forEach(function(el){ io.observe(el); });
+
+    /* Safety net 1: mark elements already scrolled past */
+    window.addEventListener('scroll', function(){
+      observed.forEach(function(el){
+        if(!el.classList.contains('is-in') && el.getBoundingClientRect().top < window.innerHeight * 0.9){
+          reveal(el);
+          io.unobserve(el);
+        }
+      });
+    }, {passive:true});
+
+    /* Safety net 2: 5.5 s fallback for any element in view */
+    setTimeout(function(){
+      observed.forEach(function(el){
+        var r = el.getBoundingClientRect();
+        if(r.top < window.innerHeight){ reveal(el); io.unobserve(el); }
+      });
+    }, 5500);
+  } else {
+    activateAll();
+  }
+
+  /* Respond if reduced motion is toggled live */
+  if(mq.addEventListener){
+    mq.addEventListener('change', function(){
+      if(isReduced()){
+        root.classList.remove('sg-anim');
+        activateAll();
+      }
+    });
+  }
+
+  /* -----------------------------------------------------------------
+     ANIMATION 01: Hero Proof-Trace (on load + hover twin pairing + replay)
+     ----------------------------------------------------------------- */
+  var heroTrace = document.getElementById('heroTrace');
+  var replayTrace = document.getElementById('replayTrace');
+
+  function runHeroTrace(){
+    if(!heroTrace) return;
+    if(isReduced()){ heroTrace.classList.add('is-in'); return; }
+    heroTrace.classList.remove('is-in');
+    void heroTrace.offsetWidth;
+    requestAnimationFrame(function(){ heroTrace.classList.add('is-in'); });
+  }
+
+  if(heroTrace){
+    if(isReduced()){
+      heroTrace.classList.add('is-in');
+    } else {
+      setTimeout(runHeroTrace, 220);
+    }
+
+    var facts = Array.prototype.slice.call(heroTrace.querySelectorAll('.fact'));
+    function setPair(id, on){
+      facts.forEach(function(f){
+        if(f.getAttribute('data-fact') === id){
+          f.classList.toggle('is-lit', on);
+        } else if(on){
+          f.classList.remove('is-lit');
+        }
+      });
+    }
+    facts.forEach(function(f){
+      var id = f.getAttribute('data-fact');
+      f.addEventListener('mouseenter', function(){ setPair(id, true); });
+      f.addEventListener('mouseleave', function(){ setPair(id, false); });
+    });
+  }
+  if(replayTrace){
+    replayTrace.addEventListener('click', runHeroTrace);
+  }
+
+  /* -----------------------------------------------------------------
+     ANIMATION 02: Method Bracket Fill Toggle
+     ----------------------------------------------------------------- */
+  var fillToggle = document.getElementById('fillToggle');
+  var slotTokens = Array.prototype.slice.call(document.querySelectorAll('.slot-tok'));
+  var detailCols = Array.prototype.slice.call(document.querySelectorAll('.detail-col'));
+  var isFilled = false;
+  var fillTimers = [];
+
+  if(fillToggle){
+    fillToggle.addEventListener('click', function(){
+      fillTimers.forEach(clearTimeout);
+      fillTimers = [];
+      isFilled = !isFilled;
+      fillToggle.setAttribute('aria-pressed', String(isFilled));
+      fillToggle.textContent = isFilled ? 'Show the empty [brackets]' : 'Fill in the example details';
+
+      detailCols.forEach(function(col){ col.classList.toggle('is-filled', isFilled); });
+
+      slotTokens.forEach(function(tok, idx){
+        var nextText = isFilled ? tok.getAttribute('data-filled') : tok.getAttribute('data-empty');
+        if(isReduced()){
+          tok.textContent = nextText;
+          tok.classList.toggle('is-done', isFilled);
+          return;
+        }
+        var t1 = setTimeout(function(){
+          tok.classList.add('is-swapping');
+          var t2 = setTimeout(function(){
+            tok.textContent = nextText;
+            tok.classList.toggle('is-done', isFilled);
+            tok.classList.remove('is-swapping');
+          }, 140);
+          fillTimers.push(t2);
+        }, idx * 120);
+        fillTimers.push(t1);
+      });
+    });
+  }
+
+  /* -----------------------------------------------------------------
+     ANIMATION 03: Copy Prompt Confirmation
+     ----------------------------------------------------------------- */
+  var copyBtn = document.getElementById('copyBtn');
+  var copyLabel = document.getElementById('copyLabel');
+  var copyLive = document.getElementById('copyLive');
+  var copySweep = document.getElementById('copySweep');
+  var letterPrompt = "/letter Today is [date]. Write a short, polite letter to [who it's to] about [what you need]. Tone: [friendly / firm / formal]. Keep it under 200 words, say clearly what I am asking for and by when, and end with a polite sign-off. Use only the facts I give you. If you need a detail like a name or date, leave a [blank] for me to fill in.";
+  var copyTimer = null;
+  var sweepTimer = null;
+
+  if(copyBtn){
+    copyBtn.addEventListener('click', function(){
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(letterPrompt).catch(function(){});
+      }
+      clearTimeout(copyTimer);
+      clearTimeout(sweepTimer);
+
+      copyBtn.classList.add('is-copied');
+      copyLabel.textContent = 'Copied. Fill in the [brackets].';
+      copyLive.textContent = 'Prompt copied to clipboard. Paste it, then fill in the brackets.';
+
+      if(copySweep && !isReduced()){
+        copySweep.classList.remove('is-go', 'is-fade');
+        void copySweep.offsetWidth;
+        copySweep.classList.add('is-go');
+        sweepTimer = setTimeout(function(){
+          copySweep.classList.remove('is-go');
+          copySweep.classList.add('is-fade');
+        }, 900);
+      }
+
+      copyTimer = setTimeout(function(){
+        copyBtn.classList.remove('is-copied');
+        copyLabel.textContent = 'Copy prompt';
+      }, 2400);
+    });
+  }
+
+  /* -----------------------------------------------------------------
+     ANIMATION 04: Replay Fact-Check Ledger
+     ----------------------------------------------------------------- */
+  var ledgerSec = document.getElementById('anim-4');
+  var replayLedger = document.getElementById('replayLedger');
+  if(replayLedger && ledgerSec){
+    replayLedger.addEventListener('click', function(){
+      if(isReduced()){ ledgerSec.classList.add('is-in'); return; }
+      ledgerSec.classList.remove('is-in');
+      void ledgerSec.offsetWidth;
+      requestAnimationFrame(function(){ ledgerSec.classList.add('is-in'); });
+    });
+  }
+
+  /* -----------------------------------------------------------------
+     ANIMATION 05: Text Shortcut Unfold + Device Tabs
+     ----------------------------------------------------------------- */
+  var playShortcut = document.getElementById('playShortcut');
+  var keySlash = document.getElementById('keySlash');
+  var keySpace = document.getElementById('keySpace');
+  var keysArrow = document.getElementById('keysArrow');
+  var simTyped = document.getElementById('simTyped');
+  var simBadge = document.getElementById('simBadge');
+  var simOut = document.getElementById('simOut');
+  var shortcutStatus = document.getElementById('shortcutStatus');
+  var scTimers = [];
+
+  function clearScTimers(){
+    scTimers.forEach(clearTimeout);
+    scTimers = [];
+  }
+
+  if(playShortcut){
+    playShortcut.addEventListener('click', function(){
+      clearScTimers();
+
+      if(isReduced()){
+        simTyped.textContent = '/tldr + Space';
+        simBadge.textContent = 'Expanded prompt';
+        simOut.classList.remove('is-closed');
+        simOut.classList.add('is-open');
+        shortcutStatus.textContent = 'Expanded immediately: /tldr + Space fills in the full prompt.';
+        return;
+      }
+
+      /* Reset stage cleanly */
+      keySlash.classList.add('is-active');
+      keySpace.classList.remove('is-down');
+      keysArrow.classList.remove('is-draw');
+      keysArrow.classList.add('is-reset');
+      simOut.classList.remove('is-open');
+      simOut.classList.add('is-closed');
+      simTyped.textContent = '';
+      simBadge.textContent = 'Typing shortcut...';
+      shortcutStatus.textContent = 'Typing /tldr...';
+
+      var chars = '/tldr';
+      for(var c = 0; c < chars.length; c++){
+        (function(i){
+          scTimers.push(setTimeout(function(){
+            simTyped.textContent = chars.slice(0, i + 1);
+          }, 70 + i * 65));
+        })(c);
+      }
+
+      /* Press Space at 440 ms */
+      scTimers.push(setTimeout(function(){
+        keySlash.classList.remove('is-active');
+        keySpace.classList.add('is-down');
+        simTyped.textContent = '/tldr + Space';
+        simBadge.textContent = 'Replacing...';
+        shortcutStatus.textContent = 'Space expands your saved text replacement...';
+      }, 440));
+
+      /* Draw arrow at 640 ms */
+      scTimers.push(setTimeout(function(){
+        keySpace.classList.remove('is-down');
+        keysArrow.classList.remove('is-reset');
+        keysArrow.classList.add('is-draw');
+      }, 640));
+
+      /* Unfold full prompt at 840 ms */
+      scTimers.push(setTimeout(function(){
+        simOut.classList.remove('is-closed');
+        simOut.classList.add('is-open');
+        simBadge.textContent = 'Expanded prompt';
+        shortcutStatus.textContent = 'Done. Your device filled in the full prompt; /tldr is a label you save as a text shortcut.';
+      }, 840));
+    });
+  }
+
+  /* Device tabs */
+  var setupData = [
+    {
+      label:'t-iphone',
+      lead:'Open text replacement settings and add /tldr as the shortcut:',
+      path:'Settings > General > Keyboard > Text Replacement > +'
+    },
+    {
+      label:'t-mac',
+      lead:'Open keyboard settings on your Mac and add /tldr:',
+      path:'System Settings > Keyboard > Text Replacements > +'
+    },
+    {
+      label:'t-android',
+      lead:'Use Gboard clipboard pinning to keep the prompt ready:',
+      path:'Gboard has no official text shortcut. Pin the prompt in the Gboard clipboard instead.'
+    },
+    {
+      label:'t-windows',
+      lead:'Use Windows clipboard history to pin the prompt:',
+      path:'Press Windows logo key + V to open clipboard history, then pin the prompt.'
+    }
+  ];
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+  var tabInd = document.getElementById('tabInd');
+  var setupPanel = document.getElementById('setupPanel');
+  var tabTimer = null;
+
+  tabs.forEach(function(tab){
+    tab.addEventListener('click', function(){
+      var idx = Number(tab.getAttribute('data-idx'));
+      var item = setupData[idx];
+      if(!item) return;
+
+      tabs.forEach(function(t){ t.setAttribute('aria-selected', t === tab ? 'true' : 'false'); });
+      if(tabInd){ tabInd.style.transform = 'translateX(' + (idx * 100) + '%)'; }
+      setupPanel.setAttribute('aria-labelledby', item.label);
+
+      function writePanel(){
+        setupPanel.innerHTML = '';
+        var p1 = document.createElement('p');
+        p1.textContent = item.lead;
+        var p2 = document.createElement('p');
+        p2.className = 'path-code';
+        p2.textContent = item.path;
+        setupPanel.appendChild(p1);
+        setupPanel.appendChild(p2);
+      }
+
+      clearTimeout(tabTimer);
+      if(isReduced()){
+        writePanel();
+        return;
+      }
+      setupPanel.classList.remove('is-show');
+      setupPanel.classList.add('is-swap');
+      tabTimer = setTimeout(function(){
+        writePanel();
+        setupPanel.classList.remove('is-swap');
+        setupPanel.classList.add('is-show');
+      }, 110);
+    });
+  });
+})();
+</script>
+</body>
+</html>
