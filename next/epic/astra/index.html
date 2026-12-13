@@ -1,0 +1,1197 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f8f6f0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src 'none'; connect-src 'none'; media-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Slash Guide | Red Thread</title>
+<style>
+:root{
+ --paper:#f8f6f0;--sheet:#fffefa;--ink:#1c1b19;--muted:#514d46;
+ --red:#c81018;--darkred:#a50c15;--soft:#eee9df;--line:#d5cfc2;
+ --control:#8c8579;--rose:#fbe5df;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,Helvetica,sans-serif;
+ --mono:ui-monospace,"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+ --shadow:0 7px 17px #3d2c1917,0 1px 3px #3d2c1914
+}
+*{box-sizing:border-box}
+html{background:#e5e1d9;font-family:var(--sans);font-size:18px;color:var(--ink);-webkit-text-size-adjust:100%;scroll-padding-bottom:100px}
+body{margin:0;font-size:18px;line-height:1.45;min-height:100vh}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;padding:0;background:none;text-align:inherit;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:disabled{cursor:default}
+button:active:not(:disabled){transform:scale(.98)}
+button,input,textarea,summary{outline-offset:4px}
+:focus-visible{outline:3px solid #155aa4}
+button svg{pointer-events:none}
+input,textarea{min-width:0}
+svg{display:block;flex-shrink:0}
+.icon{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round}
+h1,h2,h3,p,figure,blockquote,ul{margin:0}
+h1,h2,h3{line-height:1.09;letter-spacing:-.045em}
+h1{font-size:clamp(34px,9.9vw,44px);font-weight:780}
+h2{font-size:29px;font-weight:750}
+h3{font-size:22px}
+p,li{font-size:18px}
+strong,b{font-weight:700}
+[hidden]{display:none!important}
+::selection{background:#f5c7be}
+.app{position:relative;max-width:480px;width:100%;min-height:100dvh;margin:auto;background:var(--paper);box-shadow:0 0 36px #37312615}
+#main{padding:0 20px calc(110px + env(safe-area-inset-bottom));min-height:75vh;overflow-wrap:anywhere}
+#main:focus{outline:none}
+.mast{height:66px;padding:0 18px 0 20px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);gap:8px}
+.brand{display:flex;align-items:center;gap:8px;font-size:24px;font-weight:800;letter-spacing:-1.2px;min-height:44px;white-space:nowrap}
+.brand svg{width:26px;height:31px}
+.mast-actions{display:flex;gap:3px;align-items:center}
+.iconbtn{width:44px;height:44px;border-radius:50%;display:inline-flex;justify-content:center;align-items:center;flex-shrink:0}
+.iconbtn:hover{background:var(--soft)}
+.mast-actions .iconbtn:last-child{border:1px solid var(--control);background:var(--sheet)}
+.eyebrow,.label,.art-label{font-size:12px;font-weight:750;letter-spacing:.085em;text-transform:uppercase;line-height:1.4}
+.eyebrow{display:flex;align-items:center;gap:7px;color:var(--darkred)}
+.eyebrow:before{content:"";width:15px;height:2px;background:var(--red);flex-shrink:0}
+.label,.muted{color:var(--muted)}
+.meta{font-size:15px;line-height:1.4;font-weight:560;color:var(--muted)}
+.kicker{display:flex;align-items:center;justify-content:space-between;gap:9px;min-height:56px;padding-top:5px}
+.kicker .eyebrow{font-size:11px;letter-spacing:.05em}
+.level-button{min-height:44px;padding:0 11px;display:flex;align-items:center;gap:5px;background:var(--sheet);border:1px solid var(--control);border-radius:30px;font-size:15px;font-weight:650;flex-shrink:0}
+.level-button .icon{width:16px;height:16px}
+.level-button .icon:first-child{color:var(--darkred);width:18px;height:18px}
+.task-title{margin:4px 0 18px}
+.command{display:inline-flex;align-items:center;font:600 15px/1.3 var(--mono);padding:5px 8px;color:var(--darkred);background:var(--rose);border-radius:6px;white-space:nowrap}
+.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,480px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));z-index:20;background:#fffefa;border-top:1px solid #c4bcae;padding:7px 8px calc(8px + env(safe-area-inset-bottom))}
+.nav button{position:relative;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:4px;min-height:54px;color:var(--muted);font-size:13px;font-weight:650;line-height:1.2}
+.nav button.active{color:var(--red)}
+.nav button.active:before{content:"";position:absolute;top:-8px;width:28px;height:3px;background:var(--red);border-radius:0 0 4px 4px}
+.nav .icon{width:24px;height:24px}
+.save-dot{width:8px;height:8px;background:var(--red);border:1px solid #fff;border-radius:50%;position:absolute;top:3px;margin-left:23px}
+.primary,.outline,.secondary,.text-button{min-height:54px;display:flex;align-items:center;justify-content:center;gap:9px;border-radius:15px;padding:12px 14px;font-size:18px;font-weight:690;line-height:1.2;letter-spacing:-.025em;text-align:center}
+.primary{background:var(--red);color:white;box-shadow:0 3px 0 #930a11}
+.primary:hover{background:#ae0d15}
+.primary:active{box-shadow:none}
+.secondary{background:var(--ink);color:white}
+.outline{background:var(--sheet);border:1px solid var(--control)}
+.text-button{min-height:44px;color:var(--darkred);padding:9px 0}
+.text-button .icon{width:19px;height:19px}
+.full{width:100%}
+.copyrow{display:flex;align-items:stretch;gap:10px;margin-top:17px}
+.copyrow .primary{flex:1;min-width:0;min-height:56px}
+.bookmark{width:56px;border:1px solid var(--control);background:var(--sheet);border-radius:15px;display:grid;place-items:center;flex-shrink:0}
+.bookmark.saved{color:var(--red);border-color:var(--red);background:var(--rose)}
+.bookmark.saved .icon{fill:var(--red)}
+.bookmark.new .icon{animation:clip .5s ease-out both}
+@keyframes clip{0%{transform:translateY(-9px) rotate(-15deg)}55%{transform:translateY(3px) rotate(6deg)}100%{transform:none}}
+.actions{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 0;border-bottom:1px solid var(--line)}
+.actions button{font-size:18px;min-height:44px}
+.actions .read{color:var(--muted);font-weight:630;text-decoration:underline;text-underline-offset:4px}
+.actions .text-button{gap:5px}
+.switch{width:100%;min-height:62px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:18px;font-weight:630;letter-spacing:-.02em}
+.switch span{display:flex;gap:10px;align-items:center}
+.switch span .icon{color:var(--red)}
+.switch>.icon{width:19px;color:var(--muted)}
+/* Paper scene */
+.scene{border-radius:19px;border:1px solid #cfc7b7;overflow:hidden;background:var(--sheet);isolation:isolate;box-shadow:0 3px 0 #3e332c05}
+.world{position:relative;isolation:isolate;padding:17px 16px 19px;background-color:#eae5d9;background-image:radial-gradient(#91857038 .75px,transparent .85px),linear-gradient(122deg,#fff9ed73,transparent 54%,#b7a98b22);background-size:10px 10px,100% 100%;overflow:hidden}
+.world:after{content:"";position:absolute;inset:0;z-index:9;pointer-events:none;box-shadow:inset 0 0 28px #6a4c1e0c}
+.source-layer{position:relative;min-height:128px;display:flex;align-items:center}
+.source-paper{position:relative;width:81%;margin-left:17%;padding:15px 20px 24px 24%;min-height:113px;transform:rotate(3deg);background:#fffdf4;border:1px solid #d9cfbb;border-radius:3px;box-shadow:1px 3px 4px #5b462723,2px 10px 15px #5b462712}
+.source-paper:after{content:"";position:absolute;left:28%;right:9%;bottom:13px;height:1px;background:#d7cbb4;box-shadow:0 6px #e2dac6}
+.art-label{color:#584b3a;font-size:11px;display:flex;align-items:center;gap:5px;letter-spacing:.06em}
+.source-quote{font-size:19px;line-height:1.17;font-weight:710;letter-spacing:-.03em;margin-top:7px;position:relative}
+.source-quote mark,.answer-quote mark{background:none;color:inherit;position:relative;isolation:isolate}
+.source-quote mark:after,.answer-quote mark:after{position:absolute;content:"";left:0;right:0;height:5px;bottom:0;background:#f7baaa;z-index:-1;transform-origin:left;animation:paint .5s 1.5s ease-out both}
+.answer-quote mark:after{transform-origin:right;animation-delay:.1s}
+@keyframes paint{from{transform:scaleX(.05)}to{transform:scaleX(1)}}
+.calendar{position:absolute;left:3%;top:1px;width:34%;max-width:130px;height:121px;transform:rotate(-9deg);z-index:3;perspective:500px;filter:drop-shadow(2px 6px 4px #412b182f);animation:cal-lift 2.6s cubic-bezier(.3,.1,.25,1) both}
+@keyframes cal-lift{0%,34%{transform:rotate(-9deg)}60%{transform:translateY(-6px) rotate(-4deg)}100%{transform:rotate(-9deg)}}
+.calendar:before,.calendar:after{content:"";position:absolute;inset:3% 0 -4% 0;background:#efe9dd;border:1px solid #c9bfad;border-radius:5px;z-index:-1}
+.calendar:after{inset:2% 0 -2% 0;transform:rotate(1.7deg);background:#f5f0e6}
+.cal-back,.cal-page{position:absolute;inset:0;overflow:hidden;border-radius:5px;background:#fffefa}
+.cal-page{transform-origin:50% 8%;animation:fold 2.45s .12s ease-in-out both;backface-visibility:hidden}
+@keyframes fold{0%,29%{transform:rotateX(0)}43%{transform:rotateX(-40deg);box-shadow:0 10px 10px #38220f30}68%,100%{transform:rotateX(0)}}
+.cal-month{background:linear-gradient(100deg,#ad0b13,#cf171f);height:27%;color:white;display:flex;align-items:flex-end;justify-content:center;padding:0 1px 5px;font-size:12px;font-weight:800;letter-spacing:.02em}
+.cal-six{height:56%;display:flex;align-items:center;justify-content:center;font-size:69px;font-weight:800;line-height:.95;letter-spacing:-.09em;padding-right:6%;color:#24211e}
+.cal-fri{line-height:1;font-size:12px;font-weight:780;letter-spacing:.15em;color:#9d1017;text-align:center}
+.ring{position:absolute;top:-6%;width:9%;height:16%;z-index:5;border:1px solid #59524a;border-radius:10px;background:linear-gradient(90deg,#45423e,#f5f0e9 32%,#b0a99f 55%,#4a453d 90%);box-shadow:0 2px 1px #4606088f}
+.ring.a{left:19%}.ring.b{right:19%}
+.art-object{position:absolute;left:0;top:-3px;width:38%;height:130px;z-index:3;filter:drop-shadow(3px 6px 4px #4b391b2b);transform:rotate(-8deg);animation:object-lift 2.5s ease-in-out both}
+.art-object svg{width:100%;height:100%}
+@keyframes object-lift{0%,25%{transform:rotate(-8deg)}54%{transform:translateY(-6px) rotate(-3deg)}100%{transform:rotate(-8deg)}}
+.art-drop{animation:drop 1.6s .25s ease-in both;transform-box:fill-box;transform-origin:center}
+@keyframes drop{0%,23%{transform:translateY(-7px) scale(.7)}70%{transform:translateY(9px) scale(1.1)}100%{transform:translateY(4px)}}
+.answer-paper{position:relative;z-index:4;background:#fffefa;margin:0 2% 0 1%;padding:15px 32px 19px 17px;min-height:101px;border:1px solid #d8cdb9;transform:rotate(-2deg);border-radius:3px;box-shadow:0 3px 4px #493a2924,0 10px 19px #5539111d;animation:paper-in .65s cubic-bezier(.2,.7,.27,1) both}
+@keyframes paper-in{from{transform:translateY(14px) rotate(1deg)}to{transform:rotate(-2deg)}}
+.answer-paper .art-label{color:#524b42}
+.answer-paper .art-label .icon{width:15px;height:15px}
+.answer-quote{font-size:21px;line-height:1.24;letter-spacing:-.033em;font-weight:560;margin-top:7px;overflow-wrap:anywhere}
+.answer-quote .hole{display:inline;background:#e9e3d6;border-bottom:2px dotted var(--red);padding:2px 3px;box-decoration-break:clone;-webkit-box-decoration-break:clone;box-shadow:inset 1px 2px 4px #4e321935;animation:cutout 1.3s .45s ease both;font-family:var(--mono);font-size:18px;letter-spacing:-.04em}
+@keyframes cutout{from{box-shadow:none;background:#fffefa}to{box-shadow:inset 1px 2px 4px #4e321935;background:#e9e3d6}}
+.thread{position:absolute;pointer-events:none;top:35%;right:1px;width:54px;height:46%;z-index:7;overflow:visible}
+.thread .strand{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;animation:sew 1.6s .3s cubic-bezier(.4,0,.25,1) both}
+.thread .shadowline{stroke:#6d101580;stroke-width:3.5;transform:translate(1px,1.8px)}
+.thread .cord{stroke:#bd1119;stroke-width:3.3}
+.thread .shine{stroke:#ff756b;stroke-width:.7;transform:translate(-.4px,-.7px)}
+.thread .endpin{transform-box:fill-box;transform-origin:center;animation:pin .5s 1.65s ease-out both}
+@keyframes sew{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes pin{0%{transform:scale(.4)}55%{transform:scale(1.4)}100%{transform:scale(1)}}
+.scene-bottom{display:flex;gap:11px;align-items:center;min-height:66px;padding:10px 9px 10px 15px;background:var(--sheet);border-top:1px solid #d6cdbd}
+.scene-bottom p{font-size:18px;line-height:1.3;letter-spacing:-.023em;font-weight:550;flex:1}
+.scene-bottom .iconbtn{border:1px solid var(--control);color:var(--darkred)}
+.scene-bottom .iconbtn .icon{width:20px;height:20px}
+.still-label{font-size:12px;font-weight:700;letter-spacing:.04em;color:var(--muted);padding:6px 0}
+.pin{width:12px;height:12px;border-radius:50%;background:var(--red);box-shadow:0 0 0 3px #f9ded7;flex-shrink:0;position:relative}
+.pin:after{position:absolute;content:"";width:4px;height:4px;background:white;border-radius:50%;left:4px;top:4px}
+.pin.missing{width:15px;height:15px;border-radius:2px;background:transparent;border:2px dashed var(--red);box-shadow:none}
+.pin.missing:after{display:none}
+.pin.suggested{transform:rotate(45deg);border-radius:2px}
+.pin.changed{border-radius:1px;transform:rotate(-15deg)}
+/* Reading and navigation */
+.pagehead{padding:24px 0 20px}
+.pagehead h1{margin-top:10px}
+.pagehead p{color:var(--muted);margin-top:13px}
+.back{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-size:18px;font-weight:630;color:var(--muted)}
+.back .icon{width:19px;height:19px}
+.subtop,.labelrow,.list-head,.support{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.subtop{padding:12px 0}
+.labelrow{margin:18px 0 10px}
+.list-head{margin:24px 0 9px}
+.list-head h2{font-size:24px}
+.support{align-items:flex-start;margin-top:17px}
+.support p{flex:1;color:var(--muted)}
+.spaced{margin-top:18px}
+.section{margin-top:26px}
+.section h2,.section h3{margin-bottom:12px}
+.stack{display:grid;gap:11px;min-width:0}
+.card,.check-card{border:1px solid var(--line);background:var(--sheet);padding:18px;border-radius:16px}
+.card h3,.check-card h3{margin-bottom:10px}
+.card p+p,.check-card p+p{margin-top:12px}
+.check-card{background:#f3efdf;border-color:#d3c6a8}
+.check-card.sensitive{background:#fff0e8;border-color:#cda48f;margin-top:16px}
+.check-card h3{display:flex;gap:8px;align-items:center;font-size:21px}
+.check-card h3 .icon{width:22px;height:22px}
+.task-card{display:flex;align-items:center;gap:10px;padding:15px 0;border-bottom:1px solid var(--line)}
+.task-open{display:flex;align-items:center;gap:12px;min-width:0;flex:1}
+.thumb{width:56px;height:63px;border-radius:12px;background:#eae5d9;overflow:hidden;display:grid;place-items:center;flex-shrink:0}
+.thumb svg{width:90%;height:90%;filter:drop-shadow(1px 3px 2px #67472b22);transform:rotate(-7deg)}
+.task-info{display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-width:0}
+.task-info strong{font-size:18px;line-height:1.2;font-weight:680;letter-spacing:-.025em}
+.task-info .command{font-size:14px}
+.task-actions{display:flex;align-items:center;flex-shrink:0;gap:2px}
+.task-actions .iconbtn{border:1px solid var(--control);color:var(--darkred);background:var(--sheet)}
+.task-actions .iconbtn .icon{width:20px;height:20px}
+.task-actions .remove{border:0;background:none;color:var(--muted)}
+.mini-weekly{display:flex;width:100%;align-items:flex-start;gap:13px;padding:20px 17px;background:#fffdf7;border:1px solid #c9c0af;border-radius:17px;margin-top:25px}
+.mini-weekly>.icon{width:27px;height:27px;color:var(--red);margin-top:3px}
+.mini-weekly strong{display:block;font-size:22px;letter-spacing:-.04em;line-height:1.15}
+.mini-weekly .description{display:block;margin-top:8px;font-size:18px;color:var(--muted)}
+.mini-weekly .link{display:flex;align-items:center;gap:5px;font-weight:680;color:var(--darkred);margin-top:12px;font-size:18px}
+.link .icon{width:18px;height:18px}
+.foot{margin-top:33px;border-top:1px solid var(--line);padding:15px 0 3px;display:flex;justify-content:space-between;align-items:center;gap:8px;color:var(--muted);font-size:14px;font-weight:580}
+.foot button{min-height:44px;text-decoration:underline;text-underline-offset:3px}
+.searchbox{display:flex;align-items:center;gap:10px;padding:0 13px;min-height:56px;background:white;border:1.5px solid var(--control);border-radius:15px}
+.searchbox:focus-within{outline:2px solid #155aa4;outline-offset:2px}
+.searchbox input{flex:1;width:100%;height:52px;border:0;outline:none;background:transparent;font-size:18px;padding:0}
+.searchbox input::placeholder,.email::placeholder{color:#625d55}
+.searchbox .icon{color:var(--muted);width:22px}
+.searchbox button{width:40px;height:44px;display:grid;place-items:center}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.chip{display:inline-flex;align-items:center;justify-content:center;min-height:44px;border:1px solid var(--control);border-radius:30px;padding:8px 15px;font-size:18px;font-weight:620;line-height:1.2;background:var(--sheet)}
+.chip.active{background:var(--ink);border-color:var(--ink);color:white}
+.empty{text-align:center;padding:35px 6px}
+.empty .empty-icon{width:78px;height:78px;display:grid;place-items:center;margin:0 auto 18px;background:var(--sheet);border-radius:16px;box-shadow:var(--shadow);color:var(--red);transform:rotate(-7deg)}
+.empty-icon .icon{width:36px;height:36px}
+.empty h2{margin-bottom:12px}
+.empty p{margin-bottom:20px}
+.prompt-box,.example-box,.excerpt,.manual{display:block;width:100%;min-width:0;padding:17px;border:1px solid #cbc2b2;background:var(--sheet);border-radius:15px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.53;font-size:18px;user-select:text}
+.prompt-box{border-left:4px solid var(--red);padding-left:15px;letter-spacing:-.01em}
+.prompt-box .field{padding:1px 2px;border-radius:4px;background:#eee8dd;color:#39342e}
+.prompt-box .chosen{color:#800a12;background:#ffdbd3;box-shadow:0 2px 0 var(--red)}
+.manual{height:220px;resize:vertical;font-family:var(--sans);outline-offset:3px}
+details{margin:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+details+details{margin-top:-19px}
+summary{display:flex;align-items:center;justify-content:space-between;gap:12px;list-style:none;cursor:pointer;min-height:60px;padding:12px 0;font-size:18px;font-weight:660;letter-spacing:-.02em}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";width:29px;height:29px;display:inline-grid;place-items:center;flex-shrink:0;background:#e9e4da;font-size:22px;color:var(--ink);font-weight:450;line-height:1;border-radius:50%}
+details[open] summary:after{content:"−"}
+.details-body{padding:3px 0 18px}
+.details-body p+p{margin-top:13px}
+.bullets{padding-left:22px}
+.bullets li{margin-bottom:7px}
+.bullets li::marker{color:var(--red)}
+/* Lessons */
+.method{display:grid;gap:11px;counter-reset:method}
+.method-item{position:relative;counter-increment:method;padding:16px 14px 16px 54px;border:1px solid var(--line);border-radius:15px;background:var(--sheet);animation:assemble .5s ease-out both}
+.method-item:nth-child(2){animation-delay:.14s}
+.method-item:nth-child(3){animation-delay:.28s}
+.method-item:before{position:absolute;content:counter(method);top:16px;left:14px;width:28px;height:28px;background:var(--red);color:white;display:grid;place-items:center;font-size:15px;font-weight:750;border-radius:50%}
+.method-item h3{font-size:20px;margin:0 0 5px;letter-spacing:-.03em}
+.method-item p{line-height:1.36}
+@keyframes assemble{from{transform:translateX(-12px) rotate(-1deg)}to{transform:none}}
+.trace-panel{margin:16px 0 23px}
+.trace-sheet{background:var(--sheet);border:1px solid #cfc6b6;padding:17px 19px;border-radius:14px;box-shadow:0 3px 0 #39312608;position:relative}
+.trace-sheet.first{transform:rotate(-.65deg)}
+.trace-sheet.last{transform:rotate(.65deg)}
+.trace-sheet .label{margin-bottom:9px}
+.trace-text{font-size:21px;font-weight:550;line-height:1.34;letter-spacing:-.025em}
+.bridge{display:flex;align-items:center;gap:13px;padding-left:18px;min-height:66px}
+.bridge svg{width:61px;height:70px;overflow:visible;z-index:1}
+.bridge path{stroke:var(--red);stroke-width:3;stroke-linecap:round;fill:none;stroke-dasharray:1;animation:sew 1.15s ease-out both}
+.bridge circle{fill:var(--red);stroke:var(--paper);stroke-width:2}
+.relation{display:flex;align-items:center;gap:9px;font-weight:700;font-size:16px;color:var(--darkred)}
+.conclusion{padding:19px 4px 0}
+.conclusion h3{margin-bottom:7px}
+.tabbar{display:flex;gap:4px;background:#e8e2d7;padding:4px;border-radius:14px;margin-top:18px}
+.tabbar button{flex:1;display:flex;justify-content:center;align-items:center;text-align:center;min-height:45px;border-radius:11px;padding:6px;font-size:18px;font-weight:630}
+.tabbar .active{background:var(--sheet);color:var(--darkred);box-shadow:0 2px 4px #50403117}
+.field-panel{background:var(--sheet);border:1px solid var(--line);padding:18px;border-radius:15px}
+.field-from{display:inline-block;max-width:100%;font-family:var(--mono);background:var(--rose);color:#941119;font-size:18px;padding:5px 9px;border-radius:6px;overflow-wrap:anywhere}
+.stretch{height:29px;width:2px;background:var(--red);margin-left:15px;position:relative;transform-origin:top;animation:stretch .5s ease-out both}
+.stretch:after{position:absolute;content:"";bottom:-2px;left:-3px;width:8px;height:8px;border-radius:50%;background:var(--red)}
+@keyframes stretch{from{transform:scaleY(.12)}to{transform:scaleY(1)}}
+.field-answer{font-size:23px;line-height:1.25;font-weight:650;letter-spacing:-.035em;margin:11px 0 5px}
+.scorecard{background:var(--sheet);border:1px solid var(--line);border-radius:16px;margin-top:15px;padding:5px 17px}
+.scoreline{display:flex;align-items:center;gap:12px;padding:14px 0}
+.scoreline+.scoreline{border-top:1px solid var(--line)}
+.ticks{display:flex;gap:4px;align-items:center;margin-left:auto}
+.tick{width:8px;height:21px;transform:skew(-11deg);background:#d9d3c8;border-radius:2px}
+.tick.filled{background:var(--red)}
+.score{font-weight:650;min-width:42px;text-align:right;font-variant-numeric:tabular-nums}
+.drift{margin:18px 0;padding:19px 16px;border-radius:17px;background:#fffdf8;border:1px solid #d6cbb7}
+.drift .label{color:var(--darkred)}
+.drift p{margin-top:13px}
+.wordline{font-size:27px;line-height:1.25;font-weight:650;letter-spacing:-.04em;margin-top:7px}
+.added{position:relative;display:inline-block;color:var(--darkred);transform-origin:bottom right;animation:loose 1.5s ease-out both}
+.added:after{content:"";position:absolute;bottom:0;left:0;right:0;height:3px;background:var(--red);border-radius:50%;transform:rotate(-2deg)}
+@keyframes loose{from{transform:translateY(-8px) rotate(-5deg)}55%{transform:translateY(3px) rotate(3deg)}to{transform:none}}
+.note{padding-left:14px;border-left:3px solid #9b9180;white-space:pre-wrap;font-size:18px}
+.level-choice{display:flex;align-items:center;gap:12px;width:100%;padding:17px 14px;text-align:left;border:1px solid var(--control);border-radius:15px;background:var(--sheet)}
+.level-choice.active{background:#fff1ed;border-color:var(--red)}
+.level-copy{flex:1}
+.level-copy strong{display:block;font-size:21px;letter-spacing:-.025em}
+.level-copy .desc{display:block;margin-top:4px;line-height:1.35;font-size:18px;color:var(--muted)}
+.level-choice>.icon{width:19px;color:var(--red)}
+.radio-ring{width:23px;height:23px;border:1.5px solid var(--control);display:grid;place-items:center;border-radius:50%;flex-shrink:0}
+.level-choice.active .radio-ring{border-color:var(--red)}
+.level-choice.active .radio-ring:after{content:"";width:13px;height:13px;border-radius:50%;background:var(--red)}
+/* Dialogs */
+dialog{position:fixed;top:auto;bottom:0;margin:0 auto;width:min(100%,480px);max-width:100%;max-height:91dvh;padding:0;border:0;background:var(--paper);color:var(--ink);border-radius:26px 26px 0 0;box-shadow:0 -20px 70px #1b110d33;overflow:auto;overscroll-behavior:contain;overflow-wrap:anywhere}
+dialog::backdrop{background:#20191279;backdrop-filter:blur(3px)}
+dialog[open]{animation:open-sheet .34s cubic-bezier(.2,.75,.27,1) both}
+@keyframes open-sheet{from{transform:translateY(80px)}to{transform:none}}
+.sheet-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 17px 7px 21px;position:sticky;top:0;z-index:3;background:var(--paper)}
+.sheet-top .iconbtn{background:#e9e3d9}
+.sheet-body{padding:3px 21px calc(28px + env(safe-area-inset-bottom))}
+.sheet-body h2{font-size:32px;margin-bottom:12px}
+.sheet-body h2:focus{outline:none}
+.sheet-body>p{margin-bottom:15px}
+.sheet-body .card{margin-top:15px}
+.sheet-actions{display:grid;gap:10px;margin-top:19px}
+.copy-art{position:relative;width:66px;height:64px;margin:1px 0 15px}
+.paper-a,.paper-b{position:absolute;top:5px;left:6px;width:40px;height:50px;background:#fffefa;border:1px solid #c5bca9;border-radius:5px;box-shadow:var(--shadow);transform:rotate(-12deg)}
+.paper-b{left:18px;top:7px;transform:rotate(9deg);animation:duplicate .65s cubic-bezier(.22,.81,.37,1) both}
+.paper-b:before{position:absolute;content:"";top:12px;left:7px;width:24px;height:2px;background:#938675;box-shadow:0 6px #938675,0 12px #938675}
+.copy-check{display:grid;place-items:center;position:absolute;bottom:0;right:0;width:30px;height:30px;border-radius:50%;color:white;background:var(--red);animation:pin .4s .3s ease both}
+.copy-check .icon{width:18px;height:18px}
+@keyframes duplicate{from{transform:translate(-12px,-2px) rotate(-12deg)}55%{transform:translate(8px,-5px) rotate(15deg)}to{transform:rotate(9deg)}}
+.toggle-row{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px;padding:12px 0}
+.toggle-row>span{flex:1}
+.toggle{width:54px;min-height:44px;display:flex;align-items:center;position:relative;flex-shrink:0}
+.toggle:before{content:"";position:absolute;inset:6px 1px;border-radius:24px;background:#e5e0d6;border:1px solid var(--control)}
+.toggle:after{content:"";position:relative;width:24px;height:24px;margin-left:5px;background:white;border:1px solid #8b8274;box-shadow:0 1px 3px #40352d35;border-radius:50%;transition:transform .2s}
+.toggle[aria-checked=true]:before{background:var(--red);border-color:var(--red)}
+.toggle[aria-checked=true]:after{transform:translateX(20px);border-color:white}
+.toast{position:fixed;z-index:35;bottom:calc(91px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 35px);padding:12px 18px;font-size:18px;font-weight:600;line-height:1.3;text-align:center;border-radius:24px;background:var(--ink);color:white;box-shadow:var(--shadow);pointer-events:none}
+.toast.show{animation:toast-in .3s ease-out both}
+@keyframes toast-in{from{transform:translate(-50%,10px)}to{transform:translate(-50%,0)}}
+/* Weekly letter */
+.post-scene{position:relative;display:grid;place-items:center;width:100%;height:202px;border-radius:19px;overflow:hidden;border:1px solid #d2c8b6;background-color:#eae5d9;background-image:radial-gradient(#91857038 .75px,transparent .85px);background-size:10px 10px}
+.post-scene svg{width:100%;height:100%}
+.post-letter{animation:post 1s cubic-bezier(.2,.8,.35,1) both}
+@keyframes post{from{transform:translateY(36px)}to{transform:translateY(0)}}
+.post-cord{stroke-dasharray:1;animation:sew 1.4s .3s ease-out both}
+.form-label{display:block;font-weight:650;margin-bottom:8px}
+.email{width:100%;height:56px;font-size:18px;padding:13px 15px;border-radius:13px;background:white;border:1.5px solid var(--control)}
+.form-info{margin:12px 0 16px;color:var(--muted)}
+.weekly-form button{width:100%}
+.weekly-form .text-button{margin-top:9px}
+.appear{animation:appear .3s cubic-bezier(.25,.7,.3,1) both}
+@keyframes appear{from{transform:translateY(8px)}to{transform:none}}
+@media(min-width:500px){
+ .app{border-left:1px solid #d5cfc5;border-right:1px solid #d5cfc5}
+ #main{padding-left:24px;padding-right:24px}
+ .mast{padding-left:24px;padding-right:24px}
+ .world{padding:20px 19px 23px}
+ .source-layer{min-height:142px}
+ .calendar,.art-object{top:7px}
+ .answer-paper{padding-bottom:23px}
+}
+@media(max-width:360px){
+ #main{padding-left:15px;padding-right:15px}
+ .mast{height:61px;padding:0 13px 0 15px}
+ .brand{font-size:22px;gap:6px}
+ .brand svg{width:23px}
+ .kicker .eyebrow{font-size:10px;letter-spacing:.025em}
+ .eyebrow:before{width:10px}
+ .level-button{font-size:14px;padding:0 8px}
+ .actions button{font-size:15px}
+ .actions .text-button .icon{width:16px}
+ .world{padding-left:11px;padding-right:11px}
+ .source-paper{padding-left:23%;padding-right:13px}
+ .source-quote{font-size:18px}
+ .art-label{font-size:10px;letter-spacing:.03em}
+ .answer-quote{font-size:19px}
+ .answer-paper{padding-left:13px;padding-right:29px}
+ .cal-month{font-size:11px}
+ .task-card{gap:7px}
+ .task-open{gap:8px}
+ .thumb{width:45px;height:53px}
+ .task-actions{gap:0}
+ .chip{padding-left:12px;padding-right:12px}
+ .sheet-body{padding-left:17px;padding-right:17px}
+}
+@media(max-width:330px){
+ .brand{font-size:20px}
+ .mast-actions{gap:0}
+ .kicker .eyebrow:before,.level-button .icon:first-child{display:none}
+ .copyrow .primary{padding-left:8px;padding-right:8px;gap:6px}
+ .actions .text-button .icon{display:none}
+ .world{padding-left:8px;padding-right:8px}
+ .cal-month{font-size:10px}
+ .source-paper{padding-right:10px}
+ .answer-paper{padding-left:10px}
+ .task-card .thumb{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+ .strand,.bridge path,.post-cord{stroke-dashoffset:0!important}
+}
+html.still *,html.still *::before,html.still *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+html.still .strand,html.still .bridge path,html.still .post-cord{stroke-dashoffset:0!important}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="mast">
+<button class="brand" data-act="today" aria-label="Slash Guide home">
+<svg viewBox="0 0 28 32" aria-hidden="true">
+<path d="M3 29 15 3h9L12 29Z" fill="#c81018"/>
+<path d="M1 24c5 2 11-1 17-6 5-4 8-3 8 0 0 3-4 4-8 3" fill="none" stroke="#c81018" stroke-width="1.7" stroke-linecap="round"/>
+<path d="M7 24c3-1 6-3 9-5" stroke="#fff4e8" stroke-width="1.1" fill="none"/>
+</svg><span>Slash Guide</span>
+</button>
+<div class="mast-actions">
+<button class="iconbtn" data-act="help" aria-label="Motion and help" id="helpButton"></button>
+<button class="iconbtn" data-act="findFocus" aria-label="Search tasks" id="searchButton"></button>
+</div>
+</header>
+<main id="main" tabindex="-1"></main>
+<nav class="nav" id="nav" aria-label="Main navigation"></nav>
+</div>
+<dialog id="sheet" aria-labelledby="sheetTitle"></dialog>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<script>
+"use strict";
+const $=s=>document.querySelector(s);
+const main=$("#main"),sheet=$("#sheet");
+const icons={
+ search:'<circle cx="10.5" cy="10.5" r="6.9"/><path d="m16 16 5 5"/>',
+ help:'<path d="M4 7h7m5 0h4M4 17h4m5 0h7"/><circle cx="13.5" cy="7" r="2.5"/><circle cx="10.5" cy="17" r="2.5"/>',
+ home:'<path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-8H9v8H4a1 1 0 0 1-1-1Z"/>',
+ bookmark:'<path d="M6 4a1.5 1.5 0 0 1 1.5-1.5h9A1.5 1.5 0 0 1 18 4v17l-6-4-6 4Z"/>',
+ mail:'<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 6 8 6 8-6"/>',
+ copy:'<rect x="8" y="8" width="12" height="13" rx="2.4"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9a1 1 0 0 0 1 1h1"/>',
+ down:'<path d="m6 9 6 6 6-6"/>',
+ arrow:'<path d="M4 12h16m-6-6 6 6-6 6"/>',
+ back:'<path d="M20 12H4m6-6-6 6 6 6"/>',
+ right:'<path d="m9 5 7 7-7 7"/>',
+ replay:'<path d="M3.5 11a8.5 8.5 0 1 1 2 6M3.5 5v6h6"/>',
+ layers:'<path d="m3 8 9-5 9 5-9 5Zm0 5 9 5 9-5M3 17l9 5 9-5"/>',
+ x:'<path d="m6 6 12 12M18 6 6 18"/>',
+ check:'<path d="m4 12 5 5L20 6"/>',
+ checkcircle:'<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>',
+ caution:'<path d="M10.4 4.6a1.8 1.8 0 0 1 3.2 0l8 14A1.6 1.6 0 0 1 20 21H4a1.6 1.6 0 0 1-1.6-2.4Z"/><path d="M12 9v4m0 3v.1"/>',
+ thread:'<circle cx="5" cy="18" r="2.4"/><circle cx="19" cy="6" r="2.4"/><path d="M7 17c12 0 9-8 4-6-5 2 0 8 6 1 1-1 2-3 2-4"/>',
+ eye:'<path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>'
+};
+function icon(name){return `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">${icons[name]||""}</svg>`}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;")}
+function markdown(s){
+ return esc(s).replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>").replace(/^#{1,3} (.+)$/gm,"<strong>$1</strong>").replace(/\*([^*\n]+)\*/g,"<em>$1</em>");
+}
+const tasks=[
+{
+ id:"followup",slash:"/followup",edition:"Work",topic:"Email",
+ title:"Write a follow-up email.",header:"Write a<br>follow-up email.",
+ desc:"Drafts a polite follow-up when you are waiting on someone.",
+ prompt:"/followup Today is [date]. Write a short, polite follow-up email to [person] about [what I asked for], which I requested on [date]. Ask them to send it by [new deadline], offer help if something is blocking them, and keep it under 80 words. No guilt-tripping.",
+ give:["Today's date","What you asked for","When you asked","The new deadline","Who it is to"],
+ example:"/followup Today is Monday, March 2, 2026. Write a short, polite follow-up email to our legal contact about the contract draft, which I requested on Tuesday, February 24, 2026. Ask them to send it by Friday, March 6, 2026, offer help if something is blocking them, and keep it under 80 words. No guilt-tripping.",
+ check:"Read it before sending; fix any names, dates, or facts the AI got wrong.",
+ scores:[4,5,5],note:'Correct dates (Feb 24, March 6), under 80 words. Gemini said "updated draft", a small drift.',
+ excerpt:`**Subject:** Following up: contract draft
+
+Hi [Name],
+
+I hope your week is off to a good start. I'm following up on the contract draft I requested last Tuesday, February 24. Could you send it by this Friday, March 6?
+
+If anything is holding it up, such as missing details or pending input from our side, please let me know and I'll gladly help.
+
+Thank you for your time.
+
+Best regards,
+[Your Name]
+
+*(Word count: ~70)*`,
+ keys:"remind someone late response waiting request deadline work email polite chase reply contract",
+ art:"calendar",source:"Friday,<br><mark>March 6, 2026</mark>",answer:"Could you send it by<br><mark>this Friday, March 6?</mark>",
+ caption:"The deadline came from the request.",kind:"given",
+ fields:[["Today","[date]","Monday, March 2, 2026"],["Recipient","[person]","our legal contact"],["Request","[what I asked for]","the contract draft"],["Asked on","[date]","Tuesday, February 24, 2026"],["Deadline","[new deadline]","Friday, March 6, 2026"]],
+ method:["The person you are waiting on.","The original request and the new deadline.","A short, polite email offering help."],
+ traces:[
+ {label:"Deadline",kind:"given",from:"Ask them to send it by Friday, March 6, 2026",to:"Could you send it by this Friday, March 6?",head:"The deadline came from the request.",why:"The example supplies a specific Friday. The answer uses that date. Check it against your own calendar before sending."},
+ {label:"Tone",kind:"given",from:"offer help if something is blocking them",to:"If anything is holding it up, such as missing details or pending input from our side, please let me know and I'll gladly help.",head:"An instruction can shape the tone.",why:"The request asks for an offer of help. The answer includes one. Decide whether that offer is something you can actually make."}
+ ]
+},
+{
+ id:"letter",slash:"/letter",edition:"Everyday",topic:"Write it for me",
+ title:"Write a letter.",header:"Write a letter.",
+ desc:"Drafts a clear, polite letter for the purpose you describe.",
+ prompt:"/letter Today is [date]. Write a short, polite letter to [who it's to] about [what you need]. Tone: [friendly / firm / formal]. Keep it under 200 words, say clearly what I am asking for and by when, and end with a polite sign-off. Use only the facts I give you. If you need a detail like a name or date, leave a [blank] for me to fill in.",
+ give:["Today's date","Who the letter is to","What you want them to do","The tone you want","Any deadline or key facts"],
+ example:"/letter Today is Monday, March 2, 2026. Write a short, polite letter to my landlord about fixing the dripping kitchen tap. Tone: friendly but firm. Keep it under 200 words, say clearly what I am asking for and by when, and end with a polite sign-off. Use only the facts I give you. If you need a detail like a name or date, leave a [blank] for me to fill in.",
+ check:"Read it before sending and fill in every [blank] with the right names, dates and facts.",
+ scores:[5,5,5],note:"All used [blanks] for name and deadline, added no facts; dated March 2, 2026.",
+ excerpt:`March 2, 2026
+
+Dear [landlord's name],
+
+I hope you're well. I'm writing about the dripping tap in the kitchen of [property address], which needs repairing.
+
+Could you please arrange for the tap to be fixed by [deadline date]? If it would help, I'm happy to coordinate a time for a plumber or repair person to visit. Just let me know a few options and I'll do my best to be available.
+
+I'd appreciate a quick reply to confirm you've received this and let me know when the repair will be arranged. I'm keen to get it sorted before it becomes a bigger problem.`,
+ keys:"landlord repair kitchen tap dripping complaint request write letter home",
+ art:"tap",source:"leave a <mark>[blank]</mark> for me to fill in.",answer:"the tap to be fixed by<br><span class='hole'>[deadline date]</span>?",
+ caption:"A blank leaves the decision to you.",kind:"missing",
+ fields:[["Today","[date]","Monday, March 2, 2026"],["Recipient","[who it's to]","my landlord"],["Request","[what you need]","fixing the dripping kitchen tap"],["Tone","[friendly / firm / formal]","friendly but firm"]],
+ method:["The person receiving the letter.","What you need, when you need it and which facts you know.","A short letter that leaves unknown details blank."],
+ traces:[
+ {label:"Missing date",kind:"missing",from:"If you need a detail like a name or date, leave a [blank] for me to fill in.",to:"Could you please arrange for the tap to be fixed by [deadline date]?",head:"A blank is useful here.",why:"The request never supplied a repair deadline. The answer leaves space for one. You decide what date to put there."},
+ {label:"Missing name",kind:"missing",from:"Write a short, polite letter to my landlord",to:"Dear [landlord's name],",head:"The name is yours to add.",why:"The example gives a relationship, not a name. Replace the blank with the correct name before sending."}
+ ]
+},
+{
+ id:"trip",slash:"/trip",edition:"Everyday",topic:"Trips and outings",
+ title:"Plan a trip at your pace.",header:"Plan a trip<br>at your pace.",
+ desc:"Drafts a day-by-day trip plan at the pace you set.",
+ prompt:"/trip Plan a [number]-day trip to [place] for [who's going]. Our pace: [e.g. easy, lots of rest, limited walking]. Interests: [what you enjoy]. Give a day-by-day plan with morning, afternoon and evening, keep travel between stops short, and suggest a rest break each day. Note anything that needs booking ahead. Keep it under 600 words.",
+ give:["Where and how many days","Who's going and your pace","Interests","Budget and dates"],
+ example:"/trip Plan a 4-day trip to Chicago for two people in their 60s. Our pace: easy, with limited walking and a rest each afternoon. Interests: architecture, museums, and good local food. Give a day-by-day plan with morning, afternoon and evening, keep travel between stops short, and suggest a rest break each day. Note anything that needs booking ahead. Keep it under 600 words.",
+ check:"Confirm opening hours, prices and bookings on official websites before you go.",
+ scores:[5,5,5],note:"All under about 600 words, day by day with rest breaks and booking notes.",
+ excerpt:`# 4-Day Chicago Trip: Easy Pace
+
+**Base:** Stay in the Loop or near Michigan Avenue, so most stops are a short walk or a cheap 5-10 minute rideshare.
+
+## Day 1: Arrive and Settle In
+- **Morning:** Arrive, drop bags, and have a light brunch near your hotel.
+- **Afternoon:** Visit the **Chicago Cultural Center** (free, Tiffany glass dome, plenty of seating). **Rest at the hotel, 2:30-4:30.**
+- **Evening:** Stroll through **Millennium Park** to see Cloud Gate ("the Bean"). Dinner at **The Berghoff**, a historic Loop restaurant, for schnitzel and German classics.
+
+## Day 2: Architecture Day`,
+ keys:"travel chicago vacation easy walking holiday itinerary museum planning",
+ art:"trip",source:"a rest each<br><mark>afternoon.</mark>",answer:"Rest at the hotel,<br><mark>2:30-4:30.</mark>",
+ caption:"The rest was requested. The time was suggested.",kind:"suggested",
+ fields:[["Length","[number]","4"],["Place","[place]","Chicago"],["Travelers","[who's going]","two people in their 60s"],["Pace","[e.g. easy, lots of rest, limited walking]","easy, with limited walking and a rest each afternoon"],["Interests","[what you enjoy]","architecture, museums, and good local food"]],
+ method:["The people taking the trip.","How much walking, rest and travel feel right.","A day-by-day plan with time to rest."],
+ traces:[
+ {label:"Rest time",kind:"suggested",from:"Our pace: easy, with limited walking and a rest each afternoon.",to:"Rest at the hotel, 2:30-4:30.",head:"Who picked the time?",why:"The request asks for an afternoon rest. The exact hours are a suggestion in the answer, not a time the traveler supplied."},
+ {label:"Trip length",kind:"given",from:"Plan a 4-day trip to Chicago",to:"4-Day Chicago Trip: Easy Pace",head:"The title matches the request.",why:"The example specifies four days in Chicago. Read the full plan before relying on it, and confirm bookings separately."}
+ ]
+},
+{
+ id:"wifi",slash:"/wifi",edition:"Everyday",topic:"Tech help",
+ title:"Fix a dropping Wi-Fi connection.",header:"Fix a dropping<br>Wi-Fi connection.",
+ desc:"Suggests step-by-step fixes for slow or dropping Wi-Fi.",
+ prompt:`/wifi Help me fix my Wi-Fi. Problem: [what happens and when]. Router: [brand or provider]. Devices affected: [devices]. Where it's worst: [room].
+Give numbered fixes, easiest and free first, in plain words. Say what each one should change. Give the fixes now. Where you need a detail, write [need: what], then list up to 3 questions for me at the end.`,
+ give:["What happens and when","Router brand or provider","Which devices and rooms","Home size and layout"],
+ example:`/wifi Help me fix my Wi-Fi. Problem: it drops every evening. Router: provider's box in the living room. Devices affected: laptop and TV. Where it's worst: the back bedroom.
+Give numbered fixes, easiest and free first, in plain words. Say what each one should change. Give the fixes now. Where you need a detail, write [need: what], then list up to 3 questions for me at the end.`,
+ check:"Before buying new equipment, ask your internet provider whether there's a known issue.",
+ scores:[5,5,5],note:"Fixes now, easiest first, 3 questions at the end.",
+ excerpt:`# Wi-Fi Fixes (easiest and free first)
+
+1. **Run a wired test one evening (free).**
+   Plug the laptop into the router with an Ethernet cable when the drops start.
+   *What it changes:* It tells you whether the problem is the Wi-Fi (wired stays fine) or the provider's line (wired drops too). That decides which fixes below matter.
+
+2. **Restart the router in the late afternoon (free).**
+   Unplug it for 30 seconds, then plug it back in around 4-5pm.`,
+ keys:"internet wireless router slow drops wifi connection tech",
+ art:"wifi",source:"it drops every<br><mark>evening.</mark>",answer:"Run a wired test<br><mark>one evening (free).</mark>",
+ caption:"The answer suggests a test, not a diagnosis.",kind:"suggested",
+ fields:[["Problem","[what happens and when]","it drops every evening"],["Router","[brand or provider]","provider's box in the living room"],["Devices","[devices]","laptop and TV"],["Room","[room]","the back bedroom"]],
+ method:["The person trying to restore the connection.","What drops, where and when.","Numbered fixes with an explanation of what each should change."],
+ traces:[
+ {label:"Test",kind:"suggested",from:"Problem: it drops every evening.",to:"Run a wired test one evening (free).",head:"The test is a suggestion.",why:"The request describes when the problem happens. The answer proposes a way to narrow it down. Check whether you have what the test requires."},
+ {label:"Order",kind:"given",from:"Give numbered fixes, easiest and free first, in plain words.",to:"Wi-Fi Fixes (easiest and free first)",head:"The request sets an order.",why:"The example asks for easy, free steps first. Check whether each step is actually free for you."}
+ ]
+},
+{
+ id:"visitprep",slash:"/visitprep",edition:"Everyday",topic:"Health, with your doctor",
+ title:"Prepare for a doctor visit.",header:"Prepare for a<br>doctor visit.",
+ desc:"Organizes your symptoms and history into a one-page visit summary.",
+ prompt:`/visitprep Help me organize what to tell my doctor. Here's what's happening: [symptoms, when they started, what makes them better or worse, what I've tried].
+Turn it into a one-page summary with short sections: main concern, timeline, what helps or hurts, medicines I take, and questions I have.
+Write the summary now. Where you need a fact, write [need: what], then list up to 3 questions for me at the end. Don't diagnose.`,
+ give:["Symptoms and when they started","What makes them better or worse","Medicines and what you've tried","Relevant history"],
+ example:`/visitprep Help me organize what to tell my doctor. Here's what's happening: knee pain for 3 weeks, worse on stairs, a little swelling at night, ice helps, I've taken ibuprofen twice.
+Turn it into a one-page summary with short sections: main concern, timeline, what helps or hurts, medicines I take, and questions I have.
+Write the summary now. Where you need a fact, write [need: what], then list up to 3 questions for me at the end. Don't diagnose.`,
+ check:"This organizes your notes; it isn't medical advice. If symptoms are severe or sudden, contact a doctor or emergency services right away.",
+ scores:[5,5,5],note:"All drafted the summary at once with [need: ...] markers, no diagnosis, 3 questions at the end.",
+ excerpt:`# Visit Summary: Knee Pain
+
+## Main Concern
+Knee pain for about 3 weeks, worse on stairs. [need: which knee, or both]
+
+## Timeline
+- **Onset:** About 3 weeks ago. [need: sudden or gradual, and any injury, fall, twist, or change in activity beforehand]
+- **Since then:** [need: getting better, worse, or staying the same]
+- **Swelling:** A little swelling at night.
+
+## What Helps or Hurts
+- **Worse with:** Stairs. [need: other triggers, e.g., walking, kneeling, standing up after sitting]
+- **Better with:** Ice.
+- **Ibuprofen:** Taken twice. [need: whether it helped]
+
+## Medicines I Take`,
+ keys:"doctor appointment symptoms knee health medical medicines notes organize",
+ art:"health",source:"knee pain for<br><mark>3 weeks</mark>",answer:"<span class='hole'>[need: which knee, or both]</span>",
+ caption:"The missing detail stays visible.",kind:"missing",sensitive:true,
+ fields:[["Symptoms","[symptoms, when they started, what makes them better or worse, what I've tried]","knee pain for 3 weeks, worse on stairs, a little swelling at night, ice helps, I've taken ibuprofen twice"]],
+ method:["You and your doctor.","Symptoms, timing and what you have already tried.","A short summary of your own notes, not a diagnosis."],
+ traces:[
+ {label:"Missing fact",kind:"missing",from:"knee pain for 3 weeks",to:"[need: which knee, or both]",head:"The answer asks instead of guessing.",why:"The example does not say which knee hurts. The answer identifies the missing information. Fill it in from your own experience."},
+ {label:"What helped",kind:"given",from:"ice helps",to:"Ice.",head:"Check your own account.",why:"The note about ice came from the example. Verify that every detail in your summary matches your experience."}
+ ]
+},
+{
+ id:"fixit",slash:"/fixit",edition:"Everyday",topic:"Kitchen and home",
+ title:"Describe a home repair.",header:"Describe a<br>home repair.",
+ desc:"Helps you troubleshoot simple home fixes, step by step.",
+ prompt:"/fixit Help me fix this at home: [describe the problem, and attach a photo if you can]. What I've already tried: [what you tried]. Give me the most likely causes first, then simple numbered steps, the tools or parts I'd need, and safety steps (like turning off water or power). Tell me clearly when I should stop and call a professional. Keep it under 400 words.",
+ give:["What's wrong and when it started","What you've tried","A photo, if your app accepts one","Make or model, if you know it"],
+ example:"/fixit Help me fix this at home: the toilet keeps running after I flush. What I've already tried: jiggling the handle. Give me the most likely causes first, then simple numbered steps, the tools or parts I'd need, and safety steps (like turning off water or power). Tell me clearly when I should stop and call a professional. Keep it under 400 words.",
+ check:"Turn off water, power or gas before working on it. For gas, electrical wiring, or anything you're unsure about, call a licensed professional.",
+ scores:[5,5,4],note:"Causes, steps, safety, when to call a pro. Claude ran about 450 words, a little over the 400 cap.",
+ excerpt:`# Fixing a Running Toilet
+
+## Most likely causes (in order)
+1. **Worn or misaligned flapper**, the rubber seal at the tank bottom that leaks into the bowl
+2. **Chain too tight or too slack**, so the flapper can't seal
+3. **Float set too high**, so water keeps flowing into the overflow tube`,
+ keys:"toilet running home plumbing fix repair problem house",
+ art:"fix",source:"the toilet keeps<br><mark>running</mark>",answer:"Most likely causes<br><mark>(in order)</mark>",
+ caption:"A likely cause is not a confirmed cause.",kind:"suggested",sensitive:true,
+ fields:[["Problem","[describe the problem, and attach a photo if you can]","the toilet keeps running after I flush"],["Tried","[what you tried]","jiggling the handle"]],
+ method:["The person deciding whether to seek help.","The problem, what you tried and when to stop.","Possible causes, simple steps and safety limits."],
+ traces:[
+ {label:"Causes",kind:"suggested",from:"Give me the most likely causes first",to:"Most likely causes (in order)",head:"Likely does not mean certain.",why:"The example asks for possibilities. The answer is not an inspection of the problem. Stop if you are unsure."},
+ {label:"Word limit",kind:"changed",from:"Keep it under 400 words.",to:"Claude ran about 450 words, a little over the 400 cap.",testNote:true,head:"A limit can be missed.",why:"The difference was recorded in the test note. Check important constraints yourself rather than assuming the answer met them."}
+ ]
+},
+{
+ id:"prioritize",slash:"/prioritize",edition:"Work",topic:"Planning and focus",
+ title:"Decide what to do first.",header:"Decide what<br>to do first.",
+ desc:"Helps rank your tasks by impact, urgency, and time available.",
+ prompt:`/prioritize Today is [date]. Rank my tasks for [today or this week]. I have [hours] of focus time. Deadlines: [deadlines]. Rank by impact and urgency, and give one line of reasoning for each. Then say what to do first, what can wait, and what to delegate or drop.
+Tasks: [paste list]`,
+ give:["Today's date","Your task list","Deadlines","Focus time available","What your boss cares about most"],
+ example:`/prioritize Today is Monday, March 2, 2026. Rank my tasks for today. I have 3 focus hours. Deadlines: budget memo due 3 pm, newsletter due Friday, March 6, 2026. Rank by impact and urgency, and give one line of reasoning for each. Then say what to do first, what can wait, and what to delegate or drop.
+Tasks: budget memo, reply to 20 emails, review new signage proofs, update the app banner, plan next week's posts.`,
+ check:"",scores:[5,5,5],note:"Correct ranking with dates resolved against Monday, March 2, 2026.",
+ excerpt:`# Priority Ranking for Monday, March 2
+
+| Rank | Task | Reasoning |
+|---|---|---|
+| 1 | **Budget memo** | It has a hard 3 pm deadline today, and budget decisions depend on it. |
+| 2 | **Review signage proofs** | Print and vendor timelines usually stall until you approve, and the review is quick. |
+| 3 | **Reply to 20 emails** | Some probably block other people, but most can be handled in a time-boxed triage pass. |
+| 4 | **Update app banner** | It's visible to users, but nothing you've listed makes it urgent, and it's a small job. |`,
+ keys:"tasks todo time management ranking deadlines budget memo urgent focus plan",
+ art:"clock",source:"budget memo<br><mark>due 3 pm</mark>",answer:"It has a hard<br><mark>3 pm deadline today,</mark>",
+ caption:"The deadline was given. The ranking was suggested.",kind:"given",
+ fields:[["Today","[date]","Monday, March 2, 2026"],["Period","[today or this week]","today"],["Time","[hours]","3"],["Deadlines","[deadlines]","budget memo due 3 pm, newsletter due Friday, March 6, 2026"],["Tasks","[paste list]","budget memo, reply to 20 emails, review new signage proofs, update the app banner, plan next week's posts."]],
+ method:["The person choosing what to work on.","Available time, deadlines and impact.","A ranked list with reasons."],
+ traces:[
+ {label:"Deadline",kind:"given",from:"budget memo due 3 pm",to:"It has a hard 3 pm deadline today",head:"The time came from the request.",why:"The example gives the memo a deadline. The answer uses that time as part of its reasoning."},
+ {label:"Reasoning",kind:"suggested",from:"review new signage proofs",to:"Print and vendor timelines usually stall until you approve, and the review is quick.",head:"Look for assumptions.",why:"The example does not say how long the review takes. Decide whether this reasoning fits your actual work."}
+ ]
+},
+{
+ id:"options",slash:"/options",edition:"Work",topic:"Analysis and decisions",
+ title:"Find different ways forward.",header:"Find different<br>ways forward.",
+ desc:"Brainstorms several possible approaches to a problem, within your limits.",
+ prompt:"/options Give me 6 to 8 different ways to solve this problem: [problem]. My limits: [budget, time, rules, people]. Already tried: [what you tried, or none]. Include at least two less obvious ideas. For each, give one line on how it works and one line on its main risk. Give the list now. Where you need a fact, write [need: what], then list up to 3 questions for me at the end.",
+ give:["The problem in one sentence","Your limits: budget, time, rules","What you have already tried"],
+ example:"/options Give me 6 to 8 different ways to solve this problem: cut our print costs by 20% without losing reach. My limits: no new staff, must finish by March, printed posters still required at our locations. Already tried: switching to black and white for flyers. Include at least two less obvious ideas. For each, give one line on how it works and one line on its main risk. Give the list now. Where you need a fact, write [need: what], then list up to 3 questions for me at the end.",
+ check:"",scores:[5,5,5],note:"7 to 8 options with how and risk, 3 questions at the end.",
+ excerpt:`# Ways to cut print costs by 20% without losing reach
+
+1. **Rebid your print work.** Get quotes from 3+ printers (including online and regional ones) using your full annual volume as leverage. Current spend is [need: annual print spend by item], so the target is a savings of [need: 20% of that figure in dollars].
+   *Risk:* Switching vendors mid-stream can cause quality or turnaround problems, and your current contract may have exit terms [need: contract end date/penalties].`,
+ keys:"decision problem solve brainstorm alternatives ideas risks limits print costs budget",
+ art:"options",source:"cut our print<br><mark>costs by 20%</mark>",answer:"Current spend is <span class='hole'>[need: annual print spend by item]</span>",
+ caption:"A savings target needs a starting figure.",kind:"missing",
+ fields:[["Problem","[problem]","cut our print costs by 20% without losing reach"],["Limits","[budget, time, rules, people]","no new staff, must finish by March, printed posters still required at our locations"],["Tried","[what you tried, or none]","switching to black and white for flyers"]],
+ method:["The person comparing different approaches.","The problem, constraints and earlier attempts.","Several options with a risk for each."],
+ traces:[
+ {label:"Missing cost",kind:"missing",from:"cut our print costs by 20% without losing reach.",to:"Current spend is [need: annual print spend by item]",head:"The starting figure is missing.",why:"The example gives a percentage, not the current cost. The answer asks for that figure rather than inventing a dollar amount."},
+ {label:"Risk",kind:"suggested",from:"one line on its main risk.",to:"Switching vendors mid-stream can cause quality or turnaround problems",head:"A risk is a possibility.",why:"The answer proposes something worth investigating. It does not establish that a problem has occurred."}
+ ]
+}
+];
+const byId=id=>tasks.find(t=>t.id===id)||tasks[0];
+const store={
+ get(k,fallback){try{const v=localStorage.getItem("redthread."+k);return v===null?fallback:JSON.parse(v)}catch(e){return fallback}},
+ set(k,v){try{localStorage.setItem("redthread."+k,JSON.stringify(v));return true}catch(e){return false}},
+ remove(k){try{localStorage.removeItem("redthread."+k)}catch(e){}}
+};
+let saved=store.get("saved",[]);
+if(!Array.isArray(saved))saved=[];
+saved=[...new Set(saved.filter(id=>tasks.some(t=>t.id===id)))];
+let level=store.get("level","Beginner");
+if(!["Beginner","Intermediate","Advanced"].includes(level))level="Beginner";
+let still=store.get("still",false)===true;
+const mq=window.matchMedia("(prefers-reduced-motion: reduce)");
+const reduced=()=>still||mq.matches;
+function applyMotion(){document.documentElement.classList.toggle("still",reduced())}
+applyMotion();
+let state={view:"today",id:"followup",from:"today",filter:"All",query:"",trace:0,field:0};
+let stack=[],toastTimer,lastFocus=null,copyToken=0;
+$("#helpButton").innerHTML=icon("help");
+$("#searchButton").innerHTML=icon("search");
+function toast(text){
+ const el=$("#toast");clearTimeout(toastTimer);el.textContent=text;el.hidden=false;
+ el.classList.remove("show");void el.offsetWidth;el.classList.add("show");
+ toastTimer=setTimeout(()=>{el.hidden=true},2800);
+}
+function navMarkup(){
+ let selected=["today","find","saved","weekly"].includes(state.view)?state.view:state.from;
+ if(!["today","find","saved","weekly"].includes(selected))selected="today";
+ return [["today","home","Today"],["find","search","Find"],["saved","bookmark","Saved"],["weekly","mail","Weekly"]].map(([a,i,label])=>`<button data-act="${a}" class="${a===selected?"active":""}" ${a===selected?'aria-current="page"':""}>${icon(i)}${a==="saved"&&saved.length?'<span class="save-dot" aria-hidden="true"></span>':""}<span>${label}</span></button>`).join("");
+}
+function levelButton(){
+ return `<button class="level-button" data-act="levels" aria-label="Choose a learning level. Current level: ${level}">${icon("layers")}${level}${icon("down")}</button>`;
+}
+function footer(){return `<footer class="foot"><span>A One to Better project</span><button data-act="help">Motion &amp; help</button></footer>`}
+function back(label="Back"){return `<button class="back" data-act="back">${icon("back")}${esc(label)}</button>`}
+function copyRow(t){
+ const on=saved.includes(t.id);
+ return `<div class="copyrow"><button class="primary" data-act="copy" data-id="${t.id}">${icon("copy")}Copy full prompt</button><button class="bookmark ${on?"saved":""}" data-act="save" data-id="${t.id}" aria-label="${on?"Remove from saved":"Save this prompt"}" aria-pressed="${on}">${icon("bookmark")}</button></div>`;
+}
+function warning(t){
+ return t.sensitive?`<aside class="check-card sensitive"><h3>${icon("caution")}Before you use this</h3><p>${esc(t.check)}</p></aside>`:"";
+}
+function checkCard(t){
+ return `<aside class="check-card"><h3>${icon("checkcircle")}What to check</h3>${t.check?`<p>${esc(t.check)}</p>`:`<p>No task-specific check was recorded for this prompt.</p><p><strong>General guidance:</strong> Compare the answer with the facts and limits you supplied. Make the final decision yourself.</p>`}</aside>`;
+}
+function invite(){
+ return `<button class="mini-weekly" data-act="weekly">${icon("mail")}<span><strong>One useful prompt each week.</strong><span class="description">A real example, what to change and what to check.</span><span class="link">See the newsletter ${icon("arrow")}</span></span></button>`;
+}
+function objectSVG(type){
+ let d="";
+ if(type==="calendar"){
+ d=`<rect x="13" y="17" width="101" height="112" rx="6" fill="#cdc5b8"/><rect x="12" y="13" width="101" height="112" rx="6" fill="#fffefa"/><path d="M12 19Q12 13 18 13H107Q113 13 113 19V44H12Z" fill="#c81018"/><path d="M32 7v14M91 7v14" stroke="#48433b" stroke-width="6" stroke-linecap="round"/><text x="62" y="36" font-family="Arial,sans-serif" font-size="12" font-weight="700" fill="white" text-anchor="middle">MARCH</text><text x="61" y="105" font-family="Arial,sans-serif" font-size="72" font-weight="800" fill="#211e1b" text-anchor="middle">6</text>`;
+ }else if(type==="tap"){
+ d=`<path d="M15 51h36V35h18v16h16q27 0 27 24v13H89V76q0-5-6-5H15Z" fill="#aaa69f" stroke="#514d46" stroke-width="2"/><path d="M16 53h36V39h7v18H16Zm52 1h15q22 0 22 20v9h-5v-6q0-18-17-18H68Z" fill="#e5e2db"/><path d="M8 42h13v39H8Z" fill="#77736d" stroke="#514d46" stroke-width="2"/><path d="M11 44v34" stroke="#ede9df" stroke-width="3"/><rect x="36" y="22" width="49" height="12" rx="5" fill="#c81018" stroke="#961019" stroke-width="1.5"/><circle cx="60" cy="28" r="8" fill="#df2429"/><path d="M44 25h30" stroke="#f97368" stroke-width="2" stroke-linecap="round"/><rect x="87" y="83" width="27" height="9" rx="3" fill="#716d67"/><path class="art-drop" d="M100 93c0 0-10 12-10 19a10 10 0 0 0 20 0c0-7-10-19-10-19Z" fill="#c81018"/><path d="M46 101h27m-39 9h41" stroke="#60574a" stroke-width="2" stroke-linecap="round" opacity=".42"/>`;
+ }else if(type==="trip"){
+ d=`<rect x="11" y="15" width="101" height="112" rx="4" fill="#fffefa"/><path d="M18 23h86v88H18Z" fill="#c9dcd9"/><circle cx="79" cy="45" r="15" fill="#c81018"/><path d="M18 97 51 50 77 80 91 62 104 82v29H18Z" fill="#57756c"/><path d="M41 65 51 50 62 63 53 60 47 66Z" fill="#fffefa"/><path d="M18 87q27-11 52 5l34-10v29H18Z" fill="#a9b5a0"/><path d="M56 111q-28-12 3-15t-3-11" fill="none" stroke="#fffefa" stroke-width="5"/><circle cx="92" cy="105" r="24" fill="#fbf6e8" stroke="#2d2b28" stroke-width="2.5"/><path d="M92 89v16l11 4" fill="none" stroke="#c81018" stroke-width="3" stroke-linecap="round"/>`;
+ }else if(type==="wifi"){
+ d=`<g fill="none" stroke-linecap="round"><path d="M15 36Q63-7 111 36" stroke="#c81018" stroke-width="9"/><path d="M31 54Q63 25 95 54" stroke="#c81018" stroke-width="9"/><path d="M47 73Q63 58 79 73" stroke="#c81018" stroke-width="9"/><circle cx="63" cy="88" r="6" fill="#c81018"/><path d="M21 102V68m84 34V68" stroke="#49453e" stroke-width="5"/></g><rect x="12" y="99" width="102" height="26" rx="8" fill="#fffefa" stroke="#5c564c" stroke-width="2"/><path d="M25 111h5m6 0h5m6 0h5" stroke="#57776b" stroke-width="4" stroke-linecap="round"/><path d="M82 110h20m-20 6h20" stroke="#aaa191" stroke-width="2"/>`;
+ }else if(type==="health"){
+ d=`<rect x="18" y="12" width="91" height="116" rx="6" fill="#b6a084"/><rect x="25" y="20" width="77" height="101" rx="2" fill="#fffefa"/><rect x="43" y="5" width="41" height="22" rx="6" fill="#6f6a61"/><rect x="50" y="8" width="27" height="8" rx="4" fill="#d9d4c8"/><path d="M62 38v25M50 50h25" stroke="#c81018" stroke-width="9"/><path d="M36 77h54M36 86h47M36 95h51m-51 9h37" stroke="#a49a87" stroke-width="3" stroke-linecap="round"/>`;
+ }else if(type==="fix"){
+ d=`<path d="M15 52h96v66a6 6 0 0 1-6 6H21a6 6 0 0 1-6-6Z" fill="#bd1319"/><path d="M15 82h96v11H15Z" fill="#8d1014"/><path d="M39 52V39q0-7 7-7h35q7 0 7 7v13" stroke="#4b463e" stroke-width="9" fill="none"/><rect x="9" y="50" width="108" height="31" rx="7" fill="#d82227"/><path d="M17 56h90" stroke="#f26462" stroke-linecap="round" stroke-width="3"/><rect x="51" y="72" width="24" height="26" rx="3" fill="#efe8da" stroke="#4b463e" stroke-width="2"/><path d="M57 82h12" stroke="#4b463e" stroke-width="4"/>`;
+ }else if(type==="clock"){
+ d=`<path d="M32 26 23 16m71 10 9-10M27 107l-7 14m79-14 7 14" stroke="#514b40" stroke-width="7" stroke-linecap="round"/><circle cx="63" cy="70" r="52" fill="#c81018"/><circle cx="63" cy="70" r="44" fill="#fffefa"/><path d="M63 31v8m0 62v8M24 70h8m62 0h8" stroke="#625a4c" stroke-width="3"/><path d="M63 41v29h25" fill="none" stroke="#25231f" stroke-linecap="round" stroke-width="5"/><circle cx="63" cy="70" r="5" fill="#c81018"/>`;
+ }else{
+ d=`<rect x="21" y="11" width="86" height="88" rx="4" fill="#fffefa" stroke="#b4a890"/><path d="M33 28h57M33 38h46" stroke="#a09888" stroke-width="3.5"/><rect x="8" y="49" width="110" height="60" rx="10" fill="#514f49"/><rect x="16" y="57" width="94" height="18" rx="4" fill="#77746e"/><circle cx="99" cy="66" r="4" fill="#ef4b4d"/><rect x="22" y="82" width="82" height="13" rx="3" fill="#282623"/><path d="M28 87h71v41H28Z" fill="#fffefa"/><path d="M39 98h48m-48 9h30m-30 9h38" stroke="#c81018" stroke-width="3" stroke-linecap="round"/>`;
+ }
+ return `<svg viewBox="0 0 126 136" aria-hidden="true">${d}</svg>`;
+}
+function calendar(){
+ const page=`<div class="cal-month">MARCH 2026</div><div class="cal-six">6</div><div class="cal-fri">FRIDAY</div>`;
+ return `<div class="calendar" aria-hidden="true"><div class="cal-back">${page}</div><div class="cal-page">${page}</div><span class="ring a"></span><span class="ring b"></span></div>`;
+}
+function drawThread(t){
+ const path="M11 112C42 113 53 91 40 74C27 57 13 56 20 40C27 24 50 35 45 49C39 65 12 43 9 8";
+ const end=t.kind==="missing"?'<rect x="3" y="2" width="12" height="12" rx="1" fill="#f8f3e9" stroke="#bd1119" stroke-width="2.2" stroke-dasharray="3 2"/>':t.kind==="suggested"?'<polygon points="9,1 16,8 9,15 2,8" fill="#bd1119" stroke="white" stroke-width="1.5"/>':'<circle cx="9" cy="8" r="5.5" fill="#bc1019" stroke="#fffefa" stroke-width="2"/>';
+ return `<svg class="thread" viewBox="0 0 54 120" aria-hidden="true" preserveAspectRatio="none"><path class="strand shadowline" pathLength="1" d="${path}"/><path class="strand cord" pathLength="1" d="${path}"/><path class="strand shine" pathLength="1" d="${path}"/><circle cx="11" cy="112" r="6" fill="#b9ac97"/><circle cx="11" cy="112" r="4.8" fill="#8e1016"/><circle cx="10" cy="111" r="2.5" fill="#e0443c"/><g class="endpin">${end}</g></svg>`;
+}
+function scene(t){
+ return `<figure class="scene" aria-label="Example request compared with a recorded answer">
+ <div class="world">
+ <div class="source-layer">
+ <div class="source-paper"><div class="art-label">Example request</div><div class="source-quote">${t.source}</div></div>
+ ${t.art==="calendar"?calendar():`<div class="art-object">${objectSVG(t.art)}</div>`}
+ </div>
+ <div class="answer-paper"><div class="art-label">${icon("mail")}Claude test excerpt</div><div class="answer-quote">${t.answer}</div></div>
+ ${drawThread(t)}</div>
+ <figcaption class="scene-bottom"><span class="pin ${t.kind}" aria-hidden="true"></span><p>${esc(t.caption)}</p>
+ ${reduced()?'<span class="still-label">Still</span>':`<button class="iconbtn" data-act="replay" aria-label="Replay illustration">${icon("replay")}</button>`}
+ </figcaption></figure>`;
+}
+function taskCard(t,remove=false){
+ return `<article class="task-card">
+ <button class="task-open" data-act="task" data-id="${t.id}">
+ <span class="thumb" aria-hidden="true">${objectSVG(t.art)}</span>
+ <span class="task-info"><strong>${esc(t.title)}</strong><span class="command">${esc(t.slash)}</span></span></button>
+ <div class="task-actions"><button class="iconbtn" data-act="${t.sensitive?"safetyCopy":"copy"}" data-id="${t.id}" aria-label="Copy ${esc(t.slash)} prompt">${icon("copy")}</button>
+ ${remove?`<button class="iconbtn remove" data-act="remove" data-id="${t.id}" aria-label="Remove ${esc(t.slash)} from saved">${icon("x")}</button>`:""}</div></article>`;
+}
+function taskPage(t){
+ const first=state.view==="today";
+ const others=tasks.filter(x=>x.id!==t.id);
+ const choices=first?[tasks[1],tasks[6]]:[others.find(x=>x.edition===t.edition)||others[0],others.find(x=>x.edition!==t.edition)||others[1]];
+ return `<div class="appear">
+ ${first?"":`<div style="padding-top:8px">${back(state.from==="saved"?"Saved":state.from==="find"?"Find tasks":state.from==="weekly"?"Weekly":"Today")}</div>`}
+ <div class="kicker"><span class="eyebrow">${esc(t.edition)} / ${esc(t.topic)}</span>${levelButton()}</div>
+ <h1 class="task-title">${t.header}</h1>
+ <div id="stage">${scene(t)}</div>
+ ${warning(t)}${copyRow(t)}
+ <div class="actions"><button class="read" data-act="read">Read prompt</button><button class="text-button" data-act="learn">See how it works ${icon("arrow")}</button></div>
+ <button class="switch" data-act="findFocus"><span>${icon("search")}Find another task</span>${icon("right")}</button>
+ <div class="support"><span class="command">${esc(t.slash)}</span><p>A label, not a built-in command. Copy the full instructions.</p></div>
+ <section class="section"><h2>Try another task</h2>${choices.map(x=>taskCard(x)).join("")}</section>
+ ${invite()}${footer()}</div>`;
+}
+function promptHTML(t,index=-1){
+ let i=0;
+ return esc(t.prompt).replace(/\[[^\]]+\]/g,m=>{
+  const n=i++;
+  return `<span class="field ${n===index?"chosen":""}">${m}</span>`;
+ });
+}
+function promptBox(t,index=-1){return `<div class="prompt-box" tabindex="0">${promptHTML(t,index)}</div>`}
+function giveList(t){return `<ul class="bullets">${t.give.map(s=>`<li>${esc(s)}</li>`).join("")}</ul>`}
+function exampleDetails(t){return `<details><summary>Read the filled example</summary><div class="details-body"><div class="example-box">${esc(t.example)}</div></div></details>`}
+function excerptDetails(t){
+ return `<details><summary>Read the Claude test excerpt</summary><div class="details-body">
+ <p class="muted" style="margin-bottom:12px">An excerpt from a recorded test, not a live answer.${t.id==="fixit"?" This is only the opening portion, not complete repair instructions.":""}</p>
+ <div class="excerpt">${markdown(t.excerpt)}</div></div></details>`;
+}
+function subhead(t){
+ return `<div class="subtop">${back()}${levelButton()}</div><div class="labelrow" style="margin:2px 0 12px"><span class="command">${esc(t.slash)}</span><span class="label">${esc(t.edition)}</span></div>`;
+}
+function readPage(t){
+ return `<div class="appear">${subhead(t)}<h1>${esc(t.title)}</h1>
+ <p class="muted spaced">${esc(t.desc)}</p>${warning(t)}${copyRow(t)}
+ <div class="labelrow"><span class="label">Full prompt</span></div>${promptBox(t)}
+ <p class="muted spaced">Replace the input brackets with your details. Keep instructions about missing information.</p>
+ <p class="muted spaced">${esc(t.slash)} is a label, not a built-in command. Paste the full instructions into your artificial intelligence (AI) tool.</p>
+ <section class="section"><h2>What to give it</h2>${giveList(t)}</section>
+ <p class="muted spaced">Share only what is needed. Leave out private details that do not help with the task.</p>
+ ${exampleDetails(t)}${t.sensitive?"":checkCard(t)}
+ <div class="stack spaced"><button class="secondary full" data-act="trace">${icon("thread")}Follow the thread</button>
+ <button class="outline full" data-act="copy" data-id="${t.id}">${icon("copy")}Copy full prompt</button></div>
+ ${invite()}${footer()}</div>`;
+}
+const relations={given:"Given in the request",missing:"Missing information",suggested:"Suggested in the answer",changed:"Different from the request"};
+function traceContent(t){
+ const tr=t.traces[state.trace]||t.traces[0];
+ return `<div class="trace-panel">
+ <article class="trace-sheet first"><div class="label">Example request</div><div class="trace-text">${esc(tr.from)}</div></article>
+ <div class="bridge"><svg viewBox="0 0 61 70" aria-hidden="true"><path pathLength="1" d="M10 3C7 25 50 13 48 29S18 39 22 26C26 14 50 39 35 67"/><circle cx="10" cy="3" r="5"/><circle cx="35" cy="67" r="5"/></svg><span class="relation"><span class="pin ${tr.kind}" aria-hidden="true"></span>${relations[tr.kind]}</span></div>
+ <article class="trace-sheet last"><div class="label">${tr.testNote?"Recorded test note":"Claude test excerpt"}</div><div class="trace-text">${esc(tr.to)}</div></article>
+ <div class="conclusion"><h3>${esc(tr.head)}</h3><p>${esc(tr.why)}</p></div></div>`;
+}
+function tracePage(t){
+ return `<div class="appear">${subhead(t)}<h1>Follow the thread.</h1>
+ <p class="muted spaced">See where one detail in the answer came from.</p>
+ <div class="tabbar" aria-label="Choose a detail">${t.traces.map((tr,i)=>`<button class="${state.trace===i?"active":""}" data-act="traceTab" data-num="${i}" aria-pressed="${state.trace===i}">${esc(tr.label)}</button>`).join("")}</div>
+ <div id="tracePanel" aria-live="polite">${traceContent(t)}</div>
+ ${checkCard(t)}${exampleDetails(t)}${excerptDetails(t)}
+ <section class="section"><h2>Three questions to ask</h2>
+ <div class="method">${["Who is it for?","What matters?","What do you need back?"].map((s,i)=>`<article class="method-item"><h3>${s}</h3><p>${esc(t.method[i])}</p></article>`).join("")}</div></section>
+ <div class="stack spaced"><button class="secondary full" data-act="evidence">See the test results ${icon("arrow")}</button><button class="outline full" data-act="intermediate">Explore the brackets ${icon("layers")}</button></div>
+ ${copyRow(t)}${invite()}${footer()}</div>`;
+}
+function fieldContent(t){
+ const f=t.fields[state.field]||t.fields[0];
+ return `<div class="field-panel"><div class="label">In the prompt</div><div style="margin-top:9px"><span class="field-from">${esc(f[1])}</span></div><div class="stretch"></div><div class="label" style="margin-top:8px">In the example</div><p class="field-answer">${esc(f[2])}</p></div>`;
+}
+function intermediatePage(t){
+ return `<div class="appear">${subhead(t)}<h1>Make it yours.</h1>
+ <p class="muted spaced">Choose a detail to see how the example fills a bracket.</p>
+ <div class="chips">${t.fields.map((f,i)=>`<button class="chip ${state.field===i?"active":""}" data-act="fieldTab" data-num="${i}" aria-pressed="${state.field===i}">${esc(f[0])}</button>`).join("")}</div>
+ <div id="fieldPanel" aria-live="polite">${fieldContent(t)}</div>
+ <div class="labelrow"><span class="label">Find it in the full prompt</span></div>
+ <div id="fieldPrompt">${promptBox(t,state.field)}</div>
+ <p class="muted spaced">Use details from your own situation. Keep instructions that tell the answer how to mark a missing fact.</p>
+ ${exampleDetails(t)}${warning(t)}
+ <div class="stack spaced"><button class="secondary full" data-act="trace">${icon("thread")}Follow the answer</button><button class="outline full" data-act="evidence">See the test results ${icon("arrow")}</button></div>
+ ${copyRow(t)}${invite()}${footer()}</div>`;
+}
+function evidencePage(t){
+ const scores=t.scores.map((s,i)=>`<div class="scoreline"><strong>${["Gemini","ChatGPT","Claude"][i]}</strong><span class="ticks" aria-hidden="true">${[1,2,3,4,5].map(n=>`<span class="tick ${n<=s?"filled":""}"></span>`).join("")}</span><span class="score" aria-label="${s} out of 5">${s}/5</span></div>`).join("");
+ const drift=t.id==="followup"?`<article class="drift"><div class="label">Spot the extra word</div><p class="muted">In the example request</p><div class="wordline">the contract draft</div>
+ <p class="muted">Wording recorded in the Gemini test note</p><div class="wordline"><span class="added">updated</span> draft</div>
+ <p>Was there an earlier version? The request does not say. A small extra word can suggest something you did not mean.</p></article>`:"";
+ return `<div class="appear">${subhead(t)}<h1>Check the evidence.</h1>
+ <p class="muted spaced">${esc(t.title)} These scores describe the recorded tests, not a promise about your next answer.</p>
+ <div class="scorecard">${scores}</div>${drift}
+ <section class="section"><h3>Recorded test note</h3><blockquote class="note">${esc(t.note)}</blockquote></section>
+ ${exampleDetails(t)}${excerptDetails(t)}${checkCard(t)}
+ <p class="muted spaced">The supplied record does not specify a model version or the date the tests were run. Dates in an example belong to that example.</p>
+ <div class="stack spaced"><button class="secondary full" data-act="trace">${icon("thread")}Follow the thread</button><button class="outline full" data-act="read">Read the full prompt</button></div>
+ ${copyRow(t)}${invite()}${footer()}</div>`;
+}
+function searchResults(){
+ const words=state.query.toLowerCase().trim().split(/\s+/).filter(Boolean);
+ const items=tasks.filter(t=>{
+  if(state.filter!=="All"&&t.edition!==state.filter)return false;
+  const hay=[t.title,t.slash,t.topic,t.desc,t.keys,t.example,t.edition].join(" ").toLowerCase();
+  return words.every(w=>hay.includes(w));
+ });
+ return items.length?`<div class="list-head"><h2>${state.query?"Matching tasks":"Explore tasks"}</h2><span class="meta">${items.length} ${items.length===1?"task":"tasks"}</span></div>${items.map(t=>taskCard(t)).join("")}`:`<div class="empty"><div class="empty-icon">${icon("search")}</div><h2>No matching task.</h2><p class="muted">Try a word like “email”, “trip” or “doctor”.</p><button class="outline full" data-act="clearAll">Show all sample tasks</button></div>`;
+}
+function findPage(){
+ return `<div class="appear"><div class="pagehead"><span class="eyebrow">Find a prompt</span><h1>What do you<br>need to do?</h1></div>
+ <div class="searchbox">${icon("search")}<input id="search" type="search" aria-label="Search tasks" placeholder="Try email, trip or /letter" value="${esc(state.query)}" autocomplete="off"><button data-act="clearSearch" aria-label="Clear search" id="clearSearch" ${state.query?"":"hidden"}>${icon("x")}</button></div>
+ <div class="chips">${["All","Everyday","Work"].map(x=>`<button class="chip ${state.filter===x?"active":""}" data-act="filter" data-value="${x}" aria-pressed="${state.filter===x}">${x}</button>`).join("")}</div>
+ <p class="muted">This preview includes eight of the library's 139 prompts. Copy a full prompt, not just its slash label.</p>
+ <div id="results" aria-live="polite">${searchResults()}</div>
+ <details><summary>Looking for an app command?</summary><div class="details-body"><p>App commands are separate from prompt labels. This preview contains prompts only.</p><button class="text-button" data-act="help">Learn the difference ${icon("arrow")}</button></div></details>
+ ${footer()}</div>`;
+}
+function savedPage(){
+ const items=saved.map(byId);
+ return `<div class="appear"><div class="pagehead"><span class="eyebrow">Your collection</span><h1>Saved prompts.</h1><p>Keep the tasks you use often on this device.</p></div>
+ ${items.length?`<p class="muted">Tap the copy icon to get the complete prompt.</p>${items.map(t=>taskCard(t,true)).join("")}<p class="muted spaced">Saved in this browser when local storage is available. Clearing browser data can remove this collection.</p><button class="outline full spaced" data-act="find">Find another task ${icon("search")}</button>`:`<div class="empty"><div class="empty-icon">${icon("bookmark")}</div><h2>Nothing saved yet.</h2><p class="muted">Tap the bookmark beside a prompt to keep it here.</p><button class="primary full" data-act="find">Find a task ${icon("arrow")}</button></div>`}
+ ${invite()}${footer()}</div>`;
+}
+function postScene(){
+ return `<div class="post-scene" aria-hidden="true"><svg viewBox="0 0 350 202">
+ <ellipse cx="176" cy="177" rx="111" ry="11" fill="#5e48241a"/>
+ <g transform="rotate(-5 175 100)">
+ <path d="M74 80 172 17Q177 14 182 17L278 80V171H74Z" fill="#b8a78b" stroke="#a08c73"/>
+ <path d="M77 81 177 22 275 81 174 149Z" fill="#c7b79f"/>
+ <g class="post-letter"><rect x="99" y="26" width="155" height="139" rx="4" fill="#f0eadc" transform="rotate(4 175 100)"/><rect x="98" y="19" width="155" height="142" rx="4" fill="#fffefa" stroke="#d3c8b3"/>
+ <path d="M117 35h16l-9 21h-16Z" fill="#c81018"/><text x="139" y="51" font-family="Arial,sans-serif" font-size="15" letter-spacing="-.5" font-weight="700" fill="#24221e">Slash Guide</text>
+ <path d="M114 70h116m-116 10h97M114 90h110" stroke="#b5a88f" stroke-width="3" stroke-linecap="round"/></g>
+ <path d="M74 80 177 144 278 80V171H74Z" fill="#ecdfc6" stroke="#cabb9e"/>
+ <path d="M74 171 166 110Q177 104 187 110L278 171Z" fill="#f6ead4" stroke="#c9b99b"/>
+ <path class="post-cord" pathLength="1" d="M37 98C67 126 116 111 143 130S198 128 189 116C174 96 144 138 188 145S281 151 304 125C325 102 297 98 292 109C285 125 317 134 343 111" fill="none" stroke="#c81018" stroke-linecap="round" stroke-width="3"/>
+ <circle cx="176" cy="130" r="19" fill="#aa1017"/><circle cx="176" cy="128" r="17" fill="#ce171e"/><path d="M170 139 179 117h6l-9 22Z" fill="#fff7ed"/></g></svg></div>`;
+}
+function weeklyPage(){
+ const t=byId("letter");
+ return `<div class="appear"><div class="pagehead"><span class="eyebrow">The weekly letter</span><h1>One useful prompt each week.</h1><p>A real example, what to change and what to check.</p></div>${postScene()}
+ <details><summary>Read a sample issue</summary><div class="details-body">
+ <h3>When a blank is better.</h3><p class="spaced">A repair letter needs a deadline. What should happen if you have not chosen one?</p>
+ <div class="labelrow"><span class="label">The full prompt</span></div>${promptBox(t)}
+ <button class="outline full spaced" data-act="copy" data-id="letter">${icon("copy")}Copy full prompt</button>
+ <div class="labelrow"><span class="label">Claude test excerpt</span></div><blockquote class="note">Could you please arrange for the tap to be fixed by [deadline date]?</blockquote>
+ <p class="spaced">The example did not supply a deadline. The answer leaves that choice to you.</p>
+ <div class="spaced">${checkCard(t)}</div>
+ <button class="text-button" data-act="task" data-id="letter">See the illustrated example ${icon("arrow")}</button></div></details>
+ <form id="weeklyForm" class="weekly-form">
+ <label class="form-label" for="email">Email address</label><input class="email" id="email" type="email" placeholder="you@example.com" autocomplete="off" required>
+ <p class="form-info">Preview only. Your address stays on this page. Nothing is sent or saved.</p>
+ <button type="submit" class="primary">${icon("mail")}Send me the next one</button>
+ <button type="button" class="text-button" data-act="back">Not now</button></form>
+ <div id="weeklyStatus" aria-live="polite"></div>
+ <p class="muted spaced">The planned newsletter is free, with an unsubscribe link in every issue. No automatic sign-up for other publications.</p>
+ ${footer()}</div>`;
+}
+function render(opts={}){
+ const t=byId(state.id);
+ const pages={find:findPage,saved:savedPage,weekly:weeklyPage,read:readPage,trace:tracePage,intermediate:intermediatePage,evidence:evidencePage};
+ main.innerHTML=(pages[state.view]||taskPage)(t);
+ $("#nav").innerHTML=navMarkup();
+ const titles={find:"Find tasks",weekly:"One useful prompt",saved:"Saved prompts"};
+ document.title=(titles[state.view]||t.title)+" | Slash Guide";
+ if(!opts.keepScroll)window.scrollTo(0,0);
+ if(opts.focusSearch&&$("#search"))$("#search").focus({preventScroll:true});
+ else if(opts.focusMain)main.focus({preventScroll:true});
+}
+function closeSheet(restore=true){
+ if(!sheet.open)return;
+ copyToken++;
+ sheet.close();
+ document.body.style.overflow="";
+ if(restore&&lastFocus&&lastFocus.isConnected)lastFocus.focus({preventScroll:true});
+ lastFocus=null;
+}
+function openSheet(label,content){
+ if(!sheet.open)lastFocus=document.activeElement;
+ sheet.innerHTML=`<div class="sheet-top"><span class="eyebrow">${esc(label)}</span><button class="iconbtn" data-act="close" aria-label="Close">${icon("x")}</button></div><div class="sheet-body">${content}</div>`;
+ if(!sheet.open)sheet.showModal();
+ document.body.style.overflow="hidden";
+ sheet.scrollTop=0;
+ const heading=$("#sheetTitle");
+ if(heading){heading.tabIndex=-1;heading.focus({preventScroll:true})}
+}
+sheet.addEventListener("cancel",e=>{e.preventDefault();closeSheet()});
+sheet.addEventListener("click",e=>{
+ if(e.target!==sheet)return;
+ const rect=sheet.getBoundingClientRect();
+ if(e.clientY<rect.top||e.clientX<rect.left||e.clientX>rect.right)closeSheet();
+});
+function routeFor(s){
+ if(["today","find","saved","weekly"].includes(s.view))return "#"+s.view;
+ return "#"+s.id+(s.view==="task"?"":"/"+s.view);
+}
+function updateRoute(){
+ try{history.replaceState(null,"",routeFor(state))}catch(e){}
+}
+function readRoute(){
+ const parts=location.hash.slice(1).split("/");
+ const id=parts[0];
+ if(["today","find","saved","weekly"].includes(id)){
+  state={...state,view:id,from:id==="weekly"?"today":id,id:"followup",query:"",filter:"All",trace:0,field:0};
+ }else if(tasks.some(t=>t.id===id)){
+  const v=["read","trace","intermediate","evidence"].includes(parts[1])?parts[1]:"task";
+  state={...state,id,view:v,from:"today",trace:0,field:0};
+ }else state={...state,view:"today",id:"followup",from:"today",trace:0,field:0};
+}
+function navigate(view,props={},opts={}){
+ closeSheet(false);copyToken++;
+ if(!opts.noHistory){
+  stack.push({...state,scroll:window.scrollY});
+  if(stack.length>40)stack.shift();
+ }
+ state={...state,view,...props};
+ updateRoute();
+ render({focusMain:!opts.focusSearch,focusSearch:opts.focusSearch});
+}
+function goBack(){
+ closeSheet(false);copyToken++;
+ const old=stack.pop();
+ if(!old){
+  if(["read","trace","evidence","intermediate"].includes(state.view))navigate("task",{from:"today"},{noHistory:true});
+  else navigate("today",{id:"followup",from:"today"},{noHistory:true});
+  return;
+ }
+ const y=old.scroll||0;
+ state={...old};delete state.scroll;
+ updateRoute();render({focusMain:true});window.scrollTo(0,y);
+}
+function rootNav(view,focusSearch=false){
+ stack=[];
+ const props={from:view,trace:0,field:0};
+ if(view==="today")props.id="followup";
+ if(view==="find"){props.query="";props.filter="All"}
+ navigate(view,props,{noHistory:true,focusSearch});
+}
+window.addEventListener("hashchange",()=>{
+ closeSheet(false);copyToken++;stack=[];readRoute();render({focusMain:true});
+});
+function showLevels(){
+ const levels=[["Beginner","Give me the prompt.","Use it and check the answer."],["Intermediate","Show me how to change it.","See how the brackets work."],["Advanced","Show me how to test it.","Read the evidence and its limits."]];
+ openSheet("Learning level",`<h2 id="sheetTitle">How much do you want to see?</h2><p class="muted">Stay with the same task. Choose the amount of detail you want right now.</p>
+ <div class="stack">${levels.map(([name,desc,note])=>`<button class="level-choice ${level===name?"active":""}" data-act="chooseLevel" data-value="${name}" aria-pressed="${level===name}"><span class="radio-ring" aria-hidden="true"></span><span class="level-copy"><strong>${name}</strong><span class="desc">${desc}</span><span class="desc">${note}</span></span>${icon("right")}</button>`).join("")}</div>
+ <p class="muted spaced">Your choice is remembered in this browser when storage is available. You can switch at any time.</p>`);
+}
+function showHelp(){
+ openSheet("Settings and help",`<h2 id="sheetTitle">Make it comfortable.</h2>
+ <div class="toggle-row"><span><strong>Still illustrations</strong></span><button class="toggle" data-act="motion" role="switch" aria-label="Still illustrations" aria-checked="${reduced()}" ${mq.matches?"disabled":""}></button></div>
+ <p class="muted" id="motionNote">${mq.matches?"Your device requests reduced motion. All illustrations are shown still.":still?"Motion is off. Every explanation remains available.":"Turn motion off without hiding the explanations."}</p>
+ <details open><summary>What does the slash mean?</summary><div class="details-body">
+ <p><strong>Prompt label.</strong> A name like <span class="command">/letter</span> helps you recognize the task. The full instructions do the work. Paste them into the artificial intelligence (AI) tool you use.</p>
+ <p><strong>App command.</strong> A command belongs to a particular app. It is different from a Slash Guide prompt label. For availability, check your plan.</p>
+ <p><strong>Text shortcut.</strong> A shortcut you set up can expand a short label into the full prompt. It must be configured separately.</p></div></details>
+ <details><summary>What does the thread mean?</summary><div class="details-body"><p>The thread connects details in a real example. The connections are editorial explanations, not automatic checking of your answers.</p>
+ <p><strong>Given:</strong> The request supplied this detail.</p>
+ <p><strong>Missing:</strong> You still need to supply it.</p>
+ <p><strong>Suggested:</strong> The answer proposed this detail.</p>
+ <p><strong>Changed:</strong> The wording or result differs from the request.</p></div></details>
+ <details><summary>What stays on this device?</summary><div class="details-body"><p>Saved prompt identifiers, your learning level and your motion preference can be stored in this browser. The preview does not send your searches or email address anywhere.</p><p>There is no live AI service. Displayed answers are recorded test excerpts.</p><button class="text-button" data-act="clearDevice">Clear saved preferences and prompts</button></div></details>
+ <button class="outline full" data-act="close">Done</button>`);
+}
+function safetyCopy(t){
+ openSheet("Before copying",`<h2 id="sheetTitle">${esc(t.title)}</h2>${warning(t)}
+ <p class="spaced">Use only the information needed for the task.</p>
+ <div class="sheet-actions"><button class="primary full" data-act="copy" data-id="${t.id}">${icon("copy")}Copy full prompt</button><button class="outline full" data-act="close">Go back</button></div>`);
+}
+function copyArt(ok){
+ return `<div class="copy-art" aria-hidden="true"><span class="paper-a"></span><span class="paper-b"></span><span class="copy-check">${icon(ok?"check":"copy")}</span></div>`;
+}
+function fallbackCopy(text){
+ const el=document.createElement("textarea");
+ el.value=text;el.readOnly=true;el.setAttribute("aria-hidden","true");
+ el.style.cssText="position:fixed;left:0;top:0;width:1px;height:1px;opacity:.01;font-size:18px;pointer-events:none";
+ (sheet.open?sheet:document.body).appendChild(el);
+ let success=false;
+ const previous=document.activeElement;
+ try{el.focus({preventScroll:true});el.select();el.setSelectionRange(0,text.length);success=!!document.execCommand("copy")}catch(e){}
+ el.remove();
+ if(previous&&previous.isConnected)previous.focus({preventScroll:true});
+ return success;
+}
+async function copyPrompt(t){
+ let ok=false;
+ const token=++copyToken;
+ try{
+  if(navigator.clipboard&&typeof navigator.clipboard.writeText==="function"){
+   await navigator.clipboard.writeText(t.prompt);ok=true;
+  }else ok=fallbackCopy(t.prompt);
+ }catch(e){ok=fallbackCopy(t.prompt)}
+ if(token!==copyToken)return;
+ const on=saved.includes(t.id);
+ openSheet(t.slash,`${copyArt(ok)}<h2 id="sheetTitle">${ok?"Full prompt copied.":"Copy it by hand."}</h2>
+ <p>${ok?"Paste it into your artificial intelligence (AI) tool. Replace the input brackets before you send it.":"Automatic copying is unavailable here. Select the full text below and use your device's Copy action."}</p>
+ ${ok?"":`<textarea class="manual" id="manualCopy" readonly aria-label="Full prompt to copy">${esc(t.prompt)}</textarea><button class="outline full spaced" data-act="selectPrompt">${icon("copy")}Select full text</button>`}
+ <div class="card"><h3>Have these details ready</h3>${giveList(t)}</div>
+ <p class="muted spaced">Share only what is needed. ${esc(t.slash)} is a label, not a built-in command.</p>
+ ${ok?`<details><summary>See what was copied</summary><div class="details-body"><div class="prompt-box">${esc(t.prompt)}</div></div></details>`:""}
+ ${checkCard(t)}
+ <div class="sheet-actions"><button class="primary full" data-act="learnFor" data-id="${t.id}">${icon("thread")}See how it works</button>
+ <button class="outline full" data-act="saveFromSheet" data-id="${t.id}" ${on?"disabled":""}>${icon(on?"check":"bookmark")}${on?"Already saved":"Save this prompt"}</button>
+ <button class="text-button" data-act="close">Done</button></div>`);
+}
+function setSaved(id,force){
+ const on=typeof force==="boolean"?force:!saved.includes(id);
+ if(on&&!saved.includes(id))saved.push(id);
+ if(!on)saved=saved.filter(item=>item!==id);
+ const stored=store.set("saved",saved);
+ document.querySelectorAll('[data-act="save"]').forEach(el=>{
+  if(el.dataset.id!==id)return;
+  el.classList.toggle("saved",on);el.classList.toggle("new",on);
+  el.setAttribute("aria-pressed",String(on));
+  el.setAttribute("aria-label",on?"Remove from saved":"Save this prompt");
+ });
+ $("#nav").innerHTML=navMarkup();
+ if(state.view==="saved")render({keepScroll:true});
+ return on?(stored?"Saved on this device.":"Saved for this visit."):"Removed from saved.";
+}
+function learn(t){
+ const origin=["find","saved","weekly"].includes(state.view)?state.view:state.from;
+ const next=level==="Advanced"?"evidence":level==="Intermediate"?"intermediate":"trace";
+ navigate(next,{id:t.id,from:origin,trace:0,field:0});
+}
+function updateResults(){
+ const r=$("#results");
+ if(!r)return;
+ r.innerHTML=searchResults();
+ $("#clearSearch").hidden=!state.query;
+}
+function choice(action,index){
+ main.querySelectorAll(`[data-act="${action}"]`).forEach(el=>{
+  const active=Number(el.dataset.num)===index;
+  el.classList.toggle("active",active);el.setAttribute("aria-pressed",String(active));
+ });
+}
+document.addEventListener("input",e=>{
+ if(e.target.id==="search"){state.query=e.target.value;updateResults()}
+});
+document.addEventListener("submit",e=>{
+ if(e.target.id!=="weeklyForm")return;
+ e.preventDefault();
+ if(!e.target.reportValidity())return;
+ e.target.reset();e.target.hidden=true;
+ $("#weeklyStatus").innerHTML=`<div class="card"><h3>That is the preview.</h3><p>No email was sent and you have not been subscribed.</p><button class="text-button" data-act="weeklyReset">Try the form again</button><button class="outline full" data-act="back">Back to the guide</button></div>`;
+});
+document.addEventListener("click",e=>{
+ const el=e.target.closest("[data-act]");
+ if(!el||el.disabled)return;
+ const act=el.dataset.act,t=byId(el.dataset.id||state.id);
+ switch(act){
+  case "today":rootNav("today");break;
+  case "find":rootNav("find");break;
+  case "findFocus":rootNav("find",true);break;
+  case "saved":rootNav("saved");break;
+  case "weekly":
+   if(state.view!=="weekly")navigate("weekly");
+   else window.scrollTo(0,0);
+   break;
+  case "weeklyReset":
+   $("#weeklyStatus").innerHTML="";$("#weeklyForm").hidden=false;$("#email").focus();break;
+  case "back":goBack();break;
+  case "task":{
+   const origin=["find","saved","today","weekly"].includes(state.view)?state.view:state.from;
+   navigate("task",{id:t.id,from:origin,trace:0,field:0});break;
+  }
+  case "read":navigate("read",{id:t.id});break;
+  case "learn":
+  case "learnFor":learn(t);break;
+  case "trace":navigate("trace",{id:t.id,trace:0});break;
+  case "intermediate":navigate("intermediate",{id:t.id,field:0});break;
+  case "evidence":navigate("evidence",{id:t.id});break;
+  case "levels":showLevels();break;
+  case "chooseLevel":{
+   level=el.dataset.value;store.set("level",level);
+   const next=level==="Beginner"?"read":level==="Intermediate"?"intermediate":"evidence";
+   if(state.view===next){closeSheet(false);render({focusMain:true})}
+   else navigate(next,{field:0,trace:0});
+   break;
+  }
+  case "copy":copyPrompt(t);break;
+  case "safetyCopy":safetyCopy(t);break;
+  case "selectPrompt":{
+   const target=$("#manualCopy");
+   if(!target)break;
+   target.focus({preventScroll:true});target.select();target.setSelectionRange(0,target.value.length);
+   el.textContent="Text selected. Use Copy.";
+   break;
+  }
+  case "save":toast(setSaved(t.id));break;
+  case "remove":toast(setSaved(t.id,false));break;
+  case "saveFromSheet":{
+   const text=setSaved(t.id,true);el.innerHTML=icon("check")+esc(text);el.disabled=true;break;
+  }
+  case "close":closeSheet();break;
+  case "replay":{
+   const stage=$("#stage");
+   if(stage&&!reduced()){
+    stage.innerHTML=scene(t);
+    const control=stage.querySelector("button");
+    if(control)control.focus({preventScroll:true});
+   }
+   break;
+  }
+  case "traceTab":
+   state.trace=Number(el.dataset.num);choice("traceTab",state.trace);
+   $("#tracePanel").innerHTML=traceContent(t);break;
+  case "fieldTab":
+   state.field=Number(el.dataset.num);choice("fieldTab",state.field);
+   $("#fieldPanel").innerHTML=fieldContent(t);
+   $("#fieldPrompt").innerHTML=promptBox(t,state.field);break;
+  case "filter":
+   state.filter=el.dataset.value;
+   main.querySelectorAll('[data-act="filter"]').forEach(b=>{
+    const on=b.dataset.value===state.filter;
+    b.classList.toggle("active",on);b.setAttribute("aria-pressed",String(on));
+   });
+   updateResults();break;
+  case "clearSearch":
+   state.query="";$("#search").value="";updateResults();$("#search").focus();break;
+  case "clearAll":
+   state.filter="All";state.query="";render({focusSearch:true});break;
+  case "help":showHelp();break;
+  case "motion":
+   if(mq.matches)break;
+   still=!still;store.set("still",still);applyMotion();
+   el.setAttribute("aria-checked",String(reduced()));
+   $("#motionNote").textContent=still?"Motion is off. Every explanation remains available.":"Turn motion off without hiding the explanations.";
+   if($("#stage"))$("#stage").innerHTML=scene(t);break;
+  case "clearDevice":
+   saved=[];level="Beginner";still=false;
+   ["saved","level","still"].forEach(k=>store.remove(k));
+   applyMotion();closeSheet(false);render({keepScroll:true});toast("Saved items and preferences cleared.");break;
+ }
+});
+function motionChanged(){
+ applyMotion();
+ if($("#stage"))$("#stage").innerHTML=scene(byId(state.id));
+ if(sheet.open&&sheet.querySelector('[data-act="motion"]'))showHelp();
+}
+if(mq.addEventListener)mq.addEventListener("change",motionChanged);
+else if(mq.addListener)mq.addListener(motionChanged);
+readRoute();
+render();
+</script>
+</body>
+</html>

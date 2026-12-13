@@ -1,0 +1,624 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Slash Guide: Slash + Space (mobile mock)</title>
+<meta name="description" content="Mobile mock of Slash Guide. One slash word per screen. Press Space to open it, fill it, see a real answer and check it.">
+<style>
+:root{--ink:#101014;--ink2:#1C1C22;--line:#3A3A44;--tx:#F5F3EE;--mu:#B9B6AE;--red:#C81018;--redl:#FF5A5F;--am:#FFC857;--gr:#5FD39A;--paper:#FBFAF7;--ptx:#17171A;--pmu:#55535A;--e:cubic-bezier(.2,.8,.2,1);--sans:system-ui,-apple-system,"Helvetica Neue",Helvetica,Arial,sans-serif;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;--barbg:#2A2A33;--barfg:#FF5A5F;--mv:#FFC857}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%;background:#000;overflow-x:hidden}
+body{font:18px/1.5 var(--sans);color:var(--tx);-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--am);outline-offset:2px}
+h1,h2,p,ol,ul{margin:0;padding:0}
+ol,ul{list-style:none}
+#app{position:relative;max-width:430px;height:100vh;height:100dvh;margin:0 auto;background:var(--ink);display:flex;flex-direction:column;overflow:hidden}
+#top{height:56px;flex:none;display:flex;align-items:center;gap:8px;padding:0 12px 0 20px;border-bottom:1px solid #24242C}
+.brand{font-weight:700;margin-right:auto;white-space:nowrap}
+.brand b{color:var(--redl);font-family:var(--mono)}
+#top button{font-size:18px;min-height:44px;padding:0 10px;border:1px solid var(--line);border-radius:22px;white-space:nowrap}
+#tb b{color:var(--am)}
+#tb.bump{animation:bump .4s var(--e)}
+#mid{position:relative;flex:1;min-height:0}
+#stage{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;padding:8px 20px 28px}
+#keys{flex:none;padding:6px 12px 14px;border-top:1px solid #24242C;background:var(--ink);position:relative;z-index:12}
+.steps{display:flex;justify-content:space-between;padding:2px 6px 8px;font:600 18px var(--mono);color:#8F8C86}
+.steps li.done{color:var(--tx)}
+.steps li.on.s1{color:var(--redl)}.steps li.on.s2{color:var(--am)}.steps li.on.s3{color:var(--tx);text-decoration:underline}.steps li.on.s4{color:var(--gr)}
+.row{display:flex;gap:10px}
+.key{height:64px;border-radius:12px;background:var(--ink2);border:1px solid #4A4A56;box-shadow:0 4px 0 #000;font:600 18px var(--mono);transition:transform .08s}
+.key:active{transform:translateY(3px);box-shadow:0 1px 0 #000}
+#sl{width:64px;flex:none;font-size:30px;color:var(--redl)}
+#sp{flex:1;padding:0 8px}
+#sp.go{background:var(--red);color:#fff;border-color:#E5484D}
+#sp.pulse{animation:pulse 1.4s 3}
+#rip{position:absolute;left:50%;bottom:70px;width:200px;height:200px;margin-left:-100px;border-radius:50%;background:radial-gradient(circle,var(--rc,#FF5A5F) 0,transparent 70%);opacity:0;pointer-events:none;z-index:11}
+#rip.go{animation:rip .6s var(--e)}
+.hd{padding:10px 0 6px}
+.tag,.src{font-size:18px;color:var(--mu)}
+.cmd{font:700 40px/1.1 var(--mono);display:flex;align-items:baseline;margin:4px 0 8px}
+.sl{color:var(--redl);font-size:1.3em;line-height:1;text-shadow:0 0 36px rgba(200,16,24,.9);transition:font-size .4s var(--e)}
+.hd.big{padding-top:12vh}
+.hd.big .sl{font-size:120px;animation:slashin .6s var(--e) both}
+.hd.big .does{font-size:24px;font-weight:600;color:var(--tx)}
+.does{color:var(--mu)}
+.hint{color:var(--mu);margin-top:18px}
+.box{position:relative;background:var(--ink2);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:14px 0;overflow:hidden}
+.lab{font:600 18px var(--mono);letter-spacing:.04em;text-transform:uppercase;margin-bottom:8px}
+.lab.r{color:var(--redl)}.lab.a{color:var(--am)}.lab.g{color:var(--gr)}
+.mono{font:18px/1.5 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
+.mono .c{color:var(--redl);font-weight:700}
+.cap{color:var(--mu);margin-top:10px}
+.bk{color:var(--am);border-bottom:2px dashed var(--am)}
+.bk.fd{background:rgba(255,200,87,.16);border-bottom-style:solid;border-radius:4px;animation:flash .5s var(--e)}
+.three li{margin-top:8px;padding:8px 12px;border-left:3px solid var(--am);background:rgba(255,200,87,.08);border-radius:0 8px 8px 0}
+.in .three li{animation:rise .4s var(--e) both}
+.in .three li:nth-child(2){animation-delay:.12s}.in .three li:nth-child(3){animation-delay:.24s}
+.md .ln{display:block;margin:0 0 8px;overflow-wrap:anywhere}
+.md .hh{font-weight:700}
+.md code{font-family:var(--mono)}
+.box.in .md .ln{animation:rise .3s var(--e) both}
+.mk{color:var(--am)}
+.ck .mk{color:var(--gr);outline:2px solid var(--gr);outline-offset:1px;border-radius:3px;animation:mkp .5s 3}
+.sweep{position:absolute;inset:0;border-bottom:3px solid var(--gr);background:linear-gradient(transparent 80%,rgba(95,211,154,.18));opacity:0;pointer-events:none}
+.ck .sweep{animation:sweep .6s linear}
+.chk{border-color:var(--gr)}
+.ok{border-color:var(--gr)}
+.btn{display:block;width:100%;min-height:52px;border-radius:12px;border:1px solid #6A6A78;background:var(--ink2);font-weight:600;padding:12px 16px;margin:12px 0;text-align:center}
+.btn.go{background:var(--red);color:#fff;border-color:var(--red)}
+.lnk{text-decoration:underline;min-height:44px;padding:8px 4px}
+.in{animation:rise .42s var(--e) both}
+.un{animation:unroll .42s var(--e) both}
+.lvw{margin:10px 0 4px}
+.lv{display:flex;border:1px solid #6A6A78;border-radius:12px;overflow:hidden}
+.lv button{flex:1;min-height:56px;padding:6px 2px;line-height:1.2}
+.lv button+button{border-left:1px solid #6A6A78}
+.lv b{display:block}.lv small{font-size:18px;color:var(--mu)}
+.lv button[aria-pressed=true]{background:var(--tx);color:var(--ink)}
+.lv button[aria-pressed=true] small{color:#3A3A44}
+h2{font-size:22px;line-height:1.25;margin:22px 0 4px}
+label{display:block;margin-top:14px;font-weight:600}
+input{display:block;width:100%;margin-top:6px;font:18px var(--sans);color:var(--tx);background:var(--ink);border:1px solid #6A6A78;border-radius:10px;padding:12px}
+input::placeholder{color:#9A978F}
+.priv{color:var(--gr);font-weight:600}
+.parts li{margin-top:12px;padding:12px 14px;border:1px solid var(--line);border-radius:12px}
+.in .parts li{animation:rise .4s var(--e) both}
+.mv{display:block;font:600 18px var(--mono);text-transform:uppercase;letter-spacing:.04em;color:var(--mv)}
+.why{display:block;color:var(--mu);margin-top:4px}
+.cols{display:flex;gap:12px;margin-top:12px}
+.col{flex:1;text-align:center}
+.col strong,.col span{display:block}
+.col span{font-size:18px}
+.bar{position:relative;height:110px;border-radius:8px;background:var(--barbg);overflow:hidden;margin-bottom:6px}
+.bar i{position:absolute;left:0;right:0;bottom:0;height:calc(var(--s)*20%);background:var(--barfg);transform-origin:bottom;animation:grow .6s var(--e) both}
+.issue{border-left:3px solid var(--redl);padding-left:12px;margin:12px 0}
+.issue p{margin-top:6px}
+#sheet{position:absolute;inset:0;z-index:10;background:var(--ink2);overflow-y:auto;padding:18px 20px 28px;animation:up .35s var(--e)}
+.sh{display:flex;align-items:flex-start;gap:8px}
+.sh h2{margin:0 auto 0 0;font-size:26px}
+.sh button{min-height:44px;padding:0 12px;border:1px solid #6A6A78;border-radius:22px;font-size:18px;flex:none}
+.words{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.words button,.words span{min-height:46px;padding:9px 12px;border-radius:10px;border:1px solid var(--line);text-align:left}
+.words button{border-color:#6A6A78;background:var(--ink)}
+.words.w button{font-family:var(--mono);font-weight:700;border-color:var(--redl)}
+.words.w span{font-family:var(--mono);color:var(--mu)}
+.words small{color:var(--mu);font-size:18px}
+.tr{display:flex;align-items:center;gap:8px;margin-top:12px;flex-wrap:wrap}
+.tr .mono{font-weight:700;margin-right:auto}
+.tr button{min-height:44px;padding:0 12px;border:1px solid #6A6A78;border-radius:10px}
+#page{position:absolute;inset:0;z-index:30;background:var(--paper);color:var(--ptx);overflow-y:auto;overflow-x:hidden;font-size:19px;--barbg:#EEEBE4;--barfg:#C81018;--mv:#7A5200;--line:#DAD6CD;--mu:#55535A;animation:up .35s var(--e)}
+.ptop{position:sticky;top:0;background:var(--paper);padding:8px 14px;border-bottom:1px solid #DAD6CD;z-index:2}
+.ptop button{min-height:44px;padding:0 10px;font-weight:600;text-decoration:underline}
+#page button:focus-visible,#page summary:focus-visible{outline-color:#C81018}
+.pin{padding:14px 20px 24px}
+.pcmd{font:700 46px/1.1 var(--mono);margin:6px 0}
+.pcmd span{color:var(--red)}
+#page .tag,#page .src{color:var(--pmu)}
+.pbox{background:#fff;border:1px solid #DAD6CD;border-radius:12px;padding:14px 16px;margin-top:10px}
+#page .mk{background:#FFE9A8;color:#7A5200;border-radius:4px;padding:0 2px}
+#page .parts li{background:#fff}
+.give li{margin-top:8px;padding-left:28px;position:relative}
+.give li::before{content:"";position:absolute;left:2px;top:6px;width:16px;height:16px;border:2px solid var(--pmu);border-radius:4px}
+details{margin-top:16px}
+summary{min-height:44px;font-weight:600;cursor:pointer;padding:8px 0}
+.pchk{border-left:4px solid #1F7A4D;padding:10px 14px;background:#fff;margin-top:10px}
+.pchk b{color:#1F7A4D}
+#page .words button{background:#fff;color:var(--ptx);border-color:#C81018}
+#page .words span{color:var(--pmu)}
+.pbot{position:sticky;bottom:0;background:var(--paper);padding:8px 20px 14px;border-top:1px solid #DAD6CD}
+.pbot .btn{margin:0}
+#toast{position:absolute;left:20px;right:20px;top:66px;z-index:40;background:var(--tx);color:var(--ink);font-weight:600;border-radius:12px;padding:12px 16px;opacity:0;pointer-events:none;transition:opacity .25s}
+#toast.on{opacity:1}
+.chip{position:absolute;z-index:35;font:700 18px var(--mono);background:var(--red);color:#fff;border-radius:10px;padding:6px 12px;pointer-events:none}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+@keyframes up{from{transform:translateY(100%)}}
+@keyframes unroll{from{clip-path:inset(0 0 100% 0)}}
+@keyframes flash{from{background:rgba(255,200,87,.7)}}
+@keyframes mkp{50%{background:rgba(95,211,154,.35)}}
+@keyframes sweep{0%{transform:translateY(-100%);opacity:1}90%{opacity:1}100%{transform:translateY(0);opacity:0}}
+@keyframes grow{from{transform:scaleY(0)}}
+@keyframes pulse{50%{box-shadow:0 4px 0 #000,0 0 0 6px rgba(255,90,95,.4)}}
+@keyframes rip{from{transform:scale(.2);opacity:.5}to{transform:scale(4);opacity:0}}
+@keyframes slashin{from{transform:scale(.2) rotate(-20deg);opacity:0}}
+@keyframes bump{50%{transform:scale(1.2)}}
+html.still *,html.still *::before,html.still *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div id="app">
+<header id="top">
+<span class="brand"><b>/</b> Slash Guide</span>
+<button id="mo" type="button" aria-pressed="true">Motion: on</button>
+<button id="tb" type="button" aria-label="Open your tray of saved prompts">Tray <b id="tc">0</b></button>
+</header>
+<main id="mid">
+<div id="stage"></div>
+<div id="sheet" hidden></div>
+</main>
+<div id="rip" aria-hidden="true"></div>
+<footer id="keys">
+<ol class="steps" id="steps" aria-label="The four steps">
+<li class="s1">/ Ask</li><li class="s2">[ ] Fill</li><li class="s3">&para; Answer</li><li class="s4">&#10003; Check</li>
+</ol>
+<div class="row">
+<button id="sl" class="key" type="button" aria-label="Slash key: find a prompt" aria-expanded="false">/</button>
+<button id="sp" class="key" type="button">space: open it</button>
+</div>
+</footer>
+<div id="page" hidden></div>
+<div id="toast" role="status" aria-live="polite"></div>
+</div>
+<noscript><p style="color:#fff;padding:20px">This mock needs JavaScript. The real site would also serve every prompt as a plain page.</p></noscript>
+<script>
+(function(){
+"use strict";
+var $=function(s,r){return (r||document).querySelector(s)};
+var M={gemini:"Gemini",chatgpt:"ChatGPT",claude:"Claude"};
+var C={
+letter:{ed:"Everyday",topic:"Write it for me",does:"Drafts a clear, polite letter for the purpose you describe.",
+prompt:"/letter Today is [date]. Write a short, polite letter to [who it's to] about [what you need]. Tone: [friendly / firm / formal]. Keep it under 200 words, say clearly what I am asking for and by when, and end with a polite sign-off. Use only the facts I give you. If you need a detail like a name or date, leave a [blank] for me to fill in.",
+example:"/letter Today is Monday, March 2, 2026. Write a short, polite letter to my landlord about fixing the dripping kitchen tap. Tone: friendly but firm. Keep it under 200 words, say clearly what I am asking for and by when, and end with a polite sign-off. Use only the facts I give you. If you need a detail like a name or date, leave a [blank] for me to fill in.",
+give:["Today's date","Who the letter is to","What you want them to do","The tone you want","Any deadline or key facts"],
+check:"Read it before sending and fill in every [blank] with the right names, dates and facts.",
+sc:[5,5,5],note:"All used [blanks] for name and deadline, added no facts; dated March 2, 2026.",model:"claude",
+ans:"March 2, 2026\n\nDear [landlord's name],\n\nI hope you're well. I'm writing about the dripping tap in the kitchen of [property address], which needs repairing.\n\nCould you please arrange for the tap to be fixed by [deadline date]? If it would help, I'm happy to coordinate a time for a plumber or repair person to visit. Just let me know a few options and I'll do my best to be available.\n\nI'd appreciate a quick reply to confirm you've received this and let me know when the repair will be arranged. I'm keen to get it sorted before it becomes a bigger problem.\n\nThank you for your help with this. I appreciate it.\n\nKind regards,\n\n[Your name]\n[Your phone number / email]"},
+unstuck:{ed:"Work",topic:"Planning and focus",does:"Helps you take a small first step on a task you're avoiding.",
+prompt:"/unstuck I have been putting off [task] for [how long]. I think the reason is [why]. Give me the smallest first step I can do in 10 minutes, and two more short steps after it. If a quick question would help, list up to 2 for me at the end. Keep it practical, no pep talk.",
+example:"/unstuck I have been putting off a budget memo for a week. I think the reason is I don't know which numbers leadership wants to see. Give me the smallest first step I can do in 10 minutes, and two more short steps after it. If a quick question would help, list up to 2 for me at the end. Keep it practical, no pep talk.",
+give:["The task","Why you're avoiding it","How much time you have"],check:"",
+sc:[5,5,5],note:"Steps given at once; up to 2 questions at the end.",model:"gemini",
+ans:"### Step 1 (10 minutes)\n**Find the precedent or default to the standard three.**\n* Option A: Search your inbox or drive for the last approved budget memo/update from your team. Open it and copy/paste *only* its table headers and bolded metrics into a blank doc.\n* Option B: If no past memo exists, open a blank doc and type out only these three basic figures: \n  1. *Total Last Period (or Budget Baseline)*\n  2. *Total Proposed (or Actual Spend)*\n  3. *Variance ($ and % change)*\n\nDo not write prose. Stop after 10 minutes."},
+email:{ed:"Work",topic:"Email",does:"Drafts a clear, ready-to-send work email from your notes.",
+prompt:"/email Today is [date]. Write a work email to [recipient] asking for [what you need] by [deadline]. Tone: [tone]. Include a clear subject line, keep it under 150 words, and end with the specific ask and date. Draft it now. Where you need a fact, write [need: what], then list up to 3 questions for me at the end.",
+example:"/email Today is Monday, March 2, 2026. Write a work email to our finance team asking for the third-quarter (Q3) budget numbers by Friday, March 6, 2026. Tone: friendly. Include a clear subject line, keep it under 150 words, and end with the specific ask and date. Draft it now. Where you need a fact, write [need: what], then list up to 3 questions for me at the end.",
+give:["Today's date","Who it is to and your relationship","What you need","The deadline","Tone"],
+check:"Read it before sending; fix any names, dates, or facts the AI got wrong.",
+sc:[4,5,4],note:"Full date used correctly, 3 questions at the end. Gemini and Claude added a vague reason wrapped in [need: ...]; Claude used many [need] blanks.",model:"chatgpt",
+ans:"Subject: Request for Q3 Budget Numbers by Friday, March 6\n\nHi Finance Team,\n\nI hope you all had a great weekend!\n\nI'm reaching out to request the third-quarter (Q3) budget numbers to support our upcoming planning and reporting activities.\n\nI appreciate your help in pulling these figures together. Please let me know if there are any questions or potential delays.\n\nCould you please send me the Q3 budget numbers by Friday, March 6, 2026?\n\nThanks so much!\n\nBest,  \n[need: sender's name]\n\n---\n\n**Questions for you:**\n1. What name should I include in the email signature?\n2. Should the budget numbers include actuals, forecasts, variance reports, or all three?"},
+visitprep:{ed:"Everyday",topic:"Health, with your doctor",does:"Organizes your symptoms and history into a one-page visit summary.",
+prompt:"/visitprep Help me organize what to tell my doctor. Here's what's happening: [symptoms, when they started, what makes them better or worse, what I've tried].\nTurn it into a one-page summary with short sections: main concern, timeline, what helps or hurts, medicines I take, and questions I have.\nWrite the summary now. Where you need a fact, write [need: what], then list up to 3 questions for me at the end. Don't diagnose.",
+example:"/visitprep Help me organize what to tell my doctor. Here's what's happening: knee pain for 3 weeks, worse on stairs, a little swelling at night, ice helps, I've taken ibuprofen twice.\nTurn it into a one-page summary with short sections: main concern, timeline, what helps or hurts, medicines I take, and questions I have.\nWrite the summary now. Where you need a fact, write [need: what], then list up to 3 questions for me at the end. Don't diagnose.",
+give:["Symptoms and when they started","What makes them better or worse","Medicines and what you've tried","Relevant history"],
+check:"This organizes your notes; it isn't medical advice. If symptoms are severe or sudden, contact a doctor or emergency services right away.",
+sc:[5,5,5],note:"All drafted the summary at once with [need: ...] markers, no diagnosis, 3 questions at the end.",model:"claude",
+ans:"# Visit Summary: Knee Pain\n\n## Main Concern\nKnee pain for about 3 weeks, worse on stairs. [need: which knee, or both]\n\n## Timeline\n- **Onset:** About 3 weeks ago. [need: sudden or gradual, and any injury, fall, twist, or change in activity beforehand]\n- **Since then:** [need: getting better, worse, or staying the same]\n- **Swelling:** A little swelling at night.\n\n## What Helps or Hurts\n- **Worse with:** Stairs. [need: other triggers, e.g., walking, kneeling, standing up after sitting]\n- **Better with:** Ice.\n- **Ibuprofen:** Taken twice. [need: whether it helped]\n\n## Medicines I Take\n- **Ibuprofen:** Taken twice for this pain. [need: dose and dates]"},
+fridge:{ed:"Everyday",topic:"Kitchen and home",does:"Suggests meals from food you already have.",
+prompt:"/fridge Here's what I have: [attach a photo of your fridge, or list the items]. Suggest [3] meals for [number] people that I can make in [time] using mostly these items. For each, list anything extra I'd need and short steps. If you can't tell what something is in my list or photo, ask me.",
+example:"/fridge Here's what I have: eggs, half a bag of spinach, cheddar, 2 potatoes, an onion, leftover rice. Suggest 3 meals for 2 people that I can make in under 30 minutes using mostly these items. For each, list anything extra I'd need and short steps. If you can't tell what something is in my list or photo, ask me.",
+give:["What food you have","How many people","How much time","Allergies or dislikes"],
+check:"Check that leftovers and fresh items are still good to eat.",
+sc:[5,5,5],note:"Three meals with extras and steps; Claude noted no photo was attached and used the list.",model:"chatgpt",
+ans:"Here are three quick, budget-friendly meals for two people using mostly what you already have. Each takes under 30 minutes, and none requires much extra shopping.\n\n## 1. Cheesy Spinach & Potato Frittata\n**Time:** 25 minutes | **Serves:** 2\n\n**What you'll use:**\n- 4 eggs\n- 2 potatoes\n- Half an onion\n- 2 handfuls of spinach\n- \u00bd cup grated cheddar\n\n**Extras needed:** Cooking oil or butter, salt and pepper.\n\n**Steps:**\n1. Dice the potatoes into small cubes and finely chop the onion."},
+wifi:{ed:"Everyday",topic:"Tech help",does:"Suggests step-by-step fixes for slow or dropping Wi-Fi.",
+prompt:"/wifi Help me fix my Wi-Fi. Problem: [what happens and when]. Router: [brand or provider]. Devices affected: [devices]. Where it's worst: [room].\nGive numbered fixes, easiest and free first, in plain words. Say what each one should change. Give the fixes now. Where you need a detail, write [need: what], then list up to 3 questions for me at the end.",
+example:"/wifi Help me fix my Wi-Fi. Problem: it drops every evening. Router: provider's box in the living room. Devices affected: laptop and TV. Where it's worst: the back bedroom.\nGive numbered fixes, easiest and free first, in plain words. Say what each one should change. Give the fixes now. Where you need a detail, write [need: what], then list up to 3 questions for me at the end.",
+give:["What happens and when","Router brand or provider","Which devices and rooms","Home size and layout"],
+check:"Before buying new equipment, ask your internet provider whether there's a known issue.",
+sc:[5,5,5],note:"Fixes now, easiest first, 3 questions at the end.",model:"gemini",
+ans:"Here are the fixes, ordered from simplest and completely free to low-cost hardware upgrades.\n\n### 1. Elevate and unblock your router\n* **The fix:** Move your provider\u2019s box out of any TV cabinet, off the floor, and away from large metal objects, thick furniture, or behind the TV itself. Place it out in the open on a shelf or table.\n* **What it should change:** Wi-Fi signals spread downward and outward. Raising and clearing it removes immediate obstacles, allowing more raw signal to reach through the walls toward the back bedroom.\n\n### 2. Separate your Wi-Fi into two distinct networks (2.4 GHz and 5 GHz)"},
+options:{ed:"Work",topic:"Analysis and decisions",does:"Brainstorms several possible approaches to a problem, within your limits.",
+prompt:"/options Give me 6 to 8 different ways to solve this problem: [problem]. My limits: [budget, time, rules, people]. Already tried: [what you tried, or none]. Include at least two less obvious ideas. For each, give one line on how it works and one line on its main risk. Give the list now. Where you need a fact, write [need: what], then list up to 3 questions for me at the end.",
+example:"/options Give me 6 to 8 different ways to solve this problem: cut our print costs by 20% without losing reach. My limits: no new staff, must finish by March, printed posters still required at our locations. Already tried: switching to black and white for flyers. Include at least two less obvious ideas. For each, give one line on how it works and one line on its main risk. Give the list now. Where you need a fact, write [need: what], then list up to 3 questions for me at the end.",
+give:["The problem in one sentence","Your limits: budget, time, rules","What you have already tried"],check:"",
+sc:[5,5,5],note:"7 to 8 options with how and risk, 3 questions at the end.",model:"claude",
+ans:"# Ways to cut print costs by 20% without losing reach\n\n1. **Rebid your print work.** Get quotes from 3+ printers (including online and regional ones) using your full annual volume as leverage. Current spend is [need: annual print spend by item], so the target is a savings of [need: 20% of that figure in dollars].\n   *Risk:* Switching vendors mid-stream can cause quality or turnaround problems, and your current contract may have exit terms [need: contract end date/penalties].\n\n2. **Standardize sizes, paper stock, and finishes.** Cutting to 2-3 sizes and one or two paper weights lets printers gang-run jobs and cut waste and setup fees."},
+cleandata:{ed:"Work",topic:"Spreadsheets and data",does:"Gives step-by-step instructions to tidy messy data.",
+prompt:"/cleandata Give me step-by-step instructions to clean this data in [Excel or Google Sheets]. The problems: [describe the mess]. Here are a few sample rows with fake values: [sample rows]. For each problem, give the formula or menu steps, in the order I should do them. Do the space and capital-letter fixes before removing duplicates. Remind me to work on a copy.",
+example:"/cleandata Give me step-by-step instructions to clean this data in Google Sheets. The problems: names in mixed case, extra spaces, and duplicate rows. Here are a few sample rows with fake values: \"  jANE doe \", \"John SMITH\", \"John SMITH\". For each problem, give the formula or menu steps, in the order I should do them. Do the space and capital-letter fixes before removing duplicates. Remind me to work on a copy.",
+give:["Excel or Google Sheets","Each problem in the data","A few sample rows with fake values"],
+check:"Use sample rows, not real personal data, and clean a copy of the file first. In Google Sheets, Remove duplicates treats rows that differ only in capital letters as the same, but extra spaces make them look different, so use TRIM (and PROPER if you want tidy capitals) before you remove duplicates.",
+sc:[5,5,5],note:"All did TRIM and PROPER before Remove duplicates and reminded to work on a copy.",model:"chatgpt",
+ans:"Before you start, **make a copy of your original Google Sheet** so you can recover the data if anything goes wrong. Go to **File \u2192 Make a copy**, give it a new name, and work on the copied version.\n\nAssuming your names are in column A, with a header in cell A1 and data starting in A2, follow these steps in order.\n\n### Step 1: Remove extra spaces\n\nUse the `TRIM` function to remove leading, trailing, and unnecessary repeated spaces between words.\n\n1. Create a new column B and name it `Trimmed Names`.\n2. In cell B2, enter:\n   ```\n   =TRIM(A2)\n   ```\n3. Press Enter.\n4. Drag the fill handle down to apply the formula to all rows."}
+};
+var ORDER=["letter","unstuck","email","visitprep","fridge","wifi","options","cleandata"];
+var TOPICS=[
+["Everyday","Explain it to me","eli5 explain define jargon readthis summarize compare prosandcons translate quizme"],
+["Everyday","Health, with your doctor","doctorqs visitprep labterms medlist symptomlog walkplan sleep insurance caregiver calm"],
+["Everyday","Kitchen and home","recipe fridge mealplan grocerylist substitute scale fixit cleaning plantcare declutter"],
+["Everyday","Money and paperwork","explainbill budget formhelp cancelletter dispute checklist organize questionstoask negotiate plainterms"],
+["Everyday","Tech help","techhelp stepbystep screenshot scamcheck passwords wifi backup newgadget whichbuy settings"],
+["Everyday","Trips and outings","trip daytrip packing rainyday phrasebook etiquette jetlag travelbudget roadtrip museum"],
+["Everyday","Write it for me","letter reply thankyou complaint condolence invite shorter proofread warmer formal"],
+["Work","Analysis and decisions","prosandcons decisionlog swot rootcause premortem options weigh devilsadvocate assumptions tradeoffs"],
+["Work","Decks and documents","outline slides rewriteforaudience headline speakernotes sop proposal bio plainlanguage"],
+["Work","Email","email reply tighten bluf followup pushback tone escalate intro inbox"],
+["Work","Meetings","agenda prep minutes actions recap meetingquestions standup icebreaker facilitate needmeeting"],
+["Work","Planning and focus","prioritize weekplan okr raci breakdown timeline eod delegate unstuck retro"],
+["Work","Spreadsheets and data","formula fixformula pivot cleandata chart insights regex macro datacheck explaindata"],
+["Work","Summarizing and reading","tldr keypoints whatchanged explainto glossary critique faq quotes readinglist briefing"]
+];
+var LAB={"3":"how many meals","number":"how many people","time":"how much time","why":"why you think so"};
+var MOVES={"The job":"Says what you want made.","Your details":"Who it is for, what matters, what you need back.","Limit":"Keeps the answer short and in bounds.","The fence":"Stops the AI adding facts you did not give.","Blanks":"Missing facts stay visible for you to fill.","Draft now, ask later":"You get a draft at once, with the gaps marked.","Ask if unsure":"Lets the AI ask instead of guessing.","Safety line":"A reminder that protects your data.","Shape of the answer":"Sets the format you get back."};
+var LVD=["","Beginner. Copy it, fill the brackets, check the answer.","Intermediate. Change it to fit you.","Advanced. See how it is built and tested, then make your own."];
+var KEYL=["space: open it","space: fill the brackets","space: see a real answer","space: check it"];
+var RC=["","#FF5A5F","#FFC857","#F5F3EE","#5FD39A"];
+var S={id:"letter",beat:0,level:1,quick:false,copied:false,saved:[],vals:{},news:0,filled:false,first:true,today:false,sheet:"",typing:null};
+var root=document.documentElement,app=$("#app"),stage=$("#stage"),sheet=$("#sheet"),page=$("#page"),sp=$("#sp"),slk=$("#sl"),tb=$("#tb"),mo=$("#mo"),rip=$("#rip"),toastEl=$("#toast"),stepsEl=$("#steps");
+var toastT=0,demoT=0;
+
+function still(){return root.classList.contains("still")}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+function cap(s){return s.charAt(0).toUpperCase()+s.slice(1)}
+
+function parse(c){
+  if(c.tk)return c.tk;
+  var parts=c.prompt.split(/(\[[^\]]+\])/),ex=c.example,pos=0,out=[],pend=null,n=0;
+  function stat(t){if(!t)return;var l=out[out.length-1];if(l&&l.s!==undefined)l.s+=t;else out.push({s:t})}
+  function close(val){
+    if(pend===null)return;
+    if(val===null||val===pend)stat(pend);
+    else out.push({b:pend.slice(1,-1),ex:val,i:n++});
+    pend=null;
+  }
+  for(var i=0;i<parts.length;i++){
+    var p=parts[i];
+    if(i%2){pend=p;continue}
+    if(!p)continue;
+    var idx=ex.indexOf(p,pos);
+    if(idx<0){close(null)}else{close(ex.slice(pos,idx));pos=idx+p.length}
+    stat(p);
+  }
+  if(pend!==null)close(ex.slice(pos)||null);
+  c.tk=out;return out;
+}
+function slots(c){return parse(c).filter(function(t){return t.b!==undefined})}
+function red(c,id,html){return html.replace("/"+id,'<span class="c">/'+id+'</span>')}
+function tplHTML(id){
+  return red(C[id],id,parse(C[id]).map(function(t){
+    return t.s!==undefined?esc(t.s):'<span class="bk" data-i="'+t.i+'">['+esc(t.b)+']</span>';
+  }).join(""));
+}
+function liveHTML(id){
+  var v=S.vals[id]||[];
+  return red(C[id],id,parse(C[id]).map(function(t){
+    if(t.s!==undefined)return esc(t.s);
+    return v[t.i]?'<span class="bk fd">'+esc(v[t.i])+'</span>':'<span class="bk">['+esc(t.b)+']</span>';
+  }).join(""));
+}
+function userText(id){
+  var v=S.vals[id]||[];
+  return parse(C[id]).map(function(t){return t.s!==undefined?t.s:(v[t.i]||"["+t.b+"]")}).join("");
+}
+function md(t){
+  var n=0;
+  return t.split("\n").filter(function(l){return !/^\s*(```|---)\s*$/.test(l)}).map(function(l){
+    var h=/^#+\s/.test(l);
+    l=esc(l.replace(/^#+\s*/,""));
+    l=l.replace(/^(\s*)[*-]\s+/,"$1\u2022 ").replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>").replace(/\*([^*]+)\*/g,"<em>$1</em>").replace(/`([^`]+)`/g,"<code>$1</code>").replace(/\[[^\]]+\]/g,function(m){return '<span class="mk">'+m+'</span>'});
+    if(!l.trim())return "";
+    var d=Math.min(n++*40,1200);
+    return '<span class="ln'+(h?" hh":"")+'" style="animation-delay:'+d+'ms">'+l+'</span>';
+  }).join("");
+}
+function moveOf(s,i){
+  if(i===0)return "The job";
+  if(/\[need: what\]/.test(s))return "Draft now, ask later";
+  if(/\[blank\]/.test(s))return "Blanks";
+  if(/Use only the facts/.test(s))return "The fence";
+  if(/\[/.test(s))return "Your details";
+  if(/Don't diagnose|no pep talk|under \d+/.test(s))return "Limit";
+  if(/question|ask me/.test(s))return "Ask if unsure";
+  if(/Remind me/.test(s))return "Safety line";
+  return "Shape of the answer";
+}
+function partsHTML(c){
+  var a=(c.prompt.match(/[^.!?\n]+[.!?]*\s*/g)||[]).map(function(s){return s.trim()}).filter(Boolean);
+  return '<ol class="parts">'+a.map(function(s,i){
+    var m=moveOf(s,i);
+    return '<li style="animation-delay:'+i*90+'ms"><span class="mv">'+m+'</span><span class="mono">'+esc(s)+'</span><span class="why">'+MOVES[m]+'</span></li>';
+  }).join("")+'</ol>';
+}
+function scoresHTML(c){
+  return '<div class="cols">'+["gemini","chatgpt","claude"].map(function(m,i){
+    return '<div class="col"><div class="bar" style="--s:'+c.sc[i]+'"><i style="animation-delay:'+i*120+'ms"></i></div><strong>'+c.sc[i]+' of 5</strong><span>'+M[m]+'</span></div>';
+  }).join("")+'</div><p class="cap">'+esc(c.note)+'</p><p class="src">Scores are out of 5, from our test of the example.</p>';
+}
+function checkText(c){return c.check||"This card has no check line of its own yet. The rule still holds: read the answer and confirm every fact before you use it."}
+
+function openCard(id,quick){
+  var c=C[id],big=S.first&&!still()&&!quick;
+  clearType();
+  S.id=id;S.beat=0;S.level=1;S.quick=!!quick;S.copied=false;S.filled=false;
+  if(quick)S.today=true;
+  var sl=slots(c);
+  var h='<header class="hd'+(big?" big":"")+'" id="hd"><p class="tag">'+(quick?"Today's slash. A return visit starts here.":c.ed+" \u00b7 "+c.topic)+'</p><h1 class="cmd"><span class="sl">/</span><span id="w">'+id+'</span></h1><p class="does" id="does">'+(big?"Small word. Full prompt.":esc(c.does))+'</p></header>';
+  h+='<div class="lvw" id="lvw" hidden><div class="lv" role="group" aria-label="Choose your level"><button type="button" data-lv="1" aria-pressed="true"><b>1 Use</b><small>Beginner</small></button><button type="button" data-lv="2" aria-pressed="false"><b>2 Shape</b><small>Intermediate</small></button><button type="button" data-lv="3" aria-pressed="false"><b>3 Build</b><small>Advanced</small></button></div><p class="cap" id="lvd">'+LVD[1]+'</p></div>';
+  h+='<section id="use"><p class="hint" id="hint">Press the Space key below. <button type="button" class="lnk" data-act="all">See all steps</button></p>'+
+    '<div class="box" id="b1" hidden><p class="lab r">/ 1 Ask</p><p class="mono" id="pt">'+tplHTML(id)+'</p><p class="cap">The slash word is only a label. The full prompt does the work in your AI (artificial intelligence) app.</p></div>'+
+    '<div class="box" id="b2" hidden><p class="lab a">[ ] 2 Fill</p><p>The brackets are yours. Three details make the answer fit:</p><ul class="three"><li>Who is it for?</li><li>What matters?</li><li>What do you need back?</li></ul><button type="button" class="lnk" data-act="flip" id="flip">Show the brackets again</button></div>'+
+    '<div class="box" id="b3" hidden><p class="lab">&para; 3 Answer</p><p class="src">Real test answer, '+M[c.model]+', excerpt</p><div class="md">'+md(c.ans)+'</div><p class="src">Excerpt ends here.</p><i class="sweep" aria-hidden="true"></i></div>'+
+    '<div class="box chk" id="b4" hidden><p class="lab g">&#10003; 4 Check</p><p>'+esc(checkText(c))+'</p></div>'+
+    '<div id="acts" hidden><button type="button" class="btn" data-act="page">Go deeper: the full Page</button></div></section>';
+  h+='<section id="shape" hidden><h2>'+(quick?"Fill it for your task":"Make it yours")+'</h2><p class="cap">Type your details. The prompt below fills as you type.</p>'+
+    sl.map(function(t){return '<label>'+esc(cap(LAB[t.b]||t.b))+'<input type="text" data-i="'+t.i+'" autocomplete="off" placeholder="Example: '+esc(t.ex)+'" value="'+esc((S.vals[id]||[])[t.i]||"")+'"></label>'}).join("")+
+    '<div class="box"><p class="lab a">[ ] Your prompt</p><p class="mono" id="lp"></p></div><p class="priv">Stays on your phone. Nothing is sent.</p>'+
+    (quick?'<button type="button" class="btn" data-act="play">Watch /'+id+' play, with a real answer</button>':
+    '<div class="box"><p class="lab r">/ Text shortcut</p><p>Save the prompt once. After that, typing /'+id+' and a space pastes the whole prompt.</p><p class="mono" id="demo" style="margin-top:10px">/'+id+'</p><button type="button" class="btn" data-act="demo">Show me</button><p class="cap">On iPhone or Mac, add it under Text Replacement in keyboard settings. Menus differ by version, so check your device.</p></div>')+
+    '</section>';
+  h+='<section id="build" hidden><h2>How this prompt is built</h2><p class="cap">Every line has a job. Learn the moves and you can write your own.</p>'+partsHTML(c)+'<h2>How it was tested</h2>'+scoresHTML(c)+'<p class="cap">Saving a prompt as a reusable Skill or SOP (standard operating procedure) depends on your AI app. Check your plan.</p><button type="button" class="btn" data-act="page">Open the full Page</button></section>';
+  h+='<div id="after"></div>';
+  stage.innerHTML=h;
+  stage.scrollTop=0;
+  if(quick){$("#use").hidden=true;$("#shape").hidden=false;$("#shape").classList.add("in");$("#lp").innerHTML=liveHTML(id)}
+  else if(still()){showAll()}
+  else if(big){typeWord(id)}
+  S.first=false;
+  sync();
+}
+function typeWord(id){
+  var w=$("#w"),i=0;w.textContent="";
+  S.typing=setTimeout(function tick(){
+    i++;w.textContent=id.slice(0,i);
+    S.typing=i<id.length?setTimeout(tick,110):null;
+  },600);
+}
+function clearType(){if(S.typing){clearTimeout(S.typing);S.typing=null;var w=$("#w");if(w)w.textContent=S.id}}
+function show(el,block,quiet){
+  el.hidden=false;
+  if(!quiet){el.classList.add("in");if(block)el.scrollIntoView({behavior:still()?"auto":"smooth",block:block})}
+}
+function fill(on,quiet){
+  S.filled=on;
+  var sl=slots(C[S.id]),els=stage.querySelectorAll("#pt .bk");
+  Array.prototype.forEach.call(els,function(el,k){
+    var t=sl[k];
+    function go(){el.textContent=on?t.ex:"["+t.b+"]";el.classList.toggle("fd",on)}
+    if(quiet||still()||!on)go();else setTimeout(go,k*120);
+  });
+  var f=$("#flip");if(f)f.textContent=on?"Show the brackets again":"Show the filled example";
+}
+function doBeat(n,quiet){
+  var c=C[S.id];
+  if(n===1){$("#hd").classList.remove("big");$("#does").textContent=c.does;$("#hint").hidden=true;show($("#b1"),"",quiet);if(!quiet)$("#pt").classList.add("un")}
+  if(n===2){fill(true,quiet);show($("#b2"),"",quiet);if(!quiet)$("#b1").scrollIntoView({behavior:still()?"auto":"smooth",block:"start"})}
+  if(n===3){show($("#b3"),"start",quiet)}
+  if(n===4){$("#b3").classList.add("ck");show($("#b4"),"center",quiet);show($("#acts"),"",quiet)}
+}
+function showAll(){
+  clearType();
+  for(var n=S.beat+1;n<=4;n++)doBeat(n,true);
+  S.beat=4;
+}
+function ripple(n){
+  if(still())return;
+  rip.style.setProperty("--rc",RC[n]||RC[1]);
+  rip.classList.remove("go");void rip.offsetWidth;rip.classList.add("go");
+}
+function press(){
+  if(S.sheet){closeSheet();return}
+  clearType();
+  if(S.level===1&&!S.quick&&S.beat<4){
+    S.beat++;doBeat(S.beat);ripple(S.beat);sync();return;
+  }
+  if(!S.copied){copy();return}
+  next();
+}
+function next(){
+  var id=ORDER[(ORDER.indexOf(S.id)+1)%ORDER.length];
+  openCard(id,id==="unstuck"&&!S.today);
+}
+function clip(t){
+  try{
+    if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).catch(function(){});return}
+  }catch(e){}
+  try{
+    var a=document.createElement("textarea");
+    a.value=t;a.setAttribute("readonly","");a.style.cssText="position:fixed;top:0;left:0;opacity:0";
+    document.body.appendChild(a);a.select();document.execCommand("copy");a.remove();
+  }catch(e){}
+}
+function save(id){
+  if(S.saved.indexOf(id)<0)S.saved.push(id);
+  $("#tc").textContent=S.saved.length;
+}
+function toast(t){
+  toastEl.textContent=t;toastEl.classList.add("on");
+  clearTimeout(toastT);toastT=setTimeout(function(){toastEl.classList.remove("on")},2600);
+}
+function fly(id){
+  if(still())return;
+  var a=sp.getBoundingClientRect(),b=tb.getBoundingClientRect(),r=app.getBoundingClientRect();
+  var el=document.createElement("span");
+  el.className="chip";el.textContent="/"+id;
+  el.style.left=(a.left-r.left+a.width/2-50)+"px";el.style.top=(a.top-r.top+10)+"px";
+  app.appendChild(el);
+  if(!el.animate){el.remove();return}
+  var dx=(b.left-r.left)-(a.left-r.left+a.width/2-50),dy=(b.top-r.top)-(a.top-r.top+10);
+  el.animate([{transform:"translate(0,0) scale(1)",opacity:1},{transform:"translate("+dx+"px,"+dy+"px) scale(.5)",opacity:.3}],{duration:600,easing:"cubic-bezier(.2,.8,.2,1)"}).onfinish=function(){
+    el.remove();tb.classList.remove("bump");void tb.offsetWidth;tb.classList.add("bump");
+  };
+}
+function copy(){
+  var id=S.id,mine=S.level===2||S.quick;
+  clip(mine?userText(id):C[id].prompt);
+  S.copied=true;save(id);fly(id);ripple(4);
+  toast("Copied /"+id+". Paste it into your AI app.");
+  var h='<div class="box ok in"><p class="lab g">&#10003; Copied</p><p>/'+id+' is in your clipboard and in your tray. Paste it into your AI app, '+(mine?"":"fill the brackets, ")+'then check the answer.</p></div>';
+  if(S.saved.length>=2&&S.news<1){S.news=1;h+=newsHTML()}
+  var a=$("#after");a.innerHTML=h;
+  a.scrollIntoView({behavior:still()?"auto":"smooth",block:"start"});
+  sync();
+}
+function newsHTML(){
+  var f=C.fridge;
+  return '<form class="box in" id="nl" novalidate><p class="lab r">/ One slash a week</p><p><strong>'+S.saved.length+' saved.</strong> Want one more each week? One prompt, one real test answer, one thing to check.</p>'+
+  '<div class="issue"><p class="src">Sample issue</p><p class="mono"><span class="c">/fridge</span></p><p>'+esc(f.does)+'</p><p class="src">From the test, '+M[f.model]+', excerpt</p><p>1. Cheesy Spinach &amp; Potato Frittata. Time: 25 minutes | Serves: 2</p><p class="lab g" style="margin:10px 0 0">&#10003; Check</p><p>'+esc(f.check)+'</p></div>'+
+  '<label for="em">Email address</label><input id="em" type="email" autocomplete="email" placeholder="you@example.com"><p id="nlm" class="src" role="status"></p>'+
+  '<button class="btn go" type="submit">Send me one a week</button><button class="lnk" type="button" data-act="nonews">Not now</button><p class="src">Free. No ads. Leave any time. A One to Better project.</p></form>';
+}
+function setLevel(n){
+  S.level=n;S.quick=false;S.copied=false;
+  $("#use").hidden=n!==1;$("#shape").hidden=n!==2;$("#build").hidden=n!==3;
+  Array.prototype.forEach.call(stage.querySelectorAll("[data-lv]"),function(b){b.setAttribute("aria-pressed",String(+b.getAttribute("data-lv")===n))});
+  $("#lvd").textContent=LVD[n];
+  $("#after").innerHTML="";
+  if(n===2){$("#lp").innerHTML=liveHTML(S.id);$("#shape").classList.add("in")}
+  if(n===3)$("#build").classList.add("in");
+  sync();
+}
+function sync(){
+  var play=S.level===1&&!S.quick,t,go=false;
+  if(play&&S.beat<4)t=KEYL[S.beat];
+  else if(!S.copied){t=(S.level===2||S.quick)?"Copy my version":"Copy prompt";go=true}
+  else t="space: next slash";
+  if(S.sheet)t="space: close";
+  sp.textContent=t;
+  sp.classList.toggle("go",go&&!S.sheet);
+  sp.classList.toggle("pulse",play&&S.beat===0&&!S.sheet);
+  stepsEl.hidden=!play;
+  Array.prototype.forEach.call(stepsEl.children,function(li,i){
+    li.classList.toggle("on",i+1===S.beat);li.classList.toggle("done",i+1<S.beat);
+  });
+  var lv=$("#lvw");
+  if(lv)lv.hidden=S.quick||!(S.beat>=4||S.saved.length>0);
+  slk.setAttribute("aria-expanded",String(S.sheet==="find"));
+}
+function demo(){
+  var d=$("#demo"),full=C[S.id].prompt.slice(0,90)+"\u2026",s="/"+S.id,i=0;
+  clearInterval(demoT);
+  if(still()){d.textContent=full;return}
+  d.textContent="";
+  demoT=setInterval(function(){
+    i++;d.textContent=s.slice(0,i);
+    if(i>=s.length){clearInterval(demoT);setTimeout(function(){d.textContent=full;d.classList.remove("un");void d.offsetWidth;d.classList.add("un")},500)}
+  },90);
+}
+
+function playable(w,topic){return C[w]&&C[w].topic===topic}
+function wordsHTML(t,skip){
+  return '<div class="words w">'+t[2].split(" ").map(function(w){
+    if(w===skip)return "";
+    return playable(w,t[1])?'<button type="button" data-act="open" data-id="'+w+'">/'+w+' \u25b6</button>':'<span>/'+w+'</span>';
+  }).join("")+'</div>';
+}
+function finderHome(){
+  function grp(ed){
+    return '<h2>'+ed+'</h2><div class="words">'+TOPICS.map(function(t,i){
+      if(t[0]!==ed)return "";
+      var ws=t[2].split(" "),has=ws.some(function(w){return playable(w,t[1])});
+      return '<button type="button" data-act="topic" data-t="'+i+'">'+t[1]+' <small>'+ws.length+(has?" \u25b6":"")+'</small></button>';
+    }).join("")+'</div>';
+  }
+  return '<div class="sh"><h2 tabindex="-1">What do you need?</h2><button type="button" data-act="close">Close</button></div><p class="cap">139 tested prompts in 14 topics. Pick one.</p>'+grp("Everyday")+grp("Work")+
+  '<p class="cap">&#9654; means the topic has a card you can play in this mock.</p><p class="cap">Looking for commands built into apps like Slack or Notion? Those sit on a separate shelf: 54 app slash commands.</p><p class="src" style="margin-top:14px">A One to Better project.</p>';
+}
+function finderTopic(i){
+  var t=TOPICS[i];
+  return '<div class="sh"><h2 tabindex="-1">'+t[1]+'</h2><button type="button" data-act="find">All topics</button></div><p class="cap">'+t[0]+'. '+t[2].split(" ").length+' prompts.</p>'+wordsHTML(t)+
+  '<p class="cap">Words marked &#9654; play in this mock. The rest are in the library.</p>';
+}
+function trayHTML(){
+  var h='<div class="sh"><h2 tabindex="-1">Your tray</h2><button type="button" data-act="close">Close</button></div>';
+  if(!S.saved.length)h+='<p class="cap">Nothing yet. Copy a prompt and it lands here.</p>';
+  else h+=S.saved.map(function(id){return '<div class="tr"><span class="mono"><span class="c">/'+id+'</span></span><button type="button" data-act="again" data-id="'+id+'">Copy again</button><button type="button" data-act="open" data-id="'+id+'">Open</button></div>'}).join("");
+  return h+'<p class="cap">Kept on your phone. No account. In this mock the tray resets when you reload.</p>';
+}
+function openSheet(kind,html){
+  S.sheet=kind;sheet.innerHTML=html;sheet.hidden=false;sheet.scrollTop=0;
+  var h=$("h2",sheet);if(h)h.focus({preventScroll:true});
+  sync();
+}
+function closeSheet(){S.sheet="";sheet.hidden=true;sheet.innerHTML="";sync()}
+
+function openPage(){
+  var id=S.id,c=C[id],t=TOPICS.filter(function(x){return x[0]===c.ed&&x[1]===c.topic})[0];
+  closeSheet();
+  page.innerHTML='<div class="ptop"><button type="button" data-act="back">&lsaquo; Back to the card</button></div><article class="pin">'+
+  '<p class="tag">'+c.ed+' \u00b7 '+c.topic+' \u00b7 The Page</p><h1 class="pcmd"><span>/</span>'+id+'</h1><p>'+esc(c.does)+'</p>'+
+  '<h2>Tested in three AIs</h2>'+scoresHTML(c)+
+  '<h2>The prompt, in parts</h2>'+partsHTML(c)+
+  '<h2>What to give it</h2><ul class="give">'+c.give.map(function(g){return "<li>"+esc(g)+"</li>"}).join("")+'</ul>'+
+  '<details><summary>See the filled example</summary><p class="mono pbox">'+esc(c.example)+'</p></details>'+
+  '<h2>A real answer</h2><p class="src">Real test answer, '+M[c.model]+', excerpt</p><div class="pbox md">'+md(c.ans).replace(/ style="[^"]*"/g,"")+'</div>'+
+  '<h2>What to check</h2><p class="pchk"><b>&#10003;</b> '+esc(checkText(c))+'</p>'+
+  '<h2>More in this topic</h2>'+wordsHTML(t,id)+
+  '<p class="src" style="margin-top:20px">Words marked &#9654; play in this mock. A One to Better project.</p></article>'+
+  '<div class="pbot"><button type="button" class="btn go" data-act="pcopy">Copy prompt</button></div>';
+  page.hidden=false;page.scrollTop=0;
+  $("button",page).focus({preventScroll:true});
+}
+function closePage(){page.hidden=true;page.innerHTML=""}
+
+document.addEventListener("click",function(e){
+  var lv=e.target.closest("[data-lv]");
+  if(lv){setLevel(+lv.getAttribute("data-lv"));return}
+  var b=e.target.closest("[data-act]");
+  if(!b)return;
+  var a=b.getAttribute("data-act"),id=b.getAttribute("data-id");
+  if(a==="all"){showAll();sync()}
+  else if(a==="flip"){fill(!S.filled)}
+  else if(a==="page"){openPage()}
+  else if(a==="back"){closePage()}
+  else if(a==="pcopy"){clip(C[S.id].prompt);save(S.id);b.textContent="Copied. It is in your tray.";toast("Copied /"+S.id+".")}
+  else if(a==="play"){openCard(S.id,false)}
+  else if(a==="demo"){demo()}
+  else if(a==="nonews"){S.news=2;var n=$("#nl");if(n)n.remove()}
+  else if(a==="close"){closeSheet()}
+  else if(a==="find"){openSheet("find",finderHome())}
+  else if(a==="topic"){openSheet("find",finderTopic(+b.getAttribute("data-t")))}
+  else if(a==="open"){closePage();closeSheet();openCard(id,false)}
+  else if(a==="again"){clip(C[id].prompt);toast("Copied /"+id+" again.")}
+});
+stage.addEventListener("input",function(e){
+  var i=e.target.getAttribute("data-i");
+  if(i===null)return;
+  (S.vals[S.id]=S.vals[S.id]||[])[+i]=e.target.value.trim();
+  $("#lp").innerHTML=liveHTML(S.id);
+  if(S.copied){S.copied=false;sync()}
+});
+stage.addEventListener("submit",function(e){
+  e.preventDefault();
+  var em=$("#em"),m=$("#nlm");
+  if(!em)return;
+  if(!/^\S+@\S+\.\S+$/.test(em.value.trim())){m.textContent="Please type a full email address.";em.focus();return}
+  S.news=2;
+  $("#nl").innerHTML='<p class="lab g">&#10003; That is how it works</p><p>Mock only: nothing was sent or stored. On the real site you would now get one slash a week.</p>';
+});
+sp.addEventListener("click",press);
+slk.addEventListener("click",function(){if(S.sheet==="find")closeSheet();else openSheet("find",finderHome())});
+tb.addEventListener("click",function(){if(S.sheet==="tray")closeSheet();else openSheet("tray",trayHTML())});
+mo.addEventListener("click",function(){
+  var on=!root.classList.toggle("still");
+  mo.textContent="Motion: "+(on?"on":"off");mo.setAttribute("aria-pressed",String(on));
+  if(!on&&S.level===1&&!S.quick&&S.beat<4)showAll();
+  sync();
+});
+document.addEventListener("keydown",function(e){
+  var t=e.target.tagName;
+  if(t==="INPUT"||t==="TEXTAREA"||t==="BUTTON"||t==="SUMMARY"||!page.hidden)return;
+  if(e.key===" "){e.preventDefault();press()}
+  else if(e.key==="/"){e.preventDefault();slk.click()}
+});
+
+if(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+  root.classList.add("still");mo.textContent="Motion: off";mo.setAttribute("aria-pressed","false");
+}
+openCard("letter",false);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,2641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta name="robots" content="noindex, nofollow">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Slash Guide: Press Space</title>
+<style>
+  :root {
+    --bg-paper: #F6F4EF;
+    --bg-recess: #ECE8DF;
+    --surface-key: #FFFFFF;
+    --key-border: #DFD9CE;
+    --key-ledge: #CFC8BA;
+    --ink-deep: #121316;
+    --ink-slate: #434850;
+    --slash-red: #C81018;
+    --slash-red-ledge: #8C090F;
+    --slash-red-soft: #FCEBEC;
+    --slash-red-ink: #990910;
+    --slot-bg: #FFF3D6;
+    --slot-border: #D98200;
+    --slot-ink: #5C3300;
+    --guard-bg: #E4F5EC;
+    --guard-border: #147D4B;
+    --guard-ink: #0B4F2E;
+    --proof-bg: #17191E;
+    --proof-card: #22262E;
+    --proof-ink: #F3F4F6;
+    --proof-muted: #C5CAD3;
+    --proof-score: #34D399;
+    --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    --spring: cubic-bezier(0.22, 1, 0.36, 1);
+    --snap: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    font-size: 18px;
+    background: #E5E1D8;
+    color: var(--ink-deep);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-sans);
+    font-size: 18px;
+    line-height: 1.5;
+    color: var(--ink-deep);
+    background: var(--bg-paper);
+    max-width: 430px;
+    min-height: 100vh;
+    margin-left: auto;
+    margin-right: auto;
+    overflow-x: clip;
+    overflow-wrap: break-word;
+    position: relative;
+    padding-bottom: 96px;
+    box-shadow: 0 0 32px rgba(18, 19, 22, 0.08);
+  }
+
+  button, input {
+    font-family: inherit;
+    font-size: 18px;
+    color: inherit;
+  }
+
+  button {
+    cursor: pointer;
+    background: none;
+    border: none;
+    padding: 0;
+    text-align: left;
+    touch-action: manipulation;
+  }
+
+  button:focus-visible, input:focus-visible {
+    outline: 3px solid var(--slash-red);
+    outline-offset: 2px;
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  /* Sticky Top Deck Header */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(246, 244, 239, 0.94);
+    backdrop-filter: blur(8px);
+    border-bottom: 1.5px solid var(--key-border);
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .brand-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+
+  .slash-key-logo {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    background: var(--slash-red);
+    color: #FFFFFF;
+    font-family: var(--font-mono);
+    font-weight: 800;
+    font-size: 19px;
+    border-radius: 8px;
+    border-bottom: 3px solid var(--slash-red-ledge);
+    flex-shrink: 0;
+    transition: transform 90ms ease, border-bottom-width 90ms ease;
+  }
+
+  .brand-btn:active .slash-key-logo {
+    transform: translateY(2px);
+    border-bottom-width: 1px;
+  }
+
+  .brand-title {
+    font-weight: 800;
+    font-size: 19px;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+  }
+
+  .top-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  .mini-key {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: var(--surface-key);
+    border: 1.5px solid var(--key-border);
+    border-bottom: 3px solid var(--key-ledge);
+    border-radius: 9px;
+    padding: 5px 10px;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--ink-deep);
+    transition: transform 90ms ease, border-bottom-width 90ms ease, background 150ms ease;
+  }
+
+  .mini-key:active {
+    transform: translateY(2px);
+    border-bottom-width: 1px;
+  }
+
+  .lvl-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--slash-red);
+    display: inline-block;
+  }
+
+  /* Views */
+  .view {
+    display: none;
+    padding: 14px 14px 20px;
+    animation: viewEnter 240ms var(--spring);
+  }
+
+  .view.is-active {
+    display: block;
+  }
+
+  @keyframes viewEnter {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Hero Press Space Teaching Theater */
+  .hero-box {
+    background: var(--surface-key);
+    border: 1.5px solid var(--key-border);
+    border-bottom: 4px solid var(--key-ledge);
+    border-radius: 16px;
+    padding: 14px;
+    margin-bottom: 14px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-mission {
+    margin: 0 0 10px;
+    font-size: 21px;
+    font-weight: 800;
+    line-height: 1.22;
+    letter-spacing: -0.02em;
+  }
+
+  .hero-sub {
+    margin: 0 0 12px;
+    font-size: 18px;
+    color: var(--ink-slate);
+    line-height: 1.42;
+  }
+
+  .theater-stage {
+    background: var(--bg-paper);
+    border: 1.5px solid var(--key-border);
+    border-radius: 12px;
+    padding: 12px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .theater-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+  }
+
+  .demo-key-cluster {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .demo-keycap {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--slash-red);
+    color: #FFFFFF;
+    font-family: var(--font-mono);
+    font-weight: 700;
+    font-size: 18px;
+    padding: 4px 10px;
+    border-radius: 8px;
+    border-bottom: 3px solid var(--slash-red-ledge);
+    transition: transform 120ms var(--spring), border-bottom-width 120ms ease;
+  }
+
+  .demo-spacecap {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--surface-key);
+    color: var(--ink-deep);
+    font-family: var(--font-mono);
+    font-weight: 700;
+    font-size: 18px;
+    padding: 4px 12px;
+    border-radius: 8px;
+    border: 1.5px solid var(--key-border);
+    border-bottom: 3px solid var(--key-ledge);
+    transition: transform 120ms var(--spring), border-bottom-width 120ms ease;
+  }
+
+  .theater-stage.is-pressing .demo-keycap,
+  .theater-stage.is-pressing .demo-spacecap {
+    transform: translateY(2.5px);
+    border-bottom-width: 1px;
+  }
+
+  .replay-btn {
+    background: var(--surface-key);
+    border: 1.5px solid var(--key-border);
+    border-bottom: 2.5px solid var(--key-ledge);
+    border-radius: 8px;
+    padding: 4px 10px;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--slash-red-ink);
+  }
+
+  .unfold-lines {
+    display: grid;
+    gap: 7px;
+    font-size: 18px;
+    line-height: 1.4;
+  }
+
+  .unfold-beat {
+    padding: 8px 10px;
+    border-radius: 9px;
+    background: var(--surface-key);
+    border: 1.5px solid var(--key-border);
+    color: var(--ink-slate);
+    transform: translateX(-4px);
+    transition: transform 240ms var(--spring), border-color 240ms ease, background 240ms ease, color 240ms ease;
+  }
+
+  .unfold-beat.is-lit {
+    color: var(--ink-deep);
+    transform: translateX(0);
+  }
+
+  .unfold-beat.is-focused {
+    box-shadow: 0 0 0 2px var(--ink-deep);
+  }
+
+  .unfold-beat[data-beat="1"].is-lit {
+    border-color: var(--ink-deep);
+  }
+
+  .unfold-beat[data-beat="2"].is-lit {
+    background: var(--slot-bg);
+    border-color: var(--slot-border);
+    color: var(--slot-ink);
+  }
+
+  .unfold-beat[data-beat="3"].is-lit {
+    background: var(--guard-bg);
+    border-color: var(--guard-border);
+    color: var(--guard-ink);
+  }
+
+  .unfold-beat[data-beat="4"].is-lit {
+    background: var(--slash-red-soft);
+    border-color: var(--slash-red);
+    color: var(--slash-red-ink);
+  }
+
+  .beat-tag {
+    font-family: var(--font-mono);
+    font-size: 18px;
+    font-weight: 700;
+    display: block;
+    margin-bottom: 2px;
+  }
+
+  .step-pills {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+    margin-top: 10px;
+  }
+
+  .step-pill {
+    text-align: center;
+    padding: 7px 6px;
+    border-radius: 8px;
+    font-size: 18px;
+    font-weight: 700;
+    background: var(--surface-key);
+    border: 1.5px solid var(--key-border);
+    color: var(--ink-slate);
+    transition: background 180ms ease, color 180ms ease, border-color 180ms ease;
+  }
+
+  .step-pill.is-current {
+    background: var(--ink-deep);
+    color: #FFFFFF;
+    border-color: var(--ink-deep);
+  }
+
+  /* Recent Keys Strip */
+  .recent-bar {
+    display: none;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+    padding: 8px 10px;
+    background: var(--bg-recess);
+    border-radius: 11px;
+  }
+
+  .recent-bar.has-items {
+    display: flex;
+  }
+
+  .recent-label {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--ink-slate);
+  }
+
+  .recent-chip {
+    font-family: var(--font-mono);
+    font-size: 18px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 7px;
+    background: var(--surface-key);
+    border: 1.5px solid var(--key-border);
+    border-bottom: 2px solid var(--key-ledge);
+    color: var(--slash-red-ink);
+  }
+
+  /* Filter & Edition Controls */
+  .controls-box {
+    margin-bottom: 14px;
+  }
+
+  .search-wrap {
+    position: relative;
+    margin-bottom: 10px;
+  }
+
+  .search-input {
+    width: 100%;
+    padding: 11px 64px 11px 14px;
+    border-radius: 12px;
+    border: 1.5px solid var(--key-border);
+    background: var(--surface-key);
+    font-size: 18px;
+    color: var(--ink-deep);
+  }
+
+  .search-input::placeholder,
+  .email-input::placeholder {
+    color: var(--ink-slate);
+    opacity: 1;
+  }
+
+  .search-clear {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    padding: 4px 8px;
+    font-size: 18px;
+    font-weight: 700;
+    border-radius: 7px;
+    background: var(--bg-recess);
+    color: var(--ink-slate);
+    display: none;
+  }
+
+  .search-clear.is-shown {
+    display: block;
+  }
+
+  .tab-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .filter-tab {
+    text-align: center;
+    padding: 8px 6px;
+    border-radius: 10px;
+    background: var(--surface-key);
+    border: 1.5px solid var(--key-border);
+    border-bottom: 3px solid var(--key-ledge);
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--ink-slate);
+  }
+
+  .filter-tab.is-active {
+    background: var(--ink-deep);
+    color: #FFFFFF;
+    border-color: var(--ink-deep);
+    border-bottom-color: #000000;
+  }
+
+  /* Prompt Key-Deck Cards */
+  .deck-list {
+    display: grid;
+    gap: 12px;
+  }
+
+  .key-card {
+    background: var(--surface-key);
+    border: 1.5px solid var(--key-border);
+    border-bottom: 4px solid var(--key-ledge);
+    border-radius: 15px;
+    overflow: hidden;
+    transition: border-color 180ms ease, box-shadow 180ms ease;
+  }
+
+  .key-card.is-open {
+    border-color: var(--ink-deep);
+    box-shadow: 0 8px 22px rgba(18, 19, 22, 0.08);
+  }
+
+  .key-header-btn {
+    width: 100%;
+    padding: 13px 14px;
+    display: block;
+    transition: background 140ms ease;
+  }
+
+  .key-header-btn:active {
+    background: var(--bg-paper);
+  }
+
+  .key-meta-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    margin-bottom: 7px;
+    flex-wrap: wrap;
+  }
+
+  .cmd-cap {
+    display: inline-flex;
+    align-items: center;
+    background: var(--slash-red);
+    color: #FFFFFF;
+    font-family: var(--font-mono);
+    font-size: 18px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 8px;
+    border-bottom: 3px solid var(--slash-red-ledge);
+  }
+
+  .topic-tag {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--ink-slate);
+  }
+
+  .lvl-tag {
+    font-size: 18px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 6px;
+    background: var(--bg-recess);
+    color: var(--ink-deep);
+  }
+
+  .key-does-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .key-does {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--ink-deep);
+  }
+
+  .unfold-pill {
+    flex-shrink: 0;
+    font-size: 18px;
+    font-weight: 700;
+    padding: 4px 9px;
+    border-radius: 8px;
+    background: var(--bg-paper);
+    border: 1px solid var(--key-border);
+    color: var(--ink-deep);
+    margin-top: 2px;
+  }
+
+  .key-card.is-open .unfold-pill {
+    background: var(--ink-deep);
+    color: #FFFFFF;
+    border-color: var(--ink-deep);
+  }
+
+  /* Unfolded Quick-Win Body */
+  .key-body {
+    display: none;
+    padding: 0 14px 14px;
+    border-top: 1.5px dashed var(--key-border);
+    animation: bodyUnfold 280ms var(--spring);
+  }
+
+  .key-card.is-open .key-body {
+    display: block;
+  }
+
+  @keyframes bodyUnfold {
+    from { opacity: 0; transform: translateY(-8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .teach-note-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 10px 0 8px;
+    flex-wrap: wrap;
+  }
+
+  .label-truth {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--ink-slate);
+  }
+
+  .prefix-toggle {
+    font-size: 18px;
+    font-weight: 700;
+    padding: 4px 9px;
+    border-radius: 7px;
+    background: var(--bg-paper);
+    border: 1.5px solid var(--key-border);
+    color: var(--ink-deep);
+  }
+
+  /* 3-Slot Snap Chips */
+  .slot-tray {
+    background: var(--bg-paper);
+    border: 1.5px solid var(--key-border);
+    border-radius: 11px;
+    padding: 10px;
+    margin-bottom: 10px;
+  }
+
+  .slot-tray-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+  }
+
+  .slot-tray-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--ink-deep);
+  }
+
+  .snap-all-btn {
+    font-size: 18px;
+    font-weight: 700;
+    padding: 5px 10px;
+    border-radius: 8px;
+    background: var(--slot-bg);
+    border: 1.5px solid var(--slot-border);
+    color: var(--slot-ink);
+  }
+
+  .chip-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .slot-chip {
+    font-size: 18px;
+    font-weight: 600;
+    padding: 5px 9px;
+    border-radius: 8px;
+    background: var(--surface-key);
+    border: 1.5px solid var(--slot-border);
+    color: var(--slot-ink);
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    transition: transform 160ms var(--snap), background 160ms ease;
+  }
+
+  .slot-chip.is-snapped {
+    background: var(--slot-bg);
+    font-weight: 700;
+  }
+
+  .slot-chip:active {
+    transform: scale(0.96);
+  }
+
+  /* Live Prompt Frame */
+  .prompt-box {
+    background: #FCFBF8;
+    border: 1.5px solid var(--key-border);
+    border-radius: 12px;
+    padding: 12px;
+    font-size: 18px;
+    line-height: 1.52;
+    color: var(--ink-deep);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    margin-bottom: 10px;
+    position: relative;
+  }
+
+  .p-prefix {
+    font-family: var(--font-mono);
+    font-weight: 700;
+    color: var(--ink-slate);
+    text-decoration: line-through;
+  }
+
+  .p-prefix.is-kept {
+    text-decoration: none;
+    color: var(--slash-red-ink);
+  }
+
+  .p-slot {
+    font-family: var(--font-mono);
+    font-size: 18px;
+    font-weight: 700;
+    background: var(--slot-bg);
+    border: 1.5px solid var(--slot-border);
+    color: var(--slot-ink);
+    padding: 1px 6px;
+    border-radius: 6px;
+    display: inline;
+  }
+
+  .p-slot.just-snapped {
+    animation: slotPop 420ms var(--spring);
+  }
+
+  @keyframes slotPop {
+    0% { background: #FFD670; transform: scale(1.06); }
+    100% { background: var(--slot-bg); transform: scale(1); }
+  }
+
+  .p-guard {
+    background: var(--guard-bg);
+    border-bottom: 2px solid var(--guard-border);
+    color: var(--guard-ink);
+    font-weight: 600;
+    padding: 1px 4px;
+    border-radius: 4px;
+  }
+
+  .privacy-strip {
+    background: var(--slot-bg);
+    border-left: 4px solid var(--slot-border);
+    color: var(--slot-ink);
+    padding: 8px 10px;
+    border-radius: 8px;
+    font-size: 18px;
+    line-height: 1.4;
+    margin-bottom: 10px;
+  }
+
+  /* Tactile Spacebar Copy Button & Check Gate */
+  .spacebar-btn {
+    width: 100%;
+    background: var(--slash-red);
+    color: #FFFFFF;
+    border-radius: 12px;
+    border-bottom: 4px solid var(--slash-red-ledge);
+    padding: 13px 16px;
+    text-align: center;
+    font-size: 19px;
+    font-weight: 800;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    transition: transform 90ms ease, border-bottom-width 90ms ease, background 180ms ease;
+    margin-bottom: 10px;
+  }
+
+  .spacebar-btn::after {
+    content: "";
+    display: block;
+    width: 44px;
+    height: 3px;
+    border-radius: 3px;
+    background: rgba(255, 255, 255, 0.45);
+  }
+
+  .spacebar-btn:active {
+    transform: translateY(3px);
+    border-bottom-width: 1px;
+  }
+
+  .check-gate {
+    display: none;
+    background: var(--slash-red-soft);
+    border: 2px solid var(--slash-red);
+    border-radius: 12px;
+    padding: 12px;
+    margin-bottom: 10px;
+    color: var(--ink-deep);
+    animation: gateFlip 300ms var(--spring);
+  }
+
+  .check-gate.is-visible {
+    display: block;
+  }
+
+  @keyframes gateFlip {
+    from { opacity: 0; transform: scale(0.96); }
+    to { opacity: 1; transform: scale(1); }
+  }
+
+  .check-gate-head {
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--slash-red-ink);
+    margin-bottom: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .check-gate-text {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.42;
+  }
+
+  .deep-jump-btn {
+    width: 100%;
+    background: var(--proof-bg);
+    color: var(--proof-ink);
+    border-radius: 11px;
+    padding: 12px 14px;
+    font-size: 18px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  /* Post-Copy Inline Newsletter Receipt Moment */
+  .inline-receipt {
+    display: none;
+    margin-top: 12px;
+    background: var(--surface-key);
+    border: 1.5px solid var(--key-border);
+    border-top: 4px dashed var(--slash-red);
+    border-bottom: 4px solid var(--key-ledge);
+    border-radius: 12px;
+    padding: 12px;
+    animation: receiptSlide 360ms var(--spring);
+  }
+
+  .inline-receipt.is-shown {
+    display: block;
+  }
+
+  @keyframes receiptSlide {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* 14 Topics Shelf */
+  .topics-shelf {
+    margin-top: 18px;
+    background: var(--surface-key);
+    border: 1.5px solid var(--key-border);
+    border-bottom: 4px solid var(--key-ledge);
+    border-radius: 15px;
+    padding: 14px;
+  }
+
+  .shelf-title {
+    margin: 0 0 6px;
+    font-size: 20px;
+    font-weight: 800;
+  }
+
+  .shelf-desc {
+    margin: 0 0 12px;
+    font-size: 18px;
+    color: var(--ink-slate);
+  }
+
+  .shelf-notice {
+    display: none;
+    background: var(--guard-bg);
+    border: 1.5px solid var(--guard-border);
+    color: var(--guard-ink);
+    padding: 10px 12px;
+    border-radius: 10px;
+    margin-bottom: 12px;
+    font-size: 18px;
+  }
+
+  .shelf-notice.is-shown {
+    display: block;
+  }
+
+  .topic-group {
+    border-top: 1px solid var(--key-border);
+    padding: 10px 0;
+  }
+
+  .topic-group-title {
+    font-size: 18px;
+    font-weight: 800;
+    margin: 0 0 8px;
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .slash-cloud {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .cloud-pill {
+    font-family: var(--font-mono);
+    font-size: 18px;
+    font-weight: 600;
+    padding: 4px 8px;
+    border-radius: 7px;
+    background: var(--bg-paper);
+    border: 1px solid var(--key-border);
+    color: var(--ink-deep);
+  }
+
+  .cloud-pill.is-live {
+    background: var(--slash-red-soft);
+    border-color: var(--slash-red);
+    color: var(--slash-red-ink);
+    font-weight: 800;
+  }
+
+  /* Flying Token for 3-Slot Animation */
+  .flying-chip {
+    position: fixed;
+    z-index: 99;
+    pointer-events: none;
+    background: var(--slot-bg);
+    border: 2px solid var(--slot-border);
+    color: var(--slot-ink);
+    font-family: var(--font-mono);
+    font-size: 18px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 7px;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.16);
+    transition: transform 280ms var(--snap), opacity 280ms ease;
+  }
+
+  /* View 2: Deeper Dive & Guardrail X-Ray */
+  .switcher-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 14px;
+  }
+
+  .switch-key {
+    font-family: var(--font-mono);
+    font-size: 18px;
+    font-weight: 700;
+    padding: 5px 9px;
+    border-radius: 8px;
+    background: var(--surface-key);
+    border: 1.5px solid var(--key-border);
+    border-bottom: 2.5px solid var(--key-ledge);
+  }
+
+  .switch-key.is-selected {
+    background: var(--slash-red);
+    color: #FFFFFF;
+    border-color: var(--slash-red);
+    border-bottom-color: var(--slash-red-ledge);
+  }
+
+  .deep-card {
+    background: var(--surface-key);
+    border: 1.5px solid var(--key-border);
+    border-bottom: 4px solid var(--key-ledge);
+    border-radius: 16px;
+    padding: 14px;
+    margin-bottom: 14px;
+  }
+
+  .sec-heading {
+    margin: 0 0 8px;
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+  }
+
+  .give-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 8px;
+  }
+
+  .give-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    background: var(--bg-paper);
+    padding: 9px 11px;
+    border-radius: 10px;
+    font-size: 18px;
+  }
+
+  .give-num {
+    background: var(--slot-bg);
+    border: 1.5px solid var(--slot-border);
+    color: var(--slot-ink);
+    font-family: var(--font-mono);
+    font-size: 18px;
+    font-weight: 800;
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  /* X-Ray Connector Stage */
+  .xray-stage {
+    position: relative;
+  }
+
+  .xray-source {
+    background: var(--guard-bg);
+    border: 2px solid var(--guard-border);
+    color: var(--guard-ink);
+    border-radius: 12px;
+    padding: 12px;
+  }
+
+  .xray-label {
+    font-family: var(--font-mono);
+    font-size: 18px;
+    font-weight: 800;
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  .xray-bridge {
+    min-height: 48px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 0;
+  }
+
+  .xray-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .xray-beam-path {
+    fill: none;
+    stroke: #147D4B;
+    stroke-width: 3;
+    stroke-dasharray: 6 5;
+    animation: beamFlow 1.2s linear infinite;
+  }
+
+  @keyframes beamFlow {
+    to { stroke-dashoffset: -22; }
+  }
+
+  .xray-pulse-btn {
+    position: relative;
+    z-index: 2;
+    background: var(--surface-key);
+    border: 1.5px solid var(--guard-border);
+    color: var(--guard-ink);
+    font-size: 18px;
+    font-weight: 800;
+    padding: 4px 12px;
+    border-radius: 99px;
+  }
+
+  .proof-slate {
+    background: var(--proof-bg);
+    color: var(--proof-ink);
+    border-radius: 13px;
+    padding: 13px;
+  }
+
+  .scores-bar {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+
+  .score-pill {
+    background: var(--proof-card);
+    border-radius: 8px;
+    padding: 6px 4px;
+    text-align: center;
+    font-size: 18px;
+    font-weight: 700;
+  }
+
+  .score-val {
+    color: var(--proof-score);
+    font-family: var(--font-mono);
+    font-size: 18px;
+    display: block;
+  }
+
+  .test-note-box {
+    font-size: 18px;
+    color: var(--proof-muted);
+    margin: 0 0 10px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #323742;
+  }
+
+  .excerpt-box {
+    font-size: 18px;
+    line-height: 1.5;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    background: var(--proof-card);
+    padding: 11px;
+    border-radius: 10px;
+  }
+
+  .ex-token {
+    background: #093824;
+    border: 1.5px solid #34D399;
+    color: #6EE7B7;
+    font-family: var(--font-mono);
+    font-weight: 700;
+    padding: 1px 5px;
+    border-radius: 5px;
+  }
+
+  .xray-stage.is-pulsing .ex-token,
+  .xray-stage.is-pulsing .xray-source {
+    animation: xrayFlash 650ms ease;
+  }
+
+  @keyframes xrayFlash {
+    0%, 100% { transform: scale(1); }
+    40% { transform: scale(1.03); filter: brightness(1.12); }
+  }
+
+  /* Ghost Typer OS Shortcut Simulator */
+  .ghost-box {
+    background: var(--bg-paper);
+    border: 1.5px solid var(--key-border);
+    border-radius: 12px;
+    padding: 12px;
+    margin-bottom: 12px;
+  }
+
+  .ghost-screen {
+    background: var(--surface-key);
+    border: 1.5px solid var(--key-border);
+    border-radius: 10px;
+    padding: 10px;
+    min-height: 76px;
+    font-size: 18px;
+    margin-bottom: 10px;
+    overflow-wrap: anywhere;
+  }
+
+  .ghost-expanded {
+    background: var(--guard-bg);
+    border: 1.5px solid var(--guard-border);
+    color: var(--guard-ink);
+    padding: 8px;
+    border-radius: 8px;
+    font-size: 18px;
+    animation: slotPop 320ms var(--spring);
+  }
+
+  .ghost-keys {
+    display: flex;
+    gap: 5px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .g-key {
+    font-family: var(--font-mono);
+    font-size: 18px;
+    font-weight: 700;
+    padding: 5px 10px;
+    border-radius: 7px;
+    background: var(--surface-key);
+    border: 1.5px solid var(--key-border);
+    border-bottom: 3px solid var(--key-ledge);
+    transition: transform 90ms ease, background 90ms ease;
+  }
+
+  .g-key.is-hit {
+    background: var(--slash-red);
+    color: #FFFFFF;
+    border-color: var(--slash-red);
+    transform: translateY(2px);
+  }
+
+  .os-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+
+  .os-tabs .filter-tab {
+    flex: 1 1 135px;
+  }
+
+  /* View 3: Levels & Ladder */
+  .quiz-grid {
+    display: grid;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .level-choice-btn {
+    background: var(--surface-key);
+    border: 2px solid var(--key-border);
+    border-bottom: 4px solid var(--key-ledge);
+    border-radius: 14px;
+    padding: 13px;
+    transition: border-color 160ms ease, transform 90ms ease;
+  }
+
+  .level-choice-btn.is-picked {
+    border-color: var(--slash-red);
+    background: #FFFDFC;
+  }
+
+  .lc-badge {
+    display: inline-block;
+    font-size: 18px;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: var(--slash-red-soft);
+    color: var(--slash-red-ink);
+    margin-bottom: 6px;
+  }
+
+  .lc-quote {
+    margin: 0 0 6px;
+    font-size: 19px;
+    font-weight: 800;
+  }
+
+  .lc-desc {
+    margin: 0;
+    font-size: 18px;
+    color: var(--ink-slate);
+  }
+
+  .ladder-wrap {
+    display: grid;
+    gap: 6px;
+    margin: 12px 0;
+  }
+
+  .ladder-rung {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--bg-paper);
+    border: 1.5px solid var(--key-border);
+    border-radius: 11px;
+    padding: 10px;
+    position: relative;
+  }
+
+  .ladder-rung.is-flowing {
+    border-color: var(--guard-border);
+    background: var(--guard-bg);
+  }
+
+  .ladder-arrow {
+    text-align: center;
+    font-family: var(--font-mono);
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--guard-ink);
+  }
+
+  /* View 4: Newsletter Receipt */
+  .receipt-card {
+    background: var(--surface-key);
+    border: 1.5px solid var(--key-border);
+    border-top: 6px dashed var(--slash-red);
+    border-bottom: 4px solid var(--key-ledge);
+    border-radius: 14px;
+    padding: 16px;
+    margin-bottom: 14px;
+  }
+
+  .field-label {
+    display: block;
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+
+  .email-input {
+    width: 100%;
+    padding: 12px;
+    border-radius: 10px;
+    border: 1.5px solid var(--key-border);
+    background: var(--bg-paper);
+    font-size: 18px;
+    margin-bottom: 10px;
+  }
+
+  .tiein-check {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 18px;
+    margin-bottom: 14px;
+    cursor: pointer;
+  }
+
+  .tiein-check input {
+    width: 22px;
+    height: 22px;
+    margin-top: 2px;
+    flex-shrink: 0;
+    accent-color: var(--slash-red);
+  }
+
+  .stamp-confirm {
+    display: none;
+    background: var(--guard-bg);
+    border: 2px solid var(--guard-border);
+    color: var(--guard-ink);
+    border-radius: 12px;
+    padding: 14px;
+    font-size: 18px;
+    font-weight: 700;
+    margin-top: 10px;
+  }
+
+  .stamp-confirm.is-stamped {
+    display: block;
+    animation: gateFlip 280ms var(--spring);
+  }
+
+  .footer-note {
+    text-align: center;
+    padding: 12px 14px 16px;
+    font-size: 18px;
+    color: var(--ink-slate);
+  }
+
+  /* Bottom Sticky Thumb Bar */
+  .bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    max-width: 430px;
+    margin: 0 auto;
+    z-index: 45;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(8px);
+    border-top: 1.5px solid var(--key-border);
+    padding: 8px 10px calc(8px + env(safe-area-inset-bottom, 0px));
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .nav-btn {
+    text-align: center;
+    padding: 10px 2px;
+    border-radius: 10px;
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--ink-slate);
+    background: var(--bg-paper);
+    border: 1.5px solid transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .nav-btn.is-current {
+    background: var(--slash-red);
+    color: #FFFFFF;
+    border-bottom: 3px solid var(--slash-red-ledge);
+  }
+
+  /* Complete Still Experience for Reduced Motion */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation: none !important;
+      transition: none !important;
+      scroll-behavior: auto !important;
+    }
+    .unfold-beat {
+      opacity: 1 !important;
+      transform: none !important;
+    }
+    .xray-beam-path {
+      stroke-dashoffset: 0 !important;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <button type="button" class="brand-btn" id="brandHomeBtn" aria-label="Slash Guide Key-Deck Home">
+    <span class="slash-key-logo" aria-hidden="true">/</span>
+    <span class="brand-title">Slash Guide</span>
+  </button>
+  <div class="top-actions">
+    <button type="button" class="mini-key" id="topLevelBtn">
+      <span class="lvl-dot" aria-hidden="true"></span>
+      <span id="topLevelText">Lvl 1</span>
+    </button>
+    <button type="button" class="mini-key" id="topSetupBtn">Setup</button>
+  </div>
+</header>
+
+<!-- VIEW 1: FIRST VISIT & QUICK WIN KEY-DECK -->
+<main id="view-deck" class="view is-active" aria-label="Slash Guide Key-Deck">
+  <section class="hero-box" aria-label="How a slash shortcut works">
+    <h1 class="hero-mission">Type a /label. Ask artificial intelligence (AI) clearly. Stay in charge.</h1>
+    <p class="hero-sub">139 copy-ready prompts tested in Gemini, ChatGPT, and Claude. Tap any key below for a 10-second win.</p>
+
+    <div class="theater-stage" id="theaterStage">
+      <div class="theater-top">
+        <div class="demo-key-cluster">
+          <span class="demo-keycap">/letter</span>
+          <span style="font-weight:700;color:var(--ink-slate);">+</span>
+          <span class="demo-spacecap">SPACE</span>
+        </div>
+        <button type="button" class="replay-btn" id="pressSpaceDemoBtn">Press Space</button>
+      </div>
+
+      <div class="unfold-lines" id="unfoldLines">
+        <div class="unfold-beat is-lit" data-beat="1">
+          <span class="beat-tag">1. SHORT LABEL (NOT A BUILT-IN COMMAND)</span>
+          <span>Expands into plain English that tells AI what to do.</span>
+        </div>
+        <div class="unfold-beat" data-beat="2">
+          <span class="beat-tag">2. THREE DETAILS IN [BRACKETS]</span>
+          <span>Fill <strong>[date]</strong>, <strong>[who it's to]</strong>, and <strong>[what you need]</strong>.</span>
+        </div>
+        <div class="unfold-beat" data-beat="3">
+          <span class="beat-tag">3. ANTI-GUESSING GUARDRAIL</span>
+          <span>"Use only the facts I give you... leave a [blank] for me."</span>
+        </div>
+        <div class="unfold-beat" data-beat="4">
+          <span class="beat-tag">4. HUMAN CHECK BEFORE SENDING</span>
+          <span>Read the draft and fill every [blank] with real facts.</span>
+        </div>
+      </div>
+
+      <div class="step-pills" role="group" aria-label="Teaching steps">
+        <button type="button" class="step-pill is-current" data-step-btn="1">1. /label</button>
+        <button type="button" class="step-pill" data-step-btn="2">2. [Slots]</button>
+        <button type="button" class="step-pill" data-step-btn="3">3. Guard</button>
+        <button type="button" class="step-pill" data-step-btn="4">4. Check</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="recent-bar" id="recentBar" aria-live="polite">
+    <span class="recent-label">Recent keys:</span>
+    <div id="recentChips" style="display:flex;gap:6px;flex-wrap:wrap;"></div>
+  </div>
+
+  <section class="controls-box" aria-label="Filter prompts">
+    <div class="search-wrap">
+      <label for="searchInput" class="sr-only">Filter prompts by slash label or task</label>
+      <input type="search" id="searchInput" class="search-input" placeholder="Filter 139 prompts (/fridge, doctor, email)...">
+      <button type="button" id="clearSearchBtn" class="search-clear">Clear</button>
+    </div>
+    <div class="tab-row" role="group" aria-label="Edition filter">
+      <button type="button" class="filter-tab is-active" data-edition="all">Featured (8)</button>
+      <button type="button" class="filter-tab" data-edition="everyday">Everyday</button>
+      <button type="button" class="filter-tab" data-edition="work">Work</button>
+      <button type="button" class="filter-tab" data-edition="topics">14 Topics</button>
+    </div>
+  </section>
+
+  <section class="deck-list" id="deckList" aria-label="Interactive prompt keys"></section>
+
+  <section class="topics-shelf" id="topicsShelf" aria-label="All 14 topics and 139 slash labels">
+    <h2 class="shelf-title">All 14 Topics (139 Tested Prompts)</h2>
+    <p class="shelf-desc">Red keys open full interactive cards in this prototype. Tap any other label to see its topic shelf.</p>
+    <div class="shelf-notice" id="shelfNotice" aria-live="polite"></div>
+    <div id="topicsContainer"></div>
+  </section>
+</main>
+
+<!-- VIEW 2: DEEPER DIVE, GUARDRAIL X-RAY & OS SETUP -->
+<section id="view-deep" class="view" aria-label="Deeper Dive and Test Proof">
+  <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+    <button type="button" class="mini-key" id="backToDeckBtn">Back to Key-Deck</button>
+    <span style="font-size:18px;font-weight:700;color:var(--ink-slate);">Switch active key:</span>
+  </div>
+  <div class="switcher-strip" id="deepSwitcher"></div>
+
+  <div id="deepContent"></div>
+
+  <div class="deep-card" id="setupSection">
+    <h2 class="sec-heading">Text Replacement: Type /label + Space Forever</h2>
+    <p style="margin:0 0 10px;font-size:18px;color:var(--ink-slate);">Save your favorite prompts in your operating system (OS) keyboard so typing <strong>/tldr</strong> + <strong>Space</strong> expands anywhere.</p>
+
+    <div class="ghost-box">
+      <div class="ghost-screen" id="ghostScreen"></div>
+      <div class="ghost-keys" id="ghostKeys" aria-hidden="true">
+        <span class="g-key" data-gk="/">/</span>
+        <span class="g-key" data-gk="t">t</span>
+        <span class="g-key" data-gk="l">l</span>
+        <span class="g-key" data-gk="d">d</span>
+        <span class="g-key" data-gk="r">r</span>
+        <span class="g-key" data-gk="SPACE">SPACE</span>
+      </div>
+      <div style="text-align:right;margin-top:8px;">
+        <button type="button" class="replay-btn" id="replayGhostBtn">Replay Shortcut</button>
+      </div>
+    </div>
+
+    <div class="os-tabs" role="group" aria-label="Operating system setup steps">
+      <button type="button" class="filter-tab is-active" data-os="apple">iPhone / Mac</button>
+      <button type="button" class="filter-tab" data-os="android">Android</button>
+      <button type="button" class="filter-tab" data-os="apps">54 App Commands</button>
+    </div>
+    <div id="osStepsBox" style="background:var(--bg-paper);padding:12px;border-radius:11px;font-size:18px;"></div>
+  </div>
+</section>
+
+<!-- VIEW 3: LEVELS & PROMPT LADDER -->
+<section id="view-levels" class="view" aria-label="Skill Levels and Prompt Ladders">
+  <div class="deep-card">
+    <h2 class="sec-heading">Pick Your Steering Level (1-Tap Placement)</h2>
+    <p style="margin:0 0 12px;font-size:18px;color:var(--ink-slate);">Tap the sentence that fits how you use AI today. You can change levels anytime.</p>
+
+    <div class="quiz-grid">
+      <button type="button" class="level-choice-btn is-picked" data-pick-level="1">
+        <span class="lc-badge">Level 1: Copy &amp; Fill (Beginner)</span>
+        <p class="lc-quote">"I mostly stare at the empty chat box."</p>
+        <p class="lc-desc">Single-turn prompts where you fill 2 to 5 clear [blanks] and check the draft. Includes /fridge, /letter, /eli5, /wifi, /followup, and /tldr.</p>
+      </button>
+
+      <button type="button" class="level-choice-btn" data-pick-level="2">
+        <span class="lc-badge">Level 2: Steer &amp; Verify (Intermediate)</span>
+        <p class="lc-quote">"I use AI weekly, but answers feel vague or made up."</p>
+        <p class="lc-desc">Structured diagnostic prompts that force [need: what] markers instead of guessing (like /visitprep and /rootcause), phone and computer shortcut setup, and 54 app slash commands.</p>
+      </button>
+
+      <button type="button" class="level-choice-btn" data-pick-level="3">
+        <span class="lc-badge">Level 3: Chain &amp; Systemize (Advanced)</span>
+        <p class="lc-quote">"I build repeatable workflows for my work or team."</p>
+        <p class="lc-desc">Multi-prompt chains, standard operating procedures (SOPs), shareable kits, One-pagers, and Agent Skills across ChatGPT, Claude, Gemini, Copilot, and Hark (check your plan for custom skill availability).</p>
+      </button>
+    </div>
+
+    <button type="button" class="spacebar-btn" id="applyLevelDeckBtn">Show Matched Keys in Key-Deck</button>
+  </div>
+
+  <div class="deep-card">
+    <h2 class="sec-heading">How Prompts Grow Upward: The Prompt Ladder</h2>
+    <p style="margin:0 0 10px;font-size:18px;color:var(--ink-slate);">Four tested Level 1 and Level 2 keys chain together into one repeatable Level 3 Meeting SOP Kit:</p>
+
+    <div class="ladder-wrap" id="ladderWrap">
+      <div class="ladder-rung is-flowing" data-rung="0">
+        <span class="cmd-cap">/agenda</span>
+        <div><strong>Before meeting:</strong> Sets clear topics and timeboxes.</div>
+      </div>
+      <div class="ladder-arrow" aria-hidden="true">v feeds output into v</div>
+      <div class="ladder-rung" data-rung="1">
+        <span class="cmd-cap">/minutes</span>
+        <div><strong>During meeting:</strong> Organizes raw notes cleanly.</div>
+      </div>
+      <div class="ladder-arrow" aria-hidden="true">v feeds output into v</div>
+      <div class="ladder-rung" data-rung="2">
+        <span class="cmd-cap">/actions</span>
+        <div><strong>Verify owners:</strong> Extracts tasks and [blank] deadlines.</div>
+      </div>
+      <div class="ladder-arrow" aria-hidden="true">v feeds output into v</div>
+      <div class="ladder-rung" data-rung="3">
+        <span class="cmd-cap">/followup</span>
+        <div><strong>Close loop:</strong> Sends polite sub-80-word nudges.</div>
+      </div>
+    </div>
+
+    <p style="margin:12px 0 0;padding:10px;background:var(--bg-paper);border-radius:10px;font-size:18px;color:var(--ink-slate);">
+      <strong>One-pagers shelf note:</strong> Copy-paste one-pager prompts (like /visitprep and /briefing) stay free here. Need a formatted, sourced Portable Document Format (PDF) or Portable Network Graphics (PNG) brief? That is being built separately at Make Better Briefs.
+    </p>
+  </div>
+</section>
+
+<!-- VIEW 4: NEWSLETTER RECEIPT MOMENT -->
+<section id="view-newsletter" class="view" aria-label="One Slash a Week Newsletter">
+  <div class="receipt-card">
+    <span class="lc-badge">FREE WEEKLY KEY-SLIP</span>
+    <h2 class="sec-heading" style="font-size:23px;margin-top:4px;">One Slash a Week</h2>
+    <p style="margin:0 0 12px;font-size:18px;color:var(--ink-slate);">One tested <strong>/slash</strong> prompt and one plain-English check tip every Tuesday. No ads, no hype, and no account required to use Slash Guide.</p>
+
+    <div style="background:var(--bg-paper);border:1.5px solid var(--key-border);border-radius:11px;padding:11px;margin-bottom:14px;font-size:18px;">
+      <div style="font-family:var(--font-mono);font-size:18px;font-weight:700;color:var(--slash-red-ink);margin-bottom:4px;">SAMPLE ISSUE PREVIEW</div>
+      <strong>/visitprep</strong>: Turn scattered symptoms into a one-page doctor summary with <strong>[need: what]</strong> markers instead of AI diagnoses.
+    </div>
+
+    <form id="newsletterForm" novalidate>
+      <label for="nlEmail" class="field-label">Your email address</label>
+      <input type="email" id="nlEmail" class="email-input" placeholder="you@example.com" autocomplete="email">
+
+      <label class="tiein-check">
+        <input type="checkbox" id="nlTechBrief">
+        <span>Optional: Also send <strong>The Tech Brief</strong> (daily AI and tech news from One to Better).</span>
+      </label>
+
+      <button type="submit" class="spacebar-btn" id="nlSubmitBtn">Send Me One /Slash a Week</button>
+    </form>
+
+    <div class="stamp-confirm" id="nlConfirm" aria-live="polite"></div>
+  </div>
+</section>
+
+<footer class="footer-note">
+  Slash Guide · A One to Better project · Plain words, human checks.
+</footer>
+
+<nav class="bottom-nav" aria-label="Primary mobile navigation">
+  <button type="button" class="nav-btn is-current" data-nav="deck">Deck</button>
+  <button type="button" class="nav-btn" data-nav="deep">Proof</button>
+  <button type="button" class="nav-btn" data-nav="levels">Levels</button>
+  <button type="button" class="nav-btn" data-nav="newsletter">Weekly</button>
+</nav>
+
+<script>
+(function () {
+  "use strict";
+
+  const PROMPTS = [
+    {
+      cmd: "fridge",
+      edition: "everyday",
+      section: "Kitchen and home",
+      level: 1,
+      redact: false,
+      does: "Suggests meals from food you already have.",
+      prompt: "/fridge Here's what I have: [attach a photo of your fridge, or list the items]. Suggest [3] meals for [number] people that I can make in [time] using mostly these items. For each, list anything extra I'd need and short steps. If you can't tell what something is in my list or photo, ask me.",
+      example: "/fridge Here's what I have: eggs, half a bag of spinach, cheddar, 2 potatoes, an onion, leftover rice. Suggest 3 meals for 2 people that I can make in under 30 minutes using mostly these items. For each, list anything extra I'd need and short steps. If you can't tell what something is in my list or photo, ask me.",
+      asks_ai: "You ask the AI for meal ideas from what's on hand. You get a few quick options with steps.",
+      give: ["What food you have", "How many people", "How much time", "Allergies or dislikes"],
+      guardrail: "If you can't tell what something is in my list or photo, ask me.",
+      slots: [
+        { token: "[attach a photo of your fridge, or list the items]", label: "Food on hand", fill: "eggs, half a bag of spinach, cheddar, 2 potatoes, an onion, leftover rice" },
+        { token: "[3]", label: "How many meals", fill: "3" },
+        { token: "[number]", label: "People", fill: "2" },
+        { token: "[time]", label: "Time limit", fill: "under 30 minutes" }
+      ],
+      check: "Check that leftovers and fresh items are still good to eat.",
+      scores: { gemini: 5, chatgpt: 5, claude: 5 },
+      test_note: "Three meals with extras and steps; Claude noted no photo was attached and used the list.",
+      excerpt: "I don't see a photo attached, but your list is clear, so here are three meals. Each serves 2.\n\n## 1. Spinach & Cheddar Frittata\n**Extras:** Salt, pepper, oil or butter (optional: pinch of paprika or chili flakes)\n\n1. Whisk 5 eggs with a splash of water, salt, pepper, and ½ cup grated cheddar.\n2. Sauté ½ diced onion in an oven-safe or lidded skillet for 4-5 min.\n3. Add a big handful of spinach and cook until wilted, about 1 min.\n4. Pour in the eggs and cook on low, covered, for 8-10 min until just set. Or finish under the broiler for 3 min.\n5. Top with a bit more cheese and slice.\n\n**Time:** about 20 min\n\n## 2. Cheesy Spinach Egg Fried Rice\n**Extras:** Soy sauce, oil (optional: garlic, sesame",
+      xray_hit: "I don't see a photo attached"
+    },
+    {
+      cmd: "visitprep",
+      edition: "everyday",
+      section: "Health, with your doctor",
+      level: 2,
+      redact: true,
+      does: "Organizes your symptoms and history into a one-page visit summary.",
+      prompt: "/visitprep Help me organize what to tell my doctor. Here's what's happening: [symptoms, when they started, what makes them better or worse, what I've tried].\nTurn it into a one-page summary with short sections: main concern, timeline, what helps or hurts, medicines I take, and questions I have.\nWrite the summary now. Where you need a fact, write [need: what], then list up to 3 questions for me at the end. Don't diagnose.",
+      example: "/visitprep Help me organize what to tell my doctor. Here's what's happening: knee pain for 3 weeks, worse on stairs, a little swelling at night, ice helps, I've taken ibuprofen twice.\nTurn it into a one-page summary with short sections: main concern, timeline, what helps or hurts, medicines I take, and questions I have.\nWrite the summary now. Where you need a fact, write [need: what], then list up to 3 questions for me at the end. Don't diagnose.",
+      asks_ai: "You ask the AI to turn your notes into a tidy summary for your doctor. You get a one-page outline, plus questions if details are missing.",
+      give: ["Symptoms and when they started", "What makes them better or worse", "Medicines and what you've tried", "Relevant history"],
+      guardrail: "Where you need a fact, write [need: what], then list up to 3 questions for me at the end. Don't diagnose.",
+      slots: [
+        { token: "[symptoms, when they started, what makes them better or worse, what I've tried]", label: "Knee pain example notes", fill: "knee pain for 3 weeks, worse on stairs, a little swelling at night, ice helps, I've taken ibuprofen twice" }
+      ],
+      check: "This organizes your notes; it isn't medical advice. If symptoms are severe or sudden, contact a doctor or emergency services right away.",
+      scores: { gemini: 5, chatgpt: 5, claude: 5 },
+      test_note: "All drafted the summary at once with [need: ...] markers, no diagnosis, 3 questions at the end.",
+      excerpt: "# Visit Summary: Knee Pain\n\n## Main Concern\nKnee pain for about 3 weeks, worse on stairs. [need: which knee, or both]\n\n## Timeline\n- **Onset:** About 3 weeks ago. [need: sudden or gradual, and any injury, fall, twist, or change in activity beforehand]\n- **Since then:** [need: getting better, worse, or staying the same]\n- **Swelling:** A little swelling at night.\n\n## What Helps or Hurts\n- **Worse with:** Stairs. [need: other triggers, e.g., walking, kneeling, standing up after sitting]\n- **Better with:** Ice.\n- **Ibuprofen:** Taken twice. [need: whether it helped]\n\n## Medicines I Take\n- **Ibuprofen:** Taken twice for this pain. [need: dose and dates]\n- **Other medicines, supplements, or aller",
+      xray_hit: "[need:"
+    },
+    {
+      cmd: "followup",
+      edition: "work",
+      section: "Email",
+      level: 1,
+      redact: false,
+      does: "Drafts a polite follow-up when you are waiting on someone.",
+      prompt: "/followup Today is [date]. Write a short, polite follow-up email to [person] about [what I asked for], which I requested on [date]. Ask them to send it by [new deadline], offer help if something is blocking them, and keep it under 80 words. No guilt-tripping.",
+      example: "/followup Today is Monday, March 2, 2026. Write a short, polite follow-up email to our legal contact about the contract draft, which I requested on Tuesday, February 24, 2026. Ask them to send it by Friday, March 6, 2026, offer help if something is blocking them, and keep it under 80 words. No guilt-tripping.",
+      asks_ai: "Asks the AI to write a short, friendly nudge. You get a ready-to-edit email.",
+      give: ["Today's date", "What you asked for", "When you asked", "The new deadline", "Who it is to"],
+      guardrail: "offer help if something is blocking them, and keep it under 80 words. No guilt-tripping.",
+      slots: [
+        { token: "[date]", occ: 0, label: "Today", fill: "Monday, March 2, 2026" },
+        { token: "[person]", label: "Recipient", fill: "our legal contact" },
+        { token: "[what I asked for]", label: "Item", fill: "the contract draft" },
+        { token: "[date]", occ: 1, label: "Requested date", fill: "Tuesday, February 24, 2026" },
+        { token: "[new deadline]", label: "New deadline", fill: "Friday, March 6, 2026" }
+      ],
+      check: "Read it before sending; fix any names, dates, or facts the AI got wrong.",
+      scores: { gemini: 4, chatgpt: 5, claude: 5 },
+      test_note: "Correct dates (Feb 24, March 6), under 80 words. Gemini said \"updated draft\", a small drift.",
+      excerpt: "**Subject:** Following up: contract draft\n\nHi [Name],\n\nI hope your week is off to a good start. I'm following up on the contract draft I requested last Tuesday, February 24. Could you send it by this Friday, March 6?\n\nIf anything is holding it up, such as missing details or pending input from our side, please let me know and I'll gladly help.\n\nThank you for your time.\n\nBest regards,\n[Your Name]\n\n*(Word count: ~70)*",
+      xray_hit: "[Name]"
+    },
+    {
+      cmd: "letter",
+      edition: "everyday",
+      section: "Write it for me",
+      level: 1,
+      redact: true,
+      does: "Drafts a clear, polite letter for the purpose you describe.",
+      prompt: "/letter Today is [date]. Write a short, polite letter to [who it's to] about [what you need]. Tone: [friendly / firm / formal]. Keep it under 200 words, say clearly what I am asking for and by when, and end with a polite sign-off. Use only the facts I give you. If you need a detail like a name or date, leave a [blank] for me to fill in.",
+      example: "/letter Today is Monday, March 2, 2026. Write a short, polite letter to my landlord about fixing the dripping kitchen tap. Tone: friendly but firm. Keep it under 200 words, say clearly what I am asking for and by when, and end with a polite sign-off. Use only the facts I give you. If you need a detail like a name or date, leave a [blank] for me to fill in.",
+      asks_ai: "You ask the AI to write a ready-to-send letter. You get a short draft with blanks for any details it doesn't know.",
+      give: ["Today's date", "Who the letter is to", "What you want them to do", "The tone you want", "Any deadline or key facts"],
+      guardrail: "Use only the facts I give you. If you need a detail like a name or date, leave a [blank] for me to fill in.",
+      slots: [
+        { token: "[date]", label: "Today", fill: "Monday, March 2, 2026" },
+        { token: "[who it's to]", label: "Recipient", fill: "my landlord" },
+        { token: "[what you need]", label: "Request", fill: "fixing the dripping kitchen tap" },
+        { token: "[friendly / firm / formal]", label: "Tone", fill: "friendly but firm" }
+      ],
+      check: "Read it before sending and fill in every [blank] with the right names, dates and facts.",
+      scores: { gemini: 5, chatgpt: 5, claude: 5 },
+      test_note: "All used [blanks] for name and deadline, added no facts; dated March 2, 2026.",
+      excerpt: "March 2, 2026\n\nDear [landlord's name],\n\nI hope you're well. I'm writing about the dripping tap in the kitchen of [property address], which needs repairing.\n\nCould you please arrange for the tap to be fixed by [deadline date]? If it would help, I'm happy to coordinate a time for a plumber or repair person to visit. Just let me know a few options and I'll do my best to be available.\n\nI'd appreciate a quick reply to confirm you've received this and let me know when the repair will be arranged. I'm keen to get it sorted before it becomes a bigger problem.\n\nThank you for your help with this. I appreciate it.\n\nKind regards,\n\n[Your name]\n[Your phone number / email]\n\n---\nI left the deadline blank si",
+      xray_hit: "["
+    },
+    {
+      cmd: "rootcause",
+      edition: "work",
+      section: "Analysis and decisions",
+      level: 2,
+      redact: false,
+      does: "Helps you investigate possible causes of a problem.",
+      prompt: "/rootcause Help me investigate why [problem]. What I have seen: [facts and data]. Ask 'why' step by step (the 5 Whys method) to list the most likely causes. For each cause, give the evidence that supports it, what would rule it out, and a quick test or data check to confirm it. Rank them by likelihood. Give your best ranking now. Where you need data, write [need: what], then list up to 3 questions for me at the end.",
+      example: "/rootcause Help me investigate why event signups dropped 30% this year. What I have seen: we moved signups from a paper form to an online form in March, posted fewer reminders on social media, and two big events changed dates. Ask 'why' step by step (the 5 Whys method) to list the most likely causes. For each cause, give the evidence that supports it, what would rule it out, and a quick test or data check to confirm it. Rank them by likelihood. Give your best ranking now. Where you need data, write [need: what], then list up to 3 questions for me at the end.",
+      asks_ai: "Asks the AI to suggest likely causes and how to confirm each. You get a ranked list of possible causes with evidence and tests.",
+      give: ["The problem and when it started", "What changed around that time", "Data you have", "What you already ruled out"],
+      guardrail: "Where you need data, write [need: what], then list up to 3 questions for me at the end.",
+      slots: [
+        { token: "[problem]", label: "Problem", fill: "event signups dropped 30% this year" },
+        { token: "[facts and data]", label: "Observed facts", fill: "we moved signups from a paper form to an online form in March, posted fewer reminders on social media, and two big events changed dates" }
+      ],
+      check: "These are hypotheses; confirm with your own data before acting.",
+      scores: { gemini: 5, chatgpt: 4, claude: 5 },
+      test_note: "Ranked now with [need: ...] and 3 questions. ChatGPT long (about 1,700 words).",
+      excerpt: "# Root cause analysis: 30% signup drop\n\n## Ranked causes (most to least likely)\n\n### 1. The online form lost signups the paper form captured (likelihood: high)\n**5 Whys**\n1. *Why did signups drop?* Fewer interested people completed registration.\n2. *Why?* The online form is harder to reach and finish than a paper form handed to someone in person.\n3. *Why?* Paper worked as a point-of-contact tool (someone was asked, and filled it out on the spot). Online requires people to find the link, open it, and finish it on their own.\n4. *Why wasn't that gap covered?* The change was likely treated as a tool swap, not a change in how people get asked.\n5. *Root cause:* There is no replacement for the in-p",
+      xray_hit: "Root cause:"
+    },
+    {
+      cmd: "wifi",
+      edition: "everyday",
+      section: "Tech help",
+      level: 1,
+      redact: false,
+      does: "Suggests step-by-step fixes for slow or dropping Wi-Fi.",
+      prompt: "/wifi Help me fix my Wi-Fi. Problem: [what happens and when]. Router: [brand or provider]. Devices affected: [devices]. Where it's worst: [room].\nGive numbered fixes, easiest and free first, in plain words. Say what each one should change. Give the fixes now. Where you need a detail, write [need: what], then list up to 3 questions for me at the end.",
+      example: "/wifi Help me fix my Wi-Fi. Problem: it drops every evening. Router: provider's box in the living room. Devices affected: laptop and TV. Where it's worst: the back bedroom.\nGive numbered fixes, easiest and free first, in plain words. Say what each one should change. Give the fixes now. Where you need a detail, write [need: what], then list up to 3 questions for me at the end.",
+      asks_ai: "You ask for help with Wi-Fi problems. You get numbered fixes, easiest first.",
+      give: ["What happens and when", "Router brand or provider", "Which devices and rooms", "Home size and layout"],
+      guardrail: "Give numbered fixes, easiest and free first, in plain words. Say what each one should change.",
+      slots: [
+        { token: "[what happens and when]", label: "Problem", fill: "it drops every evening" },
+        { token: "[brand or provider]", label: "Router", fill: "provider's box in the living room" },
+        { token: "[devices]", label: "Devices", fill: "laptop and TV" },
+        { token: "[room]", label: "Worst room", fill: "the back bedroom" }
+      ],
+      check: "Before buying new equipment, ask your internet provider whether there's a known issue.",
+      scores: { gemini: 5, chatgpt: 5, claude: 5 },
+      test_note: "Fixes now, easiest first, 3 questions at the end.",
+      excerpt: "# Wi-Fi Fixes (easiest and free first)\n\n1. **Run a wired test one evening (free).**\n   Plug the laptop into the router with an Ethernet cable when the drops start.\n   *What it changes:* It tells you whether the problem is the Wi-Fi (wired stays fine) or the provider's line (wired drops too). That decides which fixes below matter.\n\n2. **Restart the router in the late afternoon (free).**\n   Unplug it for 30 seconds, then plug it back in around 4-5pm.\n   *What it changes:* It clears out glitches that build up over the day. If the evening drops stop or improve, the box is probably overloaded or overheating.\n\n3. **Give the router better placement (free).**\n   Lift it off the floor, keep it in the",
+      xray_hit: "(free)"
+    },
+    {
+      cmd: "tldr",
+      edition: "work",
+      section: "Summarizing and reading",
+      level: 1,
+      redact: false,
+      does: "Summarizes long text to the length you choose.",
+      prompt: "/tldr Give me a TL;DR (too long; didn't read) of the text below: [number] bullets with the main points, then one line on what I should do, if anything. Use only what the text says.\n\nText:\n[paste text]",
+      example: "/tldr Give me a TL;DR (too long; didn't read) of the text below: 3 bullets with the main points, then one line on what I should do, if anything. Use only what the text says.\n\nText:\nStarting January 1, all travel requests must be submitted 21 days before departure instead of 14. Requests must include a cost estimate from the travel office. Exceptions require director approval in writing. Reimbursement claims are due within 5 business days of return.",
+      asks_ai: "Asks the AI to shrink long text into a few bullets plus an action line. You get the short version.",
+      give: ["The full text", "How short you want it", "Your role, so the action line fits you"],
+      guardrail: "Use only what the text says.",
+      slots: [
+        { token: "[number]", label: "Bullet count", fill: "3" },
+        { token: "[paste text]", label: "Sample travel policy", fill: "Starting January 1, all travel requests must be submitted 21 days before departure instead of 14. Requests must include a cost estimate from the travel office. Exceptions require director approval in writing. Reimbursement claims are due within 5 business days of return." }
+      ],
+      check: "Summaries can drop details; check the original for dates and numbers.",
+      scores: { gemini: 5, chatgpt: 5, claude: 5 },
+      test_note: "",
+      excerpt: "",
+      xray_hit: ""
+    },
+    {
+      cmd: "eli5",
+      edition: "everyday",
+      section: "Explain it to me",
+      level: 1,
+      redact: false,
+      does: "Explains a topic in very simple words, then a bit deeper.",
+      prompt: "/eli5 Explain like I'm 5 (in very simple words, with an everyday example): [topic]. Keep it to a short paragraph. Then add a second short paragraph that goes a bit deeper for an adult beginner.",
+      example: "/eli5 Explain like I'm 5 (in very simple words, with an everyday example): how inflation works. Keep it to a short paragraph. Then add a second short paragraph that goes a bit deeper for an adult beginner.",
+      asks_ai: "You ask the AI for a very simple explanation, then a slightly fuller one. You get two short paragraphs.",
+      give: ["The topic", "What part confuses you, if anything"],
+      guardrail: "Keep it to a short paragraph. Then add a second short paragraph that goes a bit deeper for an adult beginner.",
+      slots: [
+        { token: "[topic]", label: "Topic", fill: "how inflation works" }
+      ],
+      check: "",
+      scores: { gemini: 5, chatgpt: 5, claude: 5 },
+      test_note: "",
+      excerpt: "",
+      xray_hit: ""
+    }
+  ];
+
+  const TOPICS = [
+    { ed: "Everyday", name: "Write it for me", count: 10, cmds: "letter reply thankyou complaint condolence invite shorter proofread warmer formal" },
+    { ed: "Everyday", name: "Explain it to me", count: 10, cmds: "eli5 explain define jargon readthis summarize compare prosandcons translate quizme" },
+    { ed: "Everyday", name: "Kitchen and home", count: 10, cmds: "recipe fridge mealplan grocerylist substitute scale fixit cleaning plantcare declutter" },
+    { ed: "Everyday", name: "Trips and outings", count: 10, cmds: "trip daytrip packing rainyday phrasebook etiquette jetlag travelbudget roadtrip museum" },
+    { ed: "Everyday", name: "Health, with your doctor", count: 10, cmds: "doctorqs visitprep labterms medlist symptomlog walkplan sleep insurance caregiver calm" },
+    { ed: "Everyday", name: "Tech help", count: 10, cmds: "techhelp stepbystep screenshot scamcheck passwords wifi backup newgadget whichbuy settings" },
+    { ed: "Everyday", name: "Money and paperwork", count: 10, cmds: "explainbill budget formhelp cancelletter dispute checklist organize questionstoask negotiate plainterms" },
+    { ed: "Work", name: "Email", count: 10, cmds: "email reply tighten bluf followup pushback tone escalate intro inbox" },
+    { ed: "Work", name: "Meetings", count: 10, cmds: "agenda prep minutes actions recap meetingquestions standup icebreaker facilitate needmeeting" },
+    { ed: "Work", name: "Summarizing and reading", count: 10, cmds: "tldr keypoints whatchanged explainto glossary critique faq quotes readinglist briefing" },
+    { ed: "Work", name: "Analysis and decisions", count: 10, cmds: "prosandcons decisionlog swot rootcause premortem options weigh devilsadvocate assumptions tradeoffs" },
+    { ed: "Work", name: "Spreadsheets and data", count: 10, cmds: "formula fixformula pivot cleandata chart insights regex macro datacheck explaindata" },
+    { ed: "Work", name: "Decks and documents", count: 9, cmds: "outline slides rewriteforaudience headline speakernotes sop proposal bio plainlanguage" },
+    { ed: "Work", name: "Planning and focus", count: 10, cmds: "prioritize weekplan okr raci breakdown timeline eod delegate unstuck retro" }
+  ];
+
+  const LIVE_MAP = {};
+  PROMPTS.forEach(function (p) { LIVE_MAP[p.cmd] = p; });
+
+  const mqReduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+  function isReduced() { return mqReduced.matches; }
+
+  const state = {
+    view: "deck",
+    edition: "all",
+    search: "",
+    openCmd: "fridge",
+    deepCmd: "visitprep",
+    level: 1,
+    stripPrefix: true,
+    snapped: {},
+    copiedOnce: false,
+    recent: [],
+    heroBeat: 1,
+    osTab: "apple"
+  };
+
+  try {
+    const savedRecent = JSON.parse(localStorage.getItem("sg_recent") || "[]");
+    if (Array.isArray(savedRecent)) state.recent = savedRecent.slice(0, 3);
+  } catch (e) {}
+
+  function esc(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  /* Navigation */
+  function switchView(viewName, scrollToSetup) {
+    state.view = viewName;
+    document.querySelectorAll(".view").forEach(function (el) {
+      el.classList.toggle("is-active", el.id === "view-" + viewName);
+    });
+    document.querySelectorAll(".nav-btn").forEach(function (btn) {
+      btn.classList.toggle("is-current", btn.getAttribute("data-nav") === viewName);
+    });
+    if (viewName === "deep") {
+      renderDeep();
+      if (scrollToSetup) {
+        const setupEl = document.getElementById("setupSection");
+        if (setupEl) setupEl.scrollIntoView({ behavior: isReduced() ? "auto" : "smooth" });
+      } else {
+        window.scrollTo(0, 0);
+      }
+    } else {
+      window.scrollTo(0, 0);
+    }
+  }
+
+  document.querySelectorAll(".nav-btn").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      switchView(btn.getAttribute("data-nav"), false);
+    });
+  });
+
+  document.getElementById("brandHomeBtn").addEventListener("click", function () {
+    switchView("deck", false);
+  });
+  document.getElementById("topLevelBtn").addEventListener("click", function () {
+    switchView("levels", false);
+  });
+  document.getElementById("topSetupBtn").addEventListener("click", function () {
+    switchView("deep", true);
+  });
+  document.getElementById("backToDeckBtn").addEventListener("click", function () {
+    switchView("deck", false);
+  });
+
+  /* Hero Press Space Teaching Loop */
+  let heroTimer = null;
+  function setHeroBeat(beat, pulseKey) {
+    state.heroBeat = beat;
+    const stage = document.getElementById("theaterStage");
+    if (pulseKey && !isReduced()) {
+      stage.classList.add("is-pressing");
+      setTimeout(function () { stage.classList.remove("is-pressing"); }, 150);
+    }
+    document.querySelectorAll(".unfold-beat").forEach(function (el) {
+      const b = Number(el.getAttribute("data-beat"));
+      el.classList.toggle("is-lit", isReduced() ? true : b <= beat);
+      el.classList.toggle("is-focused", b === beat);
+    });
+    document.querySelectorAll("[data-step-btn]").forEach(function (btn) {
+      btn.classList.toggle("is-current", Number(btn.getAttribute("data-step-btn")) === beat);
+    });
+  }
+
+  function startHeroLoop() {
+    clearInterval(heroTimer);
+    if (isReduced()) {
+      setHeroBeat(4, false);
+      return;
+    }
+    heroTimer = setInterval(function () {
+      if (state.view !== "deck") return;
+      const next = state.heroBeat >= 4 ? 1 : state.heroBeat + 1;
+      setHeroBeat(next, next === 1);
+    }, 1800);
+  }
+
+  document.getElementById("pressSpaceDemoBtn").addEventListener("click", function () {
+    clearInterval(heroTimer);
+    const next = state.heroBeat >= 4 ? 1 : state.heroBeat + 1;
+    setHeroBeat(next, true);
+  });
+
+  document.querySelectorAll("[data-step-btn]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      clearInterval(heroTimer);
+      setHeroBeat(Number(btn.getAttribute("data-step-btn")), true);
+    });
+  });
+
+  /* Recent Keys */
+  function renderRecent() {
+    const bar = document.getElementById("recentBar");
+    const box = document.getElementById("recentChips");
+    if (!state.recent.length) {
+      bar.classList.remove("has-items");
+      return;
+    }
+    bar.classList.add("has-items");
+    box.innerHTML = state.recent.map(function (cmd) {
+      return '<button type="button" class="recent-chip" data-recent-cmd="' + esc(cmd) + '">/' + esc(cmd) + '</button>';
+    }).join("");
+    box.querySelectorAll("[data-recent-cmd]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        const c = b.getAttribute("data-recent-cmd");
+        state.openCmd = c;
+        state.edition = "all";
+        state.search = "";
+        document.getElementById("searchInput").value = "";
+        updateEditionTabs();
+        renderDeck();
+        const card = document.getElementById("card-" + c);
+        if (card) card.scrollIntoView({ behavior: isReduced() ? "auto" : "smooth", block: "nearest" });
+      });
+    });
+  }
+
+  /* Format Prompt HTML & Plain Copy Text */
+  function getPromptData(p) {
+    const snappedMap = state.snapped[p.cmd] || {};
+    let raw = p.prompt;
+    const prefix = "/" + p.cmd + " ";
+    let body = raw.indexOf(prefix) === 0 ? raw.slice(prefix.length) : raw;
+
+    let plainBody = body;
+    p.slots.forEach(function (s, idx) {
+      const val = snappedMap[idx] ? s.fill : s.token;
+      if (typeof s.occ === "number") {
+        let count = 0;
+        plainBody = plainBody.replace(/\[date\]/g, function (m) {
+          const hit = count === s.occ;
+          count++;
+          return hit ? val : m;
+        });
+      } else {
+        plainBody = plainBody.split(s.token).join(val);
+      }
+    });
+
+    const copyText = (state.stripPrefix ? "" : prefix) + plainBody;
+
+    /* Build highlighted HTML safely */
+    let htmlBody = esc(body);
+    p.slots.forEach(function (s, idx) {
+      const tokEsc = esc(s.token);
+      const isFilled = Boolean(snappedMap[idx]);
+      const displayVal = esc(isFilled ? s.fill : s.token);
+      const spanHtml = '<span class="p-slot' + (isFilled ? ' just-snapped' : '') + '" data-slot-target="' + esc(p.cmd) + '-' + idx + '">' + displayVal + '</span>';
+      if (typeof s.occ === "number") {
+        let count = 0;
+        htmlBody = htmlBody.replace(/\[date\]/g, function (m) {
+          const hit = count === s.occ;
+          count++;
+          return hit ? spanHtml : m;
+        });
+      } else {
+        htmlBody = htmlBody.split(tokEsc).join(spanHtml);
+      }
+    });
+
+    if (p.guardrail) {
+      const gEsc = esc(p.guardrail);
+      htmlBody = htmlBody.split(gEsc).join('<span class="p-guard">' + gEsc + '</span>');
+    }
+
+    const prefixHtml = '<span class="p-prefix' + (state.stripPrefix ? '' : ' is-kept') + '">/' + esc(p.cmd) + '</span> ';
+    return { copyText: copyText, html: prefixHtml + htmlBody };
+  }
+
+  /* Flying Chip Animation */
+  function animateChipFlight(sourceEl, targetSelector) {
+    if (isReduced() || !sourceEl) return;
+    const targetEl = document.querySelector(targetSelector);
+    if (!targetEl) return;
+    const sRect = sourceEl.getBoundingClientRect();
+    const tRect = targetEl.getBoundingClientRect();
+    if (!sRect.width || !tRect.width) return;
+
+    const flyer = document.createElement("div");
+    flyer.className = "flying-chip";
+    flyer.textContent = sourceEl.textContent.slice(0, 26);
+    flyer.style.left = sRect.left + "px";
+    flyer.style.top = sRect.top + "px";
+    document.body.appendChild(flyer);
+
+    const dx = tRect.left - sRect.left;
+    const dy = tRect.top - sRect.top;
+    requestAnimationFrame(function () {
+      flyer.style.transform = "translate(" + dx + "px, " + dy + "px) scale(0.92)";
+      flyer.style.opacity = "0.25";
+    });
+    setTimeout(function () {
+      if (flyer.parentNode) flyer.parentNode.removeChild(flyer);
+    }, 300);
+  }
+
+  /* Render Deck */
+  function renderDeck() {
+    const container = document.getElementById("deckList");
+    const q = state.search.trim().toLowerCase();
+
+    let list = PROMPTS.filter(function (p) {
+      if (state.edition === "everyday" && p.edition !== "everyday") return false;
+      if (state.edition === "work" && p.edition !== "work") return false;
+      if (q) {
+        const hay = (p.cmd + " " + p.section + " " + p.does + " " + p.prompt).toLowerCase();
+        return hay.indexOf(q) !== -1;
+      }
+      return true;
+    });
+
+    if (state.level === 2) {
+      list = list.slice().sort(function (a, b) { return b.level - a.level; });
+    }
+
+    if (!list.length) {
+      container.innerHTML = '<div class="deep-card"><p style="margin:0;font-size:18px;">No featured card matched "' + esc(state.search) + '". Check the 14 Topics shelf below for all 139 slash labels.</p></div>';
+      return;
+    }
+
+    container.innerHTML = list.map(function (p) {
+      const isOpen = state.openCmd === p.cmd;
+      const snappedMap = state.snapped[p.cmd] || {};
+      const allSnapped = p.slots.every(function (_, idx) { return Boolean(snappedMap[idx]); });
+      const formatted = getPromptData(p);
+
+      const chipsHtml = p.slots.map(function (s, idx) {
+        const on = Boolean(snappedMap[idx]);
+        const shortFill = s.fill.length > 34 ? s.fill.slice(0, 34) + "..." : s.fill;
+        return '<button type="button" class="slot-chip' + (on ? ' is-snapped' : '') + '" data-chip-cmd="' + esc(p.cmd) + '" data-chip-idx="' + idx + '">' +
+          (on ? "Filled: " : "+ ") + esc(s.label) + ' (' + esc(shortFill) + ')</button>';
+      }).join("");
+
+      const privacyHtml = p.redact
+        ? '<div class="privacy-strip"><strong>Privacy tip:</strong> Leave sensitive names, addresses, or IDs as a [blank] and fill them after pasting.</div>'
+        : '';
+
+      return '<article class="key-card' + (isOpen ? ' is-open' : '') + '" id="card-' + esc(p.cmd) + '">' +
+        '<button type="button" class="key-header-btn" data-toggle-cmd="' + esc(p.cmd) + '" aria-expanded="' + (isOpen ? 'true' : 'false') + '">' +
+          '<div class="key-meta-row">' +
+            '<span class="cmd-cap">/' + esc(p.cmd) + '</span>' +
+            '<span class="topic-tag">' + esc(p.edition === "everyday" ? "Everyday" : "Work") + ' · ' + esc(p.section) + '</span>' +
+            '<span class="lvl-tag">Lvl ' + p.level + '</span>' +
+          '</div>' +
+          '<div class="key-does-row">' +
+            '<p class="key-does">' + esc(p.does) + '</p>' +
+            '<span class="unfold-pill">' + (isOpen ? 'Open' : 'Unfold') + '</span>' +
+          '</div>' +
+        '</button>' +
+        '<div class="key-body">' +
+          '<div class="teach-note-row">' +
+            '<span class="label-truth">Label only: these words do the work</span>' +
+            '<button type="button" class="prefix-toggle" data-prefix-btn="' + esc(p.cmd) + '">' +
+              (state.stripPrefix ? 'Strip /' + esc(p.cmd) + ' on copy: ON' : 'Keep /' + esc(p.cmd) + ' on copy') +
+            '</button>' +
+          '</div>' +
+          '<div class="slot-tray">' +
+            '<div class="slot-tray-head">' +
+              '<span class="slot-tray-title">Try real example details:</span>' +
+              '<button type="button" class="snap-all-btn" data-snap-all="' + esc(p.cmd) + '">' +
+                (allSnapped ? 'Reset to [Blanks]' : 'Snap Example Slots') +
+              '</button>' +
+            '</div>' +
+            '<div class="chip-list">' + chipsHtml + '</div>' +
+          '</div>' +
+          '<div class="prompt-box" id="pbox-' + esc(p.cmd) + '">' + formatted.html + '</div>' +
+          privacyHtml +
+          '<button type="button" class="spacebar-btn" data-copy-cmd="' + esc(p.cmd) + '">' +
+            '<span>Copy Prompt</span>' +
+          '</button>' +
+          '<div class="check-gate" id="gate-' + esc(p.cmd) + '" aria-live="polite">' +
+            '<div class="check-gate-head">' +
+              '<span>COPIED TO CLIPBOARD · HUMAN CHECK</span>' +
+              '<span>Gemini ' + p.scores.gemini + '/5 · ChatGPT ' + p.scores.chatgpt + '/5 · Claude ' + p.scores.claude + '/5</span>' +
+            '</div>' +
+            '<p class="check-gate-text">' + esc(p.check || "Core method check: read the answer and verify key facts before relying on it.") + '</p>' +
+          '</div>' +
+          '<button type="button" class="deep-jump-btn" data-deep-cmd="' + esc(p.cmd) + '">' +
+            '<span>Deeper Dive: Proof &amp; Guardrail X-Ray</span>' +
+            '<span aria-hidden="true" style="white-space:nowrap;flex:none">-&gt;</span>' +
+          '</button>' +
+          '<div class="inline-receipt' + (state.copiedOnce ? ' is-shown' : '') + '" id="receipt-' + esc(p.cmd) + '">' +
+            '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">' +
+              '<div>' +
+                '<strong style="font-size:18px;display:block;">Want one tested /slash a week?</strong>' +
+                '<span style="font-size:18px;color:var(--ink-slate);">Free Tuesday key-slip. No spam.</span>' +
+              '</div>' +
+              '<button type="button" class="mini-key" data-open-nl="1" style="color:var(--slash-red-ink);">Open Weekly /</button>' +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+      '</article>';
+    }).join("");
+
+    /* Attach Card Events */
+    container.querySelectorAll("[data-toggle-cmd]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        const cmd = btn.getAttribute("data-toggle-cmd");
+        state.openCmd = state.openCmd === cmd ? "" : cmd;
+        renderDeck();
+      });
+    });
+
+    container.querySelectorAll("[data-prefix-btn]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        state.stripPrefix = !state.stripPrefix;
+        renderDeck();
+      });
+    });
+
+    container.querySelectorAll("[data-snap-all]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        const cmd = btn.getAttribute("data-snap-all");
+        const p = LIVE_MAP[cmd];
+        const cur = state.snapped[cmd] || {};
+        const allOn = p.slots.every(function (_, idx) { return Boolean(cur[idx]); });
+        const next = {};
+        if (!allOn) {
+          p.slots.forEach(function (_, idx) { next[idx] = true; });
+          animateChipFlight(btn, '[data-slot-target="' + cmd + '-0"]');
+        }
+        state.snapped[cmd] = next;
+        renderDeck();
+      });
+    });
+
+    container.querySelectorAll("[data-chip-cmd]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        const cmd = btn.getAttribute("data-chip-cmd");
+        const idx = Number(btn.getAttribute("data-chip-idx"));
+        if (!state.snapped[cmd]) state.snapped[cmd] = {};
+        const turningOn = !state.snapped[cmd][idx];
+        state.snapped[cmd][idx] = turningOn;
+        if (turningOn) {
+          animateChipFlight(btn, '[data-slot-target="' + cmd + '-' + idx + '"]');
+        }
+        renderDeck();
+      });
+    });
+
+    container.querySelectorAll("[data-copy-cmd]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        const cmd = btn.getAttribute("data-copy-cmd");
+        const p = LIVE_MAP[cmd];
+        const formatted = getPromptData(p);
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(formatted.copyText).catch(function () {});
+          }
+        } catch (e) {}
+
+        state.copiedOnce = true;
+        state.recent = [cmd].concat(state.recent.filter(function (c) { return c !== cmd; })).slice(0, 3);
+        try {
+          localStorage.setItem("sg_recent", JSON.stringify(state.recent));
+        } catch (e) {}
+        renderRecent();
+
+        const gate = document.getElementById("gate-" + cmd);
+        if (gate) gate.classList.add("is-visible");
+        const rec = document.getElementById("receipt-" + cmd);
+        if (rec) rec.classList.add("is-shown");
+        btn.innerHTML = "<span>Copied! Tap to Copy Again</span>";
+      });
+    });
+
+    container.querySelectorAll("[data-deep-cmd]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        state.deepCmd = btn.getAttribute("data-deep-cmd");
+        switchView("deep", false);
+      });
+    });
+
+    container.querySelectorAll("[data-open-nl]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        switchView("newsletter", false);
+      });
+    });
+  }
+
+  /* Filter & Search Events */
+  function updateEditionTabs() {
+    document.querySelectorAll("[data-edition]").forEach(function (t) {
+      t.classList.toggle("is-active", t.getAttribute("data-edition") === state.edition);
+    });
+  }
+
+  document.querySelectorAll("[data-edition]").forEach(function (tab) {
+    tab.addEventListener("click", function () {
+      const ed = tab.getAttribute("data-edition");
+      if (ed === "topics") {
+        const shelf = document.getElementById("topicsShelf");
+        if (shelf) shelf.scrollIntoView({ behavior: isReduced() ? "auto" : "smooth" });
+        return;
+      }
+      state.edition = ed;
+      updateEditionTabs();
+      renderDeck();
+    });
+  });
+
+  const searchInput = document.getElementById("searchInput");
+  const clearSearchBtn = document.getElementById("clearSearchBtn");
+  searchInput.addEventListener("input", function () {
+    state.search = searchInput.value;
+    clearSearchBtn.classList.toggle("is-shown", Boolean(state.search));
+    renderDeck();
+  });
+  clearSearchBtn.addEventListener("click", function () {
+    state.search = "";
+    searchInput.value = "";
+    clearSearchBtn.classList.remove("is-shown");
+    renderDeck();
+  });
+
+  /* Render All 14 Topics Cloud */
+  function renderTopicsShelf() {
+    const box = document.getElementById("topicsContainer");
+    box.innerHTML = TOPICS.map(function (t) {
+      const pills = t.cmds.split(" ").map(function (c) {
+        const isLive = Boolean(LIVE_MAP[c]);
+        return '<button type="button" class="cloud-pill' + (isLive ? ' is-live' : '') + '" data-cloud-cmd="' + esc(c) + '" data-cloud-topic="' + esc(t.ed + " / " + t.name) + '" data-cloud-ed="' + esc(t.ed.toLowerCase()) + '">/' + esc(c) + '</button>';
+      }).join("");
+      return '<div class="topic-group">' +
+        '<h3 class="topic-group-title"><span>' + esc(t.ed) + ' / ' + esc(t.name) + '</span><span>' + t.count + '</span></h3>' +
+        '<div class="slash-cloud">' + pills + '</div>' +
+      '</div>';
+    }).join("");
+
+    box.querySelectorAll("[data-cloud-cmd]").forEach(function (pill) {
+      pill.addEventListener("click", function () {
+        const c = pill.getAttribute("data-cloud-cmd");
+        const topic = pill.getAttribute("data-cloud-topic");
+        const ed = pill.getAttribute("data-cloud-ed");
+        const notice = document.getElementById("shelfNotice");
+
+        if (LIVE_MAP[c]) {
+          notice.classList.remove("is-shown");
+          state.edition = "all";
+          state.search = "";
+          searchInput.value = "";
+          state.openCmd = c;
+          updateEditionTabs();
+          renderDeck();
+          const card = document.getElementById("card-" + c);
+          if (card) card.scrollIntoView({ behavior: isReduced() ? "auto" : "smooth" });
+        } else {
+          const sampleCmd = ed === "work" ? "followup" : "fridge";
+          notice.innerHTML = '<strong>/' + esc(c) + '</strong> lives in <strong>' + esc(topic) + '</strong> (tested 4+ out of 5 across Gemini, ChatGPT, and Claude in the 139-prompt library). Tap a red label like <button type="button" class="recent-chip" id="jumpLiveSampleBtn">/' + sampleCmd + '</button> to try a full interactive card.';
+          notice.classList.add("is-shown");
+          notice.scrollIntoView({ behavior: isReduced() ? "auto" : "smooth", block: "nearest" });
+          const jumpBtn = document.getElementById("jumpLiveSampleBtn");
+          if (jumpBtn) {
+            jumpBtn.addEventListener("click", function () {
+              state.openCmd = sampleCmd;
+              state.edition = "all";
+              updateEditionTabs();
+              renderDeck();
+              const card = document.getElementById("card-" + sampleCmd);
+              if (card) card.scrollIntoView({ behavior: isReduced() ? "auto" : "smooth" });
+            });
+          }
+        }
+      });
+    });
+  }
+
+  /* View 2: Deeper Dive & Guardrail X-Ray */
+  function highlightExcerpt(text) {
+    if (!text) return "";
+    let safe = esc(text);
+    safe = safe.replace(/\[([^\]]+)\]/g, '<span class="ex-token">[$1]</span>');
+    return safe;
+  }
+
+  function renderDeep() {
+    const switcher = document.getElementById("deepSwitcher");
+    switcher.innerHTML = PROMPTS.map(function (p) {
+      return '<button type="button" class="switch-key' + (p.cmd === state.deepCmd ? ' is-selected' : '') + '" data-pick-deep="' + esc(p.cmd) + '">/' + esc(p.cmd) + '</button>';
+    }).join("");
+
+    switcher.querySelectorAll("[data-pick-deep]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        state.deepCmd = b.getAttribute("data-pick-deep");
+        renderDeep();
+      });
+    });
+
+    const p = LIVE_MAP[state.deepCmd] || PROMPTS[1];
+    const giveHtml = p.give.map(function (item, idx) {
+      return '<li class="give-item"><span class="give-num">' + (idx + 1) + '</span><span>' + esc(item) + '</span></li>';
+    }).join("");
+
+    const excerptSection = p.excerpt
+      ? '<div class="excerpt-box">' + highlightExcerpt(p.excerpt) + '</div>'
+      : '<div class="excerpt-box">Tested in Gemini (' + p.scores.gemini + '/5), ChatGPT (' + p.scores.chatgpt + '/5), and Claude (' + p.scores.claude + '/5). Switch to /visitprep, /letter, /fridge, /followup, /wifi, or /rootcause above to inspect a full recorded Claude output excerpt.</div>';
+
+    const deepBox = document.getElementById("deepContent");
+    deepBox.innerHTML =
+      '<div class="deep-card">' +
+        '<div class="key-meta-row">' +
+          '<span class="cmd-cap">/' + esc(p.cmd) + '</span>' +
+          '<span class="topic-tag">' + esc(p.edition === "everyday" ? "Everyday" : "Work") + ' · ' + esc(p.section) + '</span>' +
+          '<span class="lvl-tag">Level ' + p.level + '</span>' +
+        '</div>' +
+        '<h2 class="sec-heading" style="margin-top:6px;">' + esc(p.does) + '</h2>' +
+        '<p style="margin:0 0 12px;font-size:18px;color:var(--ink-slate);">' + esc(p.asks_ai) + '</p>' +
+        '<h3 style="font-size:18px;font-weight:800;margin:0 0 8px;">What to give it:</h3>' +
+        '<ul class="give-list">' + giveHtml + '</ul>' +
+      '</div>' +
+
+      '<div class="deep-card">' +
+        '<h2 class="sec-heading">Guardrail X-Ray: Why It Stays Honest</h2>' +
+        '<div class="xray-stage" id="xrayStage">' +
+          '<div class="xray-source">' +
+            '<span class="xray-label">PROMPT GUARDRAIL CLAUSE</span>' +
+            '<div style="font-size:18px;font-weight:700;">"' + esc(p.guardrail) + '"</div>' +
+          '</div>' +
+          '<div class="xray-bridge">' +
+            '<svg class="xray-svg" viewBox="0 0 300 44" preserveAspectRatio="none" aria-hidden="true">' +
+              '<path class="xray-beam-path" d="M 150 0 C 150 18, 150 26, 150 44"></path>' +
+            '</svg>' +
+            '<button type="button" class="xray-pulse-btn" id="pulseXrayBtn">Trace Guardrail X-Ray</button>' +
+          '</div>' +
+          '<div id="xrayStatus" style="display:none;margin-bottom:10px;padding:10px;border-radius:10px;background:var(--guard-bg);border:1.5px solid var(--guard-border);color:var(--guard-ink);font-size:18px;font-weight:700;" aria-live="polite"></div>' +
+          '<div class="proof-slate">' +
+            '<div class="scores-bar">' +
+              '<div class="score-pill">Gemini<span class="score-val">' + p.scores.gemini + '/5</span></div>' +
+              '<div class="score-pill">ChatGPT<span class="score-val">' + p.scores.chatgpt + '/5</span></div>' +
+              '<div class="score-pill">Claude<span class="score-val">' + p.scores.claude + '/5</span></div>' +
+            '</div>' +
+            (p.test_note ? '<p class="test-note-box"><strong>Test note:</strong> ' + esc(p.test_note) + '</p>' : '') +
+            '<div style="font-family:var(--font-mono);font-size:18px;font-weight:700;color:var(--proof-score);margin-bottom:6px;">REAL CLAUDE TEST EXCERPT</div>' +
+            excerptSection +
+          '</div>' +
+        '</div>' +
+      '</div>' +
+
+      '<div class="deep-card">' +
+        '<h2 class="sec-heading">Real Filled Example &amp; Check</h2>' +
+        '<div class="prompt-box">' + esc(p.example) + '</div>' +
+        '<div class="check-gate is-visible" style="margin-bottom:12px;">' +
+          '<div class="check-gate-head"><span>WHAT TO CHECK</span></div>' +
+          '<p class="check-gate-text">' + esc(p.check || "Core method check: read the answer and verify key facts before relying on it.") + '</p>' +
+        '</div>' +
+        '<button type="button" class="spacebar-btn" id="deepCopyBtn"><span>Copy /' + esc(p.cmd) + ' Prompt</span></button>' +
+      '</div>';
+
+    const pulseBtn = document.getElementById("pulseXrayBtn");
+    if (pulseBtn) {
+      pulseBtn.addEventListener("click", function () {
+        const st = document.getElementById("xrayStage");
+        const statusEl = document.getElementById("xrayStatus");
+        if (statusEl) {
+          const showing = statusEl.style.display === "block";
+          statusEl.style.display = showing ? "none" : "block";
+          statusEl.textContent = "X-Ray trace active: the guardrail clause above directly enforces the highlighted [brackets] and structure in the recorded test output below.";
+        }
+        if (!st || isReduced()) return;
+        st.classList.remove("is-pulsing");
+        void st.offsetWidth;
+        st.classList.add("is-pulsing");
+      });
+    }
+
+    const deepCopyBtn = document.getElementById("deepCopyBtn");
+    if (deepCopyBtn) {
+      deepCopyBtn.addEventListener("click", function () {
+        const formatted = getPromptData(p);
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(formatted.copyText).catch(function () {});
+          }
+        } catch (e) {}
+        deepCopyBtn.innerHTML = "<span>Copied Clean Prompt!</span>";
+      });
+    }
+  }
+
+  /* Ghost Typer OS Shortcut Simulator */
+  let ghostTimer = null;
+  const ghostSeq = ["/", "t", "l", "d", "r", "SPACE"];
+  let ghostIdx = 0;
+
+  let ghostStaticAlt = false;
+  function renderGhostStatic(toggleStep) {
+    const scr = document.getElementById("ghostScreen");
+    if (toggleStep) ghostStaticAlt = !ghostStaticAlt;
+    if (ghostStaticAlt) {
+      scr.innerHTML = '<div style="font-size:18px;font-weight:700;color:var(--ink-slate);margin-bottom:4px;">Step 1: Type your saved shortcut:</div>' +
+        '<div style="font-family:var(--font-mono);font-size:20px;font-weight:700;">/tldr + SPACE</div>';
+    } else {
+      scr.innerHTML = '<div style="font-size:18px;font-weight:700;color:var(--ink-slate);margin-bottom:4px;">Typed /tldr + Space -> Expanded automatically:</div>' +
+        '<div class="ghost-expanded">Give me a TL;DR (too long; didn\'t read) of the text below: [number] bullets with the main points...</div>';
+    }
+    document.querySelectorAll(".g-key").forEach(function (k) { k.classList.remove("is-hit"); });
+  }
+
+  function startGhostLoop() {
+    clearInterval(ghostTimer);
+    if (isReduced()) {
+      renderGhostStatic();
+      return;
+    }
+    ghostIdx = 0;
+    const scr = document.getElementById("ghostScreen");
+    scr.textContent = "";
+
+    ghostTimer = setInterval(function () {
+      if (state.view !== "deep") return;
+      document.querySelectorAll(".g-key").forEach(function (k) { k.classList.remove("is-hit"); });
+
+      if (ghostIdx < ghostSeq.length) {
+        const key = ghostSeq[ghostIdx];
+        const keyEl = document.querySelector('[data-gk="' + key + '"]');
+        if (keyEl) keyEl.classList.add("is-hit");
+
+        if (key === "SPACE") {
+          renderGhostStatic();
+        } else {
+          scr.innerHTML = '<span style="font-family:var(--font-mono);font-size:20px;font-weight:700;">' + esc(ghostSeq.slice(0, ghostIdx + 1).join("")) + '|</span>';
+        }
+        ghostIdx++;
+      } else if (ghostIdx < ghostSeq.length + 3) {
+        ghostIdx++;
+      } else {
+        ghostIdx = 0;
+        scr.textContent = "";
+      }
+    }, 460);
+  }
+
+  document.getElementById("replayGhostBtn").addEventListener("click", function () {
+    if (isReduced()) {
+      renderGhostStatic(true);
+      return;
+    }
+    startGhostLoop();
+  });
+
+  function renderOsSteps() {
+    const box = document.getElementById("osStepsBox");
+    if (state.osTab === "apple") {
+      box.innerHTML = "<strong>iPhone &amp; Mac Text Replacement:</strong><br>1. Open Settings -&gt; General -&gt; Keyboard -&gt; Text Replacement.<br>2. Tap <strong>+</strong>. Paste the prompt into <strong>Phrase</strong>.<br>3. Put <strong>/tldr</strong> in <strong>Shortcut</strong>. Type /tldr + Space in any app.<br>On Mac: System Settings -&gt; Keyboard -&gt; Text Replacements.";
+    } else if (state.osTab === "android") {
+      box.innerHTML = "<strong>Android Personal Dictionary (Gboard):</strong><br>1. Open your keyboard settings and find Personal Dictionary (menu names vary by phone, so check your device).<br>2. Tap <strong>+</strong>, paste the prompt, and set <strong>/tldr</strong> as the shortcut.<br>3. Tap the suggestion strip whenever you type /tldr.";
+    } else {
+      box.innerHTML = "<strong>139 AI Prompts vs. 54 Built-in App Commands:</strong><br>Slash Guide also lists 54 built-in <strong>/commands</strong> from apps like Slack, Notion, Discord, and Microsoft Teams. Those are wired into each app. Slash Guide's 139 <strong>/labels</strong> are plain-text prompt shortcuts you control.";
+    }
+  }
+
+  document.querySelectorAll("[data-os]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      state.osTab = btn.getAttribute("data-os");
+      document.querySelectorAll("[data-os]").forEach(function (b) {
+        b.classList.toggle("is-active", b === btn);
+      });
+      renderOsSteps();
+    });
+  });
+
+  /* View 3: Levels & Ladder Animation */
+  const levelNames = { 1: "Lvl 1", 2: "Lvl 2", 3: "Lvl 3" };
+  document.querySelectorAll("[data-pick-level]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      state.level = Number(btn.getAttribute("data-pick-level"));
+      document.getElementById("topLevelText").textContent = levelNames[state.level];
+      document.querySelectorAll("[data-pick-level]").forEach(function (b) {
+        b.classList.toggle("is-picked", b === btn);
+      });
+      renderDeck();
+    });
+  });
+
+  document.getElementById("applyLevelDeckBtn").addEventListener("click", function () {
+    if (state.level >= 2) {
+      state.openCmd = "visitprep";
+    } else {
+      state.openCmd = "fridge";
+    }
+    renderDeck();
+    switchView("deck", false);
+  });
+
+  let ladderTimer = null;
+  let ladderIdx = 0;
+  function startLadderLoop() {
+    clearInterval(ladderTimer);
+    const rungs = document.querySelectorAll(".ladder-rung");
+    if (isReduced()) {
+      rungs.forEach(function (r) { r.classList.add("is-flowing"); });
+      return;
+    }
+    ladderTimer = setInterval(function () {
+      if (state.view !== "levels") return;
+      ladderIdx = (ladderIdx + 1) % 4;
+      rungs.forEach(function (r, idx) {
+        r.classList.toggle("is-flowing", idx === ladderIdx);
+      });
+    }, 1100);
+  }
+
+  /* View 4: Newsletter Form */
+  document.getElementById("newsletterForm").addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    const emailEl = document.getElementById("nlEmail");
+    const techBrief = document.getElementById("nlTechBrief").checked;
+    let addr = emailEl.value.trim();
+    if (!addr) {
+      addr = "reader@example.com";
+      emailEl.value = addr;
+    }
+    const confirmBox = document.getElementById("nlConfirm");
+    confirmBox.textContent = "Stamped for " + addr + ". Watch your inbox Tuesday for One Slash a Week" +
+      (techBrief ? " (plus The Tech Brief)." : " (Slash Guide list only).");
+    confirmBox.classList.add("is-stamped");
+  });
+
+  /* Spacebar Keyboard Shortcut */
+  document.addEventListener("keydown", function (ev) {
+    if (ev.code === "Space" && ev.target === document.body && state.view === "deck") {
+      ev.preventDefault();
+      document.getElementById("pressSpaceDemoBtn").click();
+    }
+  });
+
+  /* Reduced Motion Dynamic Listener */
+  function handleMotionChange() {
+    startHeroLoop();
+    startGhostLoop();
+    startLadderLoop();
+  }
+  if (mqReduced.addEventListener) {
+    mqReduced.addEventListener("change", handleMotionChange);
+  }
+
+  /* Initialize */
+  renderRecent();
+  renderDeck();
+  renderTopicsShelf();
+  renderOsSteps();
+  handleMotionChange();
+})();
+</script>
+</body>
+</html>
