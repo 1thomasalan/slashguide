@@ -14,72 +14,56 @@
 <meta property="og:url" content="https://slashguide.com/busy/">
 <meta property="og:image" content="https://slashguide.com/assets/cover-everyday.png">
 <meta name="twitter:card" content="summary">
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#111112" media="(prefers-color-scheme: dark)">
-<script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("sg-theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch(e){}</script>
+<meta name="twitter:title" content="/busy in Microsoft Teams: Sets your status to Busy | Slash Guide">
+<meta name="twitter:description" content="How to use /busy in Microsoft Teams: syntax, where to type it, limits and an example, checked against the official help pages.">
+<meta name="theme-color" content="#ffffff">
+<script>document.documentElement.classList.add("js")</script>
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="../assets/fonts/mono-600.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/style.css">
+<link rel="preload" href="../assets/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/calm.css">
 <script src="https://cdn.usefathom.com/script.js" data-site="RBNLUJFB" defer></script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Library", "item": "https://slashguide.com/"}, {"@type": "ListItem", "position": 2, "name": "App commands", "item": "https://slashguide.com/#apps"}, {"@type": "ListItem", "position": 3, "name": "/busy", "item": "https://slashguide.com/busy/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Slash Guide", "item": "https://slashguide.com/"}, {"@type": "ListItem", "position": 2, "name": "App commands", "item": "https://slashguide.com/#apps"}, {"@type": "ListItem", "position": 3, "name": "/busy", "item": "https://slashguide.com/busy/"}]}</script>
 </head>
-<body>
+<body class="app-page">
 <a class="skip" href="#main">Skip to content</a>
-<header class="nav">
-  <div class="wrap nav-in">
-    <a class="logo" href="../" aria-label="Slash Guide home"><b>/</b>slashguide</a>
-    <nav class="links" aria-label="Main"><a href="../#prompts">Prompts</a><a href="../#skills">Skills / Specialties</a><a href="../#apps" aria-current="page">App commands</a><a href="../how-to-use/#text-replacement">Text shortcuts</a><a href="../how-to-use/">How to use</a></nav>
-    <div class="nav-r">
-      <a class="navbtn" href="../downloads/">Free PDFs</a>
-      <a class="ib" href="../#search" aria-label="Search the library"><svg class="i i-search" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></a>
-      <button class="ib theme" type="button" aria-label="Switch between light and dark mode"><svg class="i i-moon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="i i-sun" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></svg></button>
-      <details class="menu"><summary class="ib" aria-label="Menu"><svg class="i i-menu" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary>
-        <nav class="menu-p" aria-label="Menu"><a href="../#prompts">Prompts</a><a href="../#skills">Skills / Specialties</a><a href="../#apps" aria-current="page">App commands</a><a href="../how-to-use/#text-replacement">Text shortcuts</a><a href="../how-to-use/">How to use</a><a href="../downloads/">Free PDFs</a></nav></details>
-    </div>
-  </div>
-</header>
-<main id="main">
 <div class="wrap">
-<nav class="crumb" aria-label="Breadcrumb"><a href="../">Library</a><span class="sep" aria-hidden="true">/</span><a href="../#apps">App commands</a><span class="sep" aria-hidden="true">/</span><a href="../#app-teams">Microsoft Teams</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">/busy</span></nav>
-<header class="head">
-<div>
-<h1 class="m"><span class="sl">/</span>busy</h1>
-
-<p class="lede">Sets your status to Busy.</p>
-<div class="works"><small>Built into</small><span>Microsoft Teams</span></div>
-
-</div>
-<div class="side-acts"><button class="btn p" type="button" data-copy="/busy"><svg class="i i-copy" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></svg><svg class="i i-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span class="copy-l">Copy command</span></button><a class="btn" href="https://support.microsoft.com/en-us/teams/chat/use-commands-in-microsoft-teams" rel="noopener">Microsoft Teams help page <svg class="i i-ext" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 5h5v5"/><path d="M19 5 10 14"/><path d="M18 14v4a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h4"/></svg></a><a class="btn" href="../#app-teams">All Microsoft Teams commands <svg class="i i-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a></div>
+<header class="top">
+<a class="mark" href="../" aria-label="Slash Guide home"><b>/</b>Slash Guide</a>
+<a class="otb" href="https://onetobetter.com" rel="noopener">A One to Better project</a>
 </header>
-<div class="body">
-<article class="main"><section><h2>How do I type it?</h2>
-<div class="box"><div class="fbar"><span>Microsoft Teams syntax</span><div class="mini"><button class="copy" type="button" data-copy="/busy"><svg class="i i-copy" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></svg><svg class="i i-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span class="copy-l">Copy</span></button></div></div>
-<p class="ptext m">/busy</p></div>
-<p class="ptip">Words in [brackets] are yours to fill in. Leave out the brackets.</p></section>
-<section><h2>Where do I type it?</h2><p>The Teams message box or the search bar at the top (any chat, channel or meeting chat).</p><div class="callout"><p><b>Before you start:</b> Teams desktop app only. Your organization can turn some commands off.</p></div></section>
-<section><h2>Example</h2>
-<div class="box"><div class="fbar"><span>Example</span><div class="mini"><button class="copy" type="button" data-copy="/busy"><svg class="i i-copy" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></svg><svg class="i i-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span class="copy-l">Copy example</span></button></div></div>
-<p class="ptext m">/busy</p></div></section>
-<section><h2>What are the limits?</h2><p>Your organization can turn some commands off with policies. /reset puts your status back to automatic.</p></section>
-<section><h2>Is it different on phone or desktop?</h2><p>Teams desktop app only. Microsoft says built-in slash commands do not work in Teams on the web or on mobile.</p></section>
-<section><h2>Where is this from?</h2><p>A real command built into Microsoft Teams, checked against its own help pages on 2026-12-11.</p><div class="srcs" style="margin-top:10px"><a href="https://support.microsoft.com/en-us/teams/chat/use-commands-in-microsoft-teams" rel="noopener">support.microsoft.com/en-us/teams/chat/use-commands-in-microsoft-teams</a></div></section></article>
-<aside class="side">
-<div class="sbox"><h2>At a glance</h2><dl class="glance"><dt>Type</dt><dd>Built-in command</dd><dt>App</dt><dd>Microsoft Teams</dd><dt>Checked</dt><dd>2026-12-11</dd><dt>Cost</dt><dd>Free with the app</dd></dl></div>
-<div class="sbox"><h2>More in Microsoft Teams</h2><a class="rel" href="../brb/"><b>/brb</b><small>Sets your status to Be right back.</small></a><a class="rel" href="../away/"><b>/away</b><small>Sets your status to Away.</small></a><a class="rel" href="../dnd/"><b>/dnd</b><small>Sets your status to Do not disturb.</small></a><a class="rel" href="../goto/"><b>/goto</b><small>Jumps straight to a chat or channel.</small></a><a class="more" href="../#app-teams">All Microsoft Teams commands <svg class="i i-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a></div>
-
-</aside>
-</div></div>
+</div>
+<main id="main">
+<div class="wrap ppage"><a class="back" href="../#apps"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>All app commands</a><header class="phead">
+<p class="label">Microsoft Teams command</p>
+<h1 class="mono-h">/busy</h1>
+<p class="dek">Sets your status to Busy.</p>
+<a class="topic" href="../#app-teams">All Microsoft Teams commands</a>
+</header><div class="page-grid">
+<div class="left">
+<section class="sec"><h2>How do I type it?</h2>
+<p class="hint">Words in [brackets] are yours to fill in. Leave out the brackets.</p>
+<div class="prompt mono">/busy</div>
+<div class="actions"><button class="cbtn" type="button" data-copy="/busy"><svg class="i i-copy" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></svg><svg class="i i-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span class="copy-l">Copy command</span></button></div>
+</section>
+<section class="sec"><h2>Example</h2><div class="exbox solo mono">/busy</div><div class="actions"><button class="link" type="button" data-copy="/busy"><svg class="i i-copy" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></svg><svg class="i i-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span class="copy-l">Copy example</span></button></div></section>
+</div>
+<div class="right">
+<section class="sec"><h2>Where do I type it?</h2><p>The Teams message box or the search bar at the top (any chat, channel or meeting chat).</p><p class="note"><b>Before you start:</b> Teams desktop app only. Your organization can turn some commands off.</p></section>
+<section class="sec"><h2>What are the limits?</h2><p>Your organization can turn some commands off with policies. /reset puts your status back to automatic.</p></section>
+<section class="sec"><h2>Is it different on phone or desktop?</h2><p>Teams desktop app only. Microsoft says built-in slash commands do not work in Teams on the web or on mobile.</p></section>
+<section class="sec"><h2>Where is this from?</h2><p>A real command built into Microsoft Teams, checked against its own help pages on 2026-12-11.</p><ul class="srcl"><li><a href="https://support.microsoft.com/en-us/teams/chat/use-commands-in-microsoft-teams" rel="noopener">support.microsoft.com/en-us/teams/chat/use-commands-in-microsoft-teams</a></li></ul></section>
+</div>
+</div><section class="sec more pend" aria-label="More in Microsoft Teams"><h2>More in Microsoft Teams</h2><ul class="rows"><li><a href="../brb/"><span class="c">/brb</span><span class="d">Sets your status to Be right back</span></a></li><li><a href="../away/"><span class="c">/away</span><span class="d">Sets your status to Away</span></a></li><li><a href="../dnd/"><span class="c">/dnd</span><span class="d">Sets your status to Do not disturb</span></a></li><li><a href="../goto/"><span class="c">/goto</span><span class="d">Jumps straight to a chat or channel</span></a></li></ul></section></div>
 </main>
+<div class="wrap">
 <footer class="foot">
-  <div class="wrap foot-in">
-    <div>
-      <a class="otb-wm" href="https://onetobetter.com" rel="noopener" aria-label="One to Better"><img class="otb-l" src="../assets/otb-logo.png" width="40" height="40" alt=""><img class="otb-d" src="../assets/otb-logo-dark.png" width="40" height="40" alt="" loading="lazy"><span aria-hidden="true">NE TO BETTER</span></a>
-      <p class="otb-tag">In pursuit of small improvements, better thinking, and a richer life.</p>
-      <a class="otb-proj" href="https://onetobetter.com" rel="noopener">A One to Better project</a>
-    </div>
-    <p class="fine">Free, copy-ready prompts and skills for AI chats, plus the slash commands built into everyday apps. AI answers vary and can be wrong, so check what matters. Not affiliated with or endorsed by OpenAI, Anthropic, Google, Microsoft, GitHub, Slack, Notion, Discord, Obsidian or Hark; names are trademarks of their owners. No ads, no cookies. Visits are counted by Fathom, a privacy-first analytics tool that collects no personal data.</p>
-  </div>
+<nav class="fnav" aria-label="Site"><a href="../#prompts">All prompts</a><a href="../#apps">Slash commands in your apps</a><a href="../skills/grill-me/">Grill me skill</a><a href="../how-to-use/">How to use a prompt</a><a href="../downloads/">Free PDFs</a></nav>
+<p>Labels like /letter are just labels to help you find a prompt. They are not official commands in any AI tool. AI answers vary and can be wrong, so check what matters.</p>
+<p>Visits are counted by Fathom, a privacy-first analytics tool that collects no personal data. No cookies, no ads.</p>
+<p class="fine">Not affiliated with or endorsed by OpenAI, Anthropic, Google, Microsoft, GitHub, Slack, Notion, Discord, Obsidian or Hark; names are trademarks of their owners.</p>
+<p><a href="https://onetobetter.com" rel="noopener">A One to Better project</a></p>
 </footer>
-<script src="../assets/app.js" defer></script>
+</div>
+<script src="../assets/calm.js" defer></script>
 </body>
 </html>

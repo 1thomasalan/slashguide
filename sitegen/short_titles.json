@@ -1,0 +1,1114 @@
+[
+ {
+  "cmd": "letter",
+  "edition": "everyday",
+  "title": "Write a polite letter",
+  "does": "Drafts a clear, polite letter for the purpose you describe.",
+  "status": "DRAFT",
+  "source": "new 2026-12-18"
+ },
+ {
+  "cmd": "reply",
+  "edition": "everyday",
+  "title": "Reply to a message",
+  "does": "Drafts a reply to a message you paste in.",
+  "status": "DRAFT",
+  "source": "new 2026-12-18"
+ },
+ {
+  "cmd": "thankyou",
+  "edition": "everyday",
+  "title": "Write a thank-you note",
+  "does": "Writes a warm, specific thank-you note.",
+  "status": "DRAFT",
+  "source": "new 2026-12-18"
+ },
+ {
+  "cmd": "complaint",
+  "edition": "everyday",
+  "title": "Write a calm complaint",
+  "does": "Drafts a calm, clear complaint that states what you want done.",
+  "status": "DRAFT",
+  "source": "new 2026-12-18"
+ },
+ {
+  "cmd": "condolence",
+  "edition": "everyday",
+  "title": "Find words for a sympathy card",
+  "does": "Helps you write a few gentle words for a sympathy card.",
+  "status": "DRAFT",
+  "source": "new 2026-12-18"
+ },
+ {
+  "cmd": "invite",
+  "edition": "everyday",
+  "title": "Write an invitation",
+  "does": "Writes an invitation with all the key details for your event.",
+  "status": "DRAFT",
+  "source": "new 2026-12-18"
+ },
+ {
+  "cmd": "shorter",
+  "edition": "everyday",
+  "title": "Make it shorter",
+  "does": "Cuts your text down while keeping the main point.",
+  "status": "DRAFT",
+  "source": "calm-v2 plan.md"
+ },
+ {
+  "cmd": "proofread",
+  "edition": "everyday",
+  "title": "Fix spelling and grammar",
+  "does": "Fixes spelling and grammar, then lists what it changed.",
+  "status": "DRAFT",
+  "source": "calm-v2 plan.md"
+ },
+ {
+  "cmd": "warmer",
+  "edition": "everyday",
+  "title": "Make it sound friendlier",
+  "does": "Rewrites a message to sound friendlier and less stiff.",
+  "status": "DRAFT",
+  "source": "calm-v2 plan.md"
+ },
+ {
+  "cmd": "formal",
+  "edition": "everyday",
+  "title": "Make it sound professional",
+  "does": "Rewrites a message to sound more professional.",
+  "status": "DRAFT",
+  "source": "calm-v2 plan.md"
+ },
+ {
+  "cmd": "eli5",
+  "edition": "everyday",
+  "title": "Explain it like I'm five",
+  "does": "Explains a topic in very simple words, then a bit deeper.",
+  "status": "DRAFT",
+  "source": "calm-v2 plan.md"
+ },
+ {
+  "cmd": "explain",
+  "edition": "everyday",
+  "title": "Explain it simply",
+  "does": "Explains a topic at an everyday-adult level, building on what you know.",
+  "status": "DRAFT",
+  "source": "calm-v2 plan.md"
+ },
+ {
+  "cmd": "define",
+  "edition": "everyday",
+  "title": "What does this word mean?",
+  "does": "Gives a plain meaning of a word plus an example sentence.",
+  "status": "DRAFT",
+  "source": "calm-v2 plan.md"
+ },
+ {
+  "cmd": "jargon",
+  "edition": "everyday",
+  "title": "Turn jargon into plain English",
+  "does": "Rewrites jargon-heavy text in plain English.",
+  "status": "DRAFT",
+  "source": "calm-v2 plan.md"
+ },
+ {
+  "cmd": "readthis",
+  "edition": "everyday",
+  "title": "Read a letter or form for me",
+  "does": "Helps you understand a photo of a letter, sign or form.",
+  "status": "DRAFT",
+  "source": "new 2026-12-18"
+ },
+ {
+  "cmd": "summarize",
+  "edition": "everyday",
+  "title": "Sum up a long article",
+  "does": "Pulls out the key points of a long article or document.",
+  "status": "DRAFT",
+  "source": "new 2026-12-18"
+ },
+ {
+  "cmd": "compare",
+  "edition": "everyday",
+  "title": "Compare my options",
+  "does": "Puts two or more options side by side for your needs.",
+  "status": "DRAFT",
+  "source": "new 2026-12-18"
+ },
+ {
+  "cmd": "prosandcons",
+  "edition": "everyday",
+  "title": "Weigh the pros and cons",
+  "does": "Lists honest pros and cons to help you decide.",
+  "status": "DRAFT",
+  "source": "new 2026-12-18"
+ },
+ {
+  "cmd": "translate",
+  "edition": "everyday",
+  "title": "Translate my text",
+  "does": "Translates your text and notes anything tricky.",
+  "status": "DRAFT",
+  "source": "new 2026-12-18"
+ },
+ {
+  "cmd": "quizme",
+  "edition": "everyday",
+  "title": "Quiz me on it",
+  "does": "Quizzes you one question at a time to help it stick.",
+  "status": "DRAFT",
+  "source": "calm-v2 plan.md"
+ },
+ {
+  "cmd": "recipe",
+  "edition": "everyday",
+  "title": "Give me a simple recipe",
+  "does": "Gives a simple recipe with a shopping list.",
+  "status": "DRAFT",
+  "source": "new 2026-12-18"
+ },
+ {
+  "cmd": "fridge",
+  "edition": "everyday",
+  "title": "Cook with what I have",
+  "does": "Suggests meals from food you already have.",
+  "status": "DRAFT",
+  "source": "new 2026-12-18"
+ },
+ {
+  "cmd": "mealplan",
+  "edition": "everyday",
+  "title": "Plan a week of meals",
+  "does": "Drafts a week of meals that fits your people, budget and tastes.",
+  "status": "DRAFT",
+  "source": "new 2026-12-18"
+ },
+ {
+  "cmd": "grocerylist",
+  "edition": "everyday",
+  "title": "Make a shopping list",
+  "does": "Turns your meals into a shopping list grouped by store section.",
+  "status": "DRAFT",
+  "source": "new 2026-12-18"
+ },
+ {
+  "cmd": "substitute",
+  "edition": "everyday",
+  "title": "Swap a missing ingredient",
+  "does": "Suggests what to use when you're missing an ingredient.",
+  "status": "DRAFT",
+  "source": "new 2026-12-18"
+ },
+ {
+  "cmd": "scale",
+  "edition": "everyday",
+  "title": "Resize a recipe",
+  "does": "Resizes a recipe up or down to the servings you need.",
+  "status": "DRAFT",
+  "source": "new 2026-12-18"
+ },
+ {
+  "cmd": "fixit",
+  "edition": "everyday",
+  "title": "Fix something at home",
+  "does": "Helps you troubleshoot simple home fixes, step by step.",
+  "status": "DRAFT",
+  "source": "calm-v2 plan.md"
+ },
+ {
+  "cmd": "cleaning",
+  "edition": "everyday",
+  "title": "Clean a tricky mess",
+  "does": "Suggests a cleaning method for a specific mess or item.",
+  "status": "DRAFT",
+  "source": "new 2026-12-18"
+ },
+ {
+  "cmd": "plantcare",
+  "edition": "everyday",
+  "title": "Help my plant",
+  "does": "Helps you identify a plant and work out what it needs.",
+  "status": "DRAFT",
+  "source": "new 2026-12-18"
+ },
+ {
+  "cmd": "declutter",
+  "edition": "everyday",
+  "title": "Plan a declutter",
+  "does": "Drafts a gentle, step-by-step declutter plan for a space.",
+  "status": "DRAFT",
+  "source": "new 2026-12-18"
+ },
+ {
+  "cmd": "trip",
+  "edition": "everyday",
+  "title": "Plan a trip day by day",
+  "does": "Drafts a day-by-day trip plan at the pace you set.",
+  "status": "DRAFT",
+  "source": "new 2026-12-18"
+ },
+ {
+  "cmd": "daytrip",
+  "edition": "everyday",
+  "title": "Find a day out",
+  "does": "Suggests day-out ideas from where you are.",
+  "status": "DRAFT",
+  "source": "new 2026-12-18"
+ },
+ {
+  "cmd": "packing",
+  "edition": "everyday",
+  "title": "Make a packing list",
+  "does": "Makes a packing checklist for your trip.",
+  "status": "DRAFT",
+  "source": "new 2026-12-18"
+ },
+ {
+  "cmd": "rainyday",
+  "edition": "everyday",
+  "title": "Find a rainy day backup",
+  "does": "Suggests indoor backup ideas when weather or plans fall through.",
+  "status": "DRAFT",
+  "source": "new 2026-12-18"
+ },
+ {
+  "cmd": "phrasebook",
+  "edition": "everyday",
+  "title": "Learn a few useful phrases",
+  "does": "Gives the handful of useful phrases for your trip.",
+  "status": "DRAFT",
+  "source": "new 2026-12-18"
+ },
+ {
+  "cmd": "etiquette",
+  "edition": "everyday",
+  "title": "Learn the local manners",
+  "does": "Explains common local customs and manners for a place or setting.",
+  "status": "DRAFT",
+  "source": "new 2026-12-18"
+ },
+ {
+  "cmd": "jetlag",
+  "edition": "everyday",
+  "title": "Ease jet lag",
+  "does": "Drafts a simple day-by-day plan to ease jet lag.",
+  "status": "DRAFT",
+  "source": "new 2026-12-18"
+ },
+ {
+  "cmd": "travelbudget",
+  "edition": "everyday",
+  "title": "Budget a trip",
+  "does": "Gives a rough trip budget by category, plus ways to save.",
+  "status": "DRAFT",
+  "source": "new 2026-12-18"
+ },
+ {
+  "cmd": "roadtrip",
+  "edition": "everyday",
+  "title": "Plan a road trip",
+  "does": "Drafts a day-by-day road trip plan within your daily driving limit.",
+  "status": "DRAFT",
+  "source": "new 2026-12-18"
+ },
+ {
+  "cmd": "museum",
+  "edition": "everyday",
+  "title": "See a museum's highlights",
+  "does": "Drafts a short highlights route for a big museum.",
+  "status": "DRAFT",
+  "source": "new 2026-12-18"
+ },
+ {
+  "cmd": "doctorqs",
+  "edition": "everyday",
+  "title": "Questions for my doctor",
+  "does": "Lists questions to ask your doctor at an appointment.",
+  "status": "DRAFT",
+  "source": "new 2026-12-18"
+ },
+ {
+  "cmd": "visitprep",
+  "edition": "everyday",
+  "title": "Prepare for a doctor visit",
+  "does": "Organizes your symptoms and history into a one-page visit summary.",
+  "status": "DRAFT",
+  "source": "new 2026-12-18"
+ },
+ {
+  "cmd": "labterms",
+  "edition": "everyday",
+  "title": "Explain my lab results",
+  "does": "Explains what the items on a lab report measure, in plain words.",
+  "status": "DRAFT",
+  "source": "new 2026-12-18"
+ },
+ {
+  "cmd": "medlist",
+  "edition": "everyday",
+  "title": "Make a list of my medicines",
+  "does": "Formats your medicines into a clean, printable table.",
+  "status": "DRAFT",
+  "source": "new 2026-12-18"
+ },
+ {
+  "cmd": "symptomlog",
+  "edition": "everyday",
+  "title": "Track my symptoms",
+  "does": "Creates a simple daily diary to track symptoms and possible triggers.",
+  "status": "DRAFT",
+  "source": "new 2026-12-18"
+ },
+ {
+  "cmd": "walkplan",
+  "edition": "everyday",
+  "title": "Start a walking plan",
+  "does": "Drafts a gentle week-by-week walking plan.",
+  "status": "DRAFT",
+  "source": "new 2026-12-18"
+ },
+ {
+  "cmd": "sleep",
+  "edition": "everyday",
+  "title": "Sleep better",
+  "does": "Suggests practical habits for better sleep based on your routine.",
+  "status": "DRAFT",
+  "source": "new 2026-12-18"
+ },
+ {
+  "cmd": "insurance",
+  "edition": "everyday",
+  "title": "Explain my health insurance",
+  "does": "Explains health insurance terms and walks through a bill or statement.",
+  "status": "DRAFT",
+  "source": "new 2026-12-18"
+ },
+ {
+  "cmd": "caregiver",
+  "edition": "everyday",
+  "title": "Plan care for a loved one",
+  "does": "Drafts a care checklist or weekly plan for a loved one.",
+  "status": "DRAFT",
+  "source": "new 2026-12-18"
+ },
+ {
+  "cmd": "calm",
+  "edition": "everyday",
+  "title": "Calm down with a breathing exercise",
+  "does": "Guides you through a short breathing or calming exercise.",
+  "status": "DRAFT",
+  "source": "new 2026-12-18"
+ },
+ {
+  "cmd": "techhelp",
+  "edition": "everyday",
+  "title": "Fix a tech problem",
+  "does": "Helps troubleshoot a tech problem with simple, numbered steps.",
+  "status": "DRAFT",
+  "source": "calm-v2 plan.md"
+ },
+ {
+  "cmd": "stepbystep",
+  "edition": "everyday",
+  "title": "Walk me through it, one step at a time",
+  "does": "Gives instructions one step at a time and waits for you.",
+  "status": "DRAFT",
+  "source": "calm-v2 plan.md"
+ },
+ {
+  "cmd": "screenshot",
+  "edition": "everyday",
+  "title": "Explain what's on my screen",
+  "does": "Explains what's on your screen and what to tap next.",
+  "status": "DRAFT",
+  "source": "new 2026-12-18"
+ },
+ {
+  "cmd": "scamcheck",
+  "edition": "everyday",
+  "title": "Check if it's a scam",
+  "does": "Points out scam warning signs in a message or call.",
+  "status": "DRAFT",
+  "source": "new 2026-12-18"
+ },
+ {
+  "cmd": "passwords",
+  "edition": "everyday",
+  "title": "Keep my accounts safe",
+  "does": "Explains simple steps to keep your accounts safe.",
+  "status": "DRAFT",
+  "source": "new 2026-12-18"
+ },
+ {
+  "cmd": "wifi",
+  "edition": "everyday",
+  "title": "Fix slow Wi-Fi",
+  "does": "Suggests step-by-step fixes for slow or dropping Wi-Fi.",
+  "status": "DRAFT",
+  "source": "new 2026-12-18"
+ },
+ {
+  "cmd": "backup",
+  "edition": "everyday",
+  "title": "Back up my photos and files",
+  "does": "Explains how to back up your photos and files, step by step.",
+  "status": "DRAFT",
+  "source": "new 2026-12-18"
+ },
+ {
+  "cmd": "newgadget",
+  "edition": "everyday",
+  "title": "Set up a new device",
+  "does": "Gives a short day-one setup list for a new device.",
+  "status": "DRAFT",
+  "source": "new 2026-12-18"
+ },
+ {
+  "cmd": "whichbuy",
+  "edition": "everyday",
+  "title": "Choose which device to buy",
+  "does": "Helps you compare devices that fit your needs and budget.",
+  "status": "DRAFT",
+  "source": "new 2026-12-18"
+ },
+ {
+  "cmd": "settings",
+  "edition": "everyday",
+  "title": "Find a setting on my device",
+  "does": "Shows where a setting usually is on your device, step by step.",
+  "status": "DRAFT",
+  "source": "calm-v2 plan.md"
+ },
+ {
+  "cmd": "explainbill",
+  "edition": "everyday",
+  "title": "Explain my bill",
+  "does": "Explains each line of a bill and what may have changed.",
+  "status": "DRAFT",
+  "source": "new 2026-12-18"
+ },
+ {
+  "cmd": "budget",
+  "edition": "everyday",
+  "title": "Make a monthly budget",
+  "does": "Builds a simple monthly budget from your income and costs.",
+  "status": "DRAFT",
+  "source": "new 2026-12-18"
+ },
+ {
+  "cmd": "formhelp",
+  "edition": "everyday",
+  "title": "Help me fill in a form",
+  "does": "Explains a form field by field so you can fill it in.",
+  "status": "DRAFT",
+  "source": "new 2026-12-18"
+ },
+ {
+  "cmd": "cancelletter",
+  "edition": "everyday",
+  "title": "Cancel a service",
+  "does": "Drafts a clear, polite cancellation letter or email.",
+  "status": "DRAFT",
+  "source": "new 2026-12-18"
+ },
+ {
+  "cmd": "dispute",
+  "edition": "everyday",
+  "title": "Dispute a wrong charge",
+  "does": "Drafts a polite message disputing a wrong charge.",
+  "status": "DRAFT",
+  "source": "new 2026-12-18"
+ },
+ {
+  "cmd": "checklist",
+  "edition": "everyday",
+  "title": "Make a checklist for a big task",
+  "does": "Makes a checklist for a big task, organized by timeline.",
+  "status": "DRAFT",
+  "source": "new 2026-12-18"
+ },
+ {
+  "cmd": "organize",
+  "edition": "everyday",
+  "title": "Organize my papers",
+  "does": "Suggests a simple system for organizing your papers and files.",
+  "status": "DRAFT",
+  "source": "new 2026-12-18"
+ },
+ {
+  "cmd": "questionstoask",
+  "edition": "everyday",
+  "title": "Questions before I sign or buy",
+  "does": "Lists questions to ask before you sign or buy something.",
+  "status": "DRAFT",
+  "source": "new 2026-12-18"
+ },
+ {
+  "cmd": "negotiate",
+  "edition": "everyday",
+  "title": "Ask for a better price",
+  "does": "Drafts a short script to ask for a better price.",
+  "status": "DRAFT",
+  "source": "new 2026-12-18"
+ },
+ {
+  "cmd": "plainterms",
+  "edition": "everyday",
+  "title": "Explain the fine print",
+  "does": "Summarizes fine print into key points in plain words.",
+  "status": "DRAFT",
+  "source": "new 2026-12-18"
+ },
+ {
+  "cmd": "email",
+  "edition": "work",
+  "title": "Write a work email",
+  "does": "Drafts a clear, ready-to-send work email from your notes.",
+  "status": "DRAFT",
+  "source": "new 2026-12-18"
+ },
+ {
+  "cmd": "reply",
+  "edition": "work",
+  "title": "Reply to an email",
+  "does": "Drafts a reply to an email you paste in.",
+  "status": "DRAFT",
+  "source": "new 2026-12-18"
+ },
+ {
+  "cmd": "tighten",
+  "edition": "work",
+  "title": "Cut my draft to length",
+  "does": "Shortens your draft to a target length, keeping the key points.",
+  "status": "DRAFT",
+  "source": "new 2026-12-18"
+ },
+ {
+  "cmd": "bluf",
+  "edition": "work",
+  "title": "Put the main point first",
+  "does": "Rewrites a message so the main point comes first.",
+  "status": "DRAFT",
+  "source": "calm-v2 plan.md"
+ },
+ {
+  "cmd": "followup",
+  "edition": "work",
+  "title": "Send a polite follow-up",
+  "does": "Drafts a polite follow-up when you are waiting on someone.",
+  "status": "DRAFT",
+  "source": "new 2026-12-18"
+ },
+ {
+  "cmd": "pushback",
+  "edition": "work",
+  "title": "Say no politely",
+  "does": "Drafts a professional no or not-yet to a request.",
+  "status": "DRAFT",
+  "source": "new 2026-12-18"
+ },
+ {
+  "cmd": "tone",
+  "edition": "work",
+  "title": "Check how it sounds",
+  "does": "Tells you how a message may come across and suggests edits.",
+  "status": "DRAFT",
+  "source": "calm-v2 plan.md"
+ },
+ {
+  "cmd": "escalate",
+  "edition": "work",
+  "title": "Raise a problem with leadership",
+  "does": "Drafts a calm, factual message raising a problem to leadership.",
+  "status": "DRAFT",
+  "source": "new 2026-12-18"
+ },
+ {
+  "cmd": "intro",
+  "edition": "work",
+  "title": "Introduce two people",
+  "does": "Drafts a short email introducing two people to each other.",
+  "status": "DRAFT",
+  "source": "new 2026-12-18"
+ },
+ {
+  "cmd": "inbox",
+  "edition": "work",
+  "title": "Sort my inbox",
+  "does": "Sorts pasted subject lines into reply, delegate, or ignore.",
+  "status": "DRAFT",
+  "source": "new 2026-12-18"
+ },
+ {
+  "cmd": "agenda",
+  "edition": "work",
+  "title": "Build a meeting agenda",
+  "does": "Builds a timed meeting agenda around one clear goal.",
+  "status": "DRAFT",
+  "source": "new 2026-12-18"
+ },
+ {
+  "cmd": "prep",
+  "edition": "work",
+  "title": "Prepare for a meeting",
+  "does": "Helps you prepare talking points and answers for a meeting.",
+  "status": "DRAFT",
+  "source": "new 2026-12-18"
+ },
+ {
+  "cmd": "minutes",
+  "edition": "work",
+  "title": "Turn notes into minutes",
+  "does": "Turns rough meeting notes into clean minutes.",
+  "status": "DRAFT",
+  "source": "new 2026-12-18"
+ },
+ {
+  "cmd": "actions",
+  "edition": "work",
+  "title": "List who does what by when",
+  "does": "Pulls owners, tasks, and due dates from notes into a table.",
+  "status": "DRAFT",
+  "source": "new 2026-12-18"
+ },
+ {
+  "cmd": "recap",
+  "edition": "work",
+  "title": "Write the meeting recap",
+  "does": "Drafts the follow-up email after a meeting.",
+  "status": "DRAFT",
+  "source": "new 2026-12-18"
+ },
+ {
+  "cmd": "meetingquestions",
+  "edition": "work",
+  "title": "Questions to ask in a meeting",
+  "does": "Lists sharp questions to ask in a meeting or demo.",
+  "status": "DRAFT",
+  "source": "new 2026-12-18"
+ },
+ {
+  "cmd": "standup",
+  "edition": "work",
+  "title": "Write my standup update",
+  "does": "Formats your update as done, next, and blocked.",
+  "status": "DRAFT",
+  "source": "new 2026-12-18"
+ },
+ {
+  "cmd": "icebreaker",
+  "edition": "work",
+  "title": "Find an easy icebreaker",
+  "does": "Suggests short, low-pressure icebreakers for a group.",
+  "status": "DRAFT",
+  "source": "new 2026-12-18"
+ },
+ {
+  "cmd": "facilitate",
+  "edition": "work",
+  "title": "Plan a working session",
+  "does": "Plans how to run a working session, step by step.",
+  "status": "DRAFT",
+  "source": "new 2026-12-18"
+ },
+ {
+  "cmd": "needmeeting",
+  "edition": "work",
+  "title": "Do we need a meeting?",
+  "does": "Helps you decide if a meeting is needed or an email would do.",
+  "status": "DRAFT",
+  "source": "new 2026-12-18"
+ },
+ {
+  "cmd": "tldr",
+  "edition": "work",
+  "title": "Sum it up to the length I want",
+  "does": "Summarizes long text to the length you choose.",
+  "status": "DRAFT",
+  "source": "new 2026-12-18"
+ },
+ {
+  "cmd": "keypoints",
+  "edition": "work",
+  "title": "Pull out the key points",
+  "does": "Pulls the main arguments and evidence from a text.",
+  "status": "DRAFT",
+  "source": "new 2026-12-18"
+ },
+ {
+  "cmd": "whatchanged",
+  "edition": "work",
+  "title": "Show what changed",
+  "does": "Compares two versions and lists what changed.",
+  "status": "DRAFT",
+  "source": "new 2026-12-18"
+ },
+ {
+  "cmd": "explainto",
+  "edition": "work",
+  "title": "Explain it for my audience",
+  "does": "Explains a topic in terms a specific audience understands.",
+  "status": "DRAFT",
+  "source": "new 2026-12-18"
+ },
+ {
+  "cmd": "glossary",
+  "edition": "work",
+  "title": "Make a glossary of terms",
+  "does": "Builds a plain-English glossary of terms from a document.",
+  "status": "DRAFT",
+  "source": "new 2026-12-18"
+ },
+ {
+  "cmd": "critique",
+  "edition": "work",
+  "title": "Find the weak spots",
+  "does": "Points out weak spots in a proposal or argument.",
+  "status": "DRAFT",
+  "source": "new 2026-12-18"
+ },
+ {
+  "cmd": "faq",
+  "edition": "work",
+  "title": "Turn a document into questions",
+  "does": "Turns a long document into questions and answers.",
+  "status": "DRAFT",
+  "source": "new 2026-12-18"
+ },
+ {
+  "cmd": "quotes",
+  "edition": "work",
+  "title": "Find the best quotes",
+  "does": "Finds the most quotable lines in a text, word for word.",
+  "status": "DRAFT",
+  "source": "new 2026-12-18"
+ },
+ {
+  "cmd": "readinglist",
+  "edition": "work",
+  "title": "What should I read first?",
+  "does": "Suggests what to read to get up to speed on a topic.",
+  "status": "DRAFT",
+  "source": "new 2026-12-18"
+ },
+ {
+  "cmd": "briefing",
+  "edition": "work",
+  "title": "Write a one-page brief",
+  "does": "Writes a one-page brief for a busy reader.",
+  "status": "DRAFT",
+  "source": "new 2026-12-18"
+ },
+ {
+  "cmd": "prosandcons",
+  "edition": "work",
+  "title": "Pros, cons and a lean",
+  "does": "Lays out pros, cons, and a lean for a decision.",
+  "status": "DRAFT",
+  "source": "new 2026-12-18"
+ },
+ {
+  "cmd": "decisionlog",
+  "edition": "work",
+  "title": "Record a decision",
+  "does": "Writes a short record of a decision, options, and reasons.",
+  "status": "DRAFT",
+  "source": "new 2026-12-18"
+ },
+ {
+  "cmd": "swot",
+  "edition": "work",
+  "title": "Run a quick SWOT check",
+  "does": "Runs a quick SWOT check: strengths, weaknesses, opportunities, threats.",
+  "status": "DRAFT",
+  "source": "new 2026-12-18"
+ },
+ {
+  "cmd": "rootcause",
+  "edition": "work",
+  "title": "Find the root cause",
+  "does": "Helps you investigate possible causes of a problem.",
+  "status": "DRAFT",
+  "source": "new 2026-12-18"
+ },
+ {
+  "cmd": "premortem",
+  "edition": "work",
+  "title": "Imagine it failed",
+  "does": "Imagines the project failed and lists why, with ways to prevent it.",
+  "status": "DRAFT",
+  "source": "new 2026-12-18"
+ },
+ {
+  "cmd": "options",
+  "edition": "work",
+  "title": "Brainstorm my options",
+  "does": "Brainstorms several possible approaches to a problem, within your limits.",
+  "status": "DRAFT",
+  "source": "new 2026-12-18"
+ },
+ {
+  "cmd": "weigh",
+  "edition": "work",
+  "title": "Score my options",
+  "does": "Scores your options against weighted criteria in a table.",
+  "status": "DRAFT",
+  "source": "new 2026-12-18"
+ },
+ {
+  "cmd": "devilsadvocate",
+  "edition": "work",
+  "title": "Argue against my idea",
+  "does": "Argues the strongest case against your position so you can prepare.",
+  "status": "DRAFT",
+  "source": "new 2026-12-18"
+ },
+ {
+  "cmd": "assumptions",
+  "edition": "work",
+  "title": "Find the hidden assumptions",
+  "does": "Lists the hidden assumptions in a plan, ranked by risk.",
+  "status": "DRAFT",
+  "source": "new 2026-12-18"
+ },
+ {
+  "cmd": "tradeoffs",
+  "edition": "work",
+  "title": "Show the tradeoffs",
+  "does": "Shows what you gain and give up with each choice.",
+  "status": "DRAFT",
+  "source": "new 2026-12-18"
+ },
+ {
+  "cmd": "formula",
+  "edition": "work",
+  "title": "Write a spreadsheet formula",
+  "does": "Writes a spreadsheet formula and explains how it works.",
+  "status": "DRAFT",
+  "source": "new 2026-12-18"
+ },
+ {
+  "cmd": "fixformula",
+  "edition": "work",
+  "title": "Fix a broken formula",
+  "does": "Helps find why a formula fails and suggests a fix.",
+  "status": "DRAFT",
+  "source": "new 2026-12-18"
+ },
+ {
+  "cmd": "pivot",
+  "edition": "work",
+  "title": "Build a pivot table",
+  "does": "Walks you step by step through building a pivot table.",
+  "status": "DRAFT",
+  "source": "new 2026-12-18"
+ },
+ {
+  "cmd": "cleandata",
+  "edition": "work",
+  "title": "Tidy messy data",
+  "does": "Gives step-by-step instructions to tidy messy data.",
+  "status": "DRAFT",
+  "source": "new 2026-12-18"
+ },
+ {
+  "cmd": "chart",
+  "edition": "work",
+  "title": "Pick the right chart",
+  "does": "Recommends the best chart type for your point and audience.",
+  "status": "DRAFT",
+  "source": "new 2026-12-18"
+ },
+ {
+  "cmd": "insights",
+  "edition": "work",
+  "title": "Spot patterns in my data",
+  "does": "Points out possible patterns and questions in a small table.",
+  "status": "DRAFT",
+  "source": "new 2026-12-18"
+ },
+ {
+  "cmd": "regex",
+  "edition": "work",
+  "title": "Write a text pattern",
+  "does": "Writes a pattern (regular expression) to find or clean text.",
+  "status": "DRAFT",
+  "source": "new 2026-12-18"
+ },
+ {
+  "cmd": "macro",
+  "edition": "work",
+  "title": "Automate a spreadsheet task",
+  "does": "Drafts a simple script to automate a repeated spreadsheet task.",
+  "status": "DRAFT",
+  "source": "new 2026-12-18"
+ },
+ {
+  "cmd": "datacheck",
+  "edition": "work",
+  "title": "Check my numbers before sharing",
+  "does": "Gives a checklist of sanity checks before you share numbers.",
+  "status": "DRAFT",
+  "source": "new 2026-12-18"
+ },
+ {
+  "cmd": "explaindata",
+  "edition": "work",
+  "title": "Explain my numbers in plain words",
+  "does": "Turns your figures into two plain sentences for an audience.",
+  "status": "DRAFT",
+  "source": "new 2026-12-18"
+ },
+ {
+  "cmd": "outline",
+  "edition": "work",
+  "title": "Outline it before I write",
+  "does": "Builds a structured outline before you write.",
+  "status": "DRAFT",
+  "source": "new 2026-12-18"
+ },
+ {
+  "cmd": "slides",
+  "edition": "work",
+  "title": "Draft my slide titles",
+  "does": "Drafts slide titles with one key point each.",
+  "status": "DRAFT",
+  "source": "new 2026-12-18"
+ },
+ {
+  "cmd": "rewriteforaudience",
+  "edition": "work",
+  "title": "Rewrite it for a new audience",
+  "does": "Rewrites a passage for a different audience and reading level.",
+  "status": "DRAFT",
+  "source": "new 2026-12-18"
+ },
+ {
+  "cmd": "headline",
+  "edition": "work",
+  "title": "Suggest a title",
+  "does": "Suggests clear title or subject line options.",
+  "status": "DRAFT",
+  "source": "new 2026-12-18"
+ },
+ {
+  "cmd": "speakernotes",
+  "edition": "work",
+  "title": "Write my speaker notes",
+  "does": "Writes notes to say alongside each slide, timed to your limit.",
+  "status": "DRAFT",
+  "source": "new 2026-12-18"
+ },
+ {
+  "cmd": "sop",
+  "edition": "work",
+  "title": "Write a step-by-step procedure",
+  "does": "Turns how you do a task into a step-by-step procedure.",
+  "status": "DRAFT",
+  "source": "new 2026-12-18"
+ },
+ {
+  "cmd": "proposal",
+  "edition": "work",
+  "title": "Write a one-page proposal",
+  "does": "Drafts a one-page proposal with the decision you need up front.",
+  "status": "DRAFT",
+  "source": "new 2026-12-18"
+ },
+ {
+  "cmd": "bio",
+  "edition": "work",
+  "title": "Write a short bio",
+  "does": "Writes a short professional bio from your facts.",
+  "status": "DRAFT",
+  "source": "new 2026-12-18"
+ },
+ {
+  "cmd": "plainlanguage",
+  "edition": "work",
+  "title": "Rewrite it in plain words",
+  "does": "Rewrites text without jargon, keeping the meaning.",
+  "status": "DRAFT",
+  "source": "calm-v2 plan.md"
+ },
+ {
+  "cmd": "prioritize",
+  "edition": "work",
+  "title": "Rank my tasks",
+  "does": "Helps rank your tasks by impact, urgency, and time available.",
+  "status": "DRAFT",
+  "source": "new 2026-12-18"
+ },
+ {
+  "cmd": "weekplan",
+  "edition": "work",
+  "title": "Plan my week",
+  "does": "Builds a realistic week plan around your meetings.",
+  "status": "DRAFT",
+  "source": "new 2026-12-18"
+ },
+ {
+  "cmd": "okr",
+  "edition": "work",
+  "title": "Turn a goal into measurable results",
+  "does": "Turns a goal into objectives and measurable key results.",
+  "status": "DRAFT",
+  "source": "new 2026-12-18"
+ },
+ {
+  "cmd": "raci",
+  "edition": "work",
+  "title": "Who does, decides and is told",
+  "does": "Drafts a table of who does, decides, advises, and is informed.",
+  "status": "DRAFT",
+  "source": "new 2026-12-18"
+ },
+ {
+  "cmd": "breakdown",
+  "edition": "work",
+  "title": "Break a project into steps",
+  "does": "Breaks a big project into small, ordered steps.",
+  "status": "DRAFT",
+  "source": "new 2026-12-18"
+ },
+ {
+  "cmd": "timeline",
+  "edition": "work",
+  "title": "Work back from a deadline",
+  "does": "Builds a dated schedule working backward from your deadline.",
+  "status": "DRAFT",
+  "source": "new 2026-12-18"
+ },
+ {
+  "cmd": "eod",
+  "edition": "work",
+  "title": "Write my end-of-day update",
+  "does": "Writes a short end-of-day update from your notes.",
+  "status": "DRAFT",
+  "source": "new 2026-12-18"
+ },
+ {
+  "cmd": "delegate",
+  "edition": "work",
+  "title": "Hand off a task clearly",
+  "does": "Writes a clear hand-off note for a task.",
+  "status": "DRAFT",
+  "source": "new 2026-12-18"
+ },
+ {
+  "cmd": "unstuck",
+  "edition": "work",
+  "title": "Get started on a task I'm avoiding",
+  "does": "Helps you take a small first step on a task you're avoiding.",
+  "status": "DRAFT",
+  "source": "new 2026-12-18"
+ },
+ {
+  "cmd": "retro",
+  "edition": "work",
+  "title": "Look back on a project",
+  "does": "Runs a short look-back after a project with lessons and actions.",
+  "status": "DRAFT",
+  "source": "new 2026-12-18"
+ }
+]

@@ -1,8 +1,8 @@
 # Slash Guide
 
-> Free, copy-ready AI prompts (139) and skills for Hark, ChatGPT, Claude, Microsoft Copilot and Google Gemini, plus 50 built-in slash commands for Slack, Notion, Discord, Obsidian, Microsoft Teams and GitHub Copilot. A One to Better project.
+> Free, tested AI prompts (139) and a skill for Hark, ChatGPT, Claude, Microsoft Copilot and Google Gemini, plus 50 built-in slash commands for Slack, Notion, Discord, Obsidian, Microsoft Teams and GitHub Copilot. A One to Better project.
 
-AI slash shortcuts such as /tldr are labels for a full prompt, not built-in commands of any AI app. Each prompt page has the full prompt, an example, what to give it, what to check, and tool-specific tips. App command pages are checked against each app's official help pages.
+AI slash shortcuts such as /tldr are labels for a full prompt, not built-in commands of any AI app. Each prompt page has the full prompt with blanks to fill in, a real answer from a test run where one exists, and what to check before you send. App command pages are checked against each app's official help pages.
 
 ## Guides
 - [How to use a prompt in any AI tool](https://slashguide.com/how-to-use/): paste and run, the / menu, saving prompts, text replacement on iPhone, Mac, Android and Windows
@@ -10,143 +10,143 @@ AI slash shortcuts such as /tldr are labels for a full prompt, not built-in comm
 - [Free PDF editions](https://slashguide.com/downloads/)
 
 ## Prompts
-- [/letter](https://slashguide.com/letter/): Drafts a clear, polite letter for the purpose you describe.
-- [/reply](https://slashguide.com/reply/): Drafts a reply to a message you paste in.
-- [/thankyou](https://slashguide.com/thankyou/): Writes a warm, specific thank-you note.
-- [/complaint](https://slashguide.com/complaint/): Drafts a calm, clear complaint that states what you want done.
-- [/condolence](https://slashguide.com/condolence/): Helps you write a few gentle words for a sympathy card.
-- [/invite](https://slashguide.com/invite/): Writes an invitation with all the key details for your event.
-- [/shorter](https://slashguide.com/shorter/): Cuts your text down while keeping the main point.
-- [/proofread](https://slashguide.com/proofread/): Fixes spelling and grammar, then lists what it changed.
-- [/warmer](https://slashguide.com/warmer/): Rewrites a message to sound friendlier and less stiff.
-- [/formal](https://slashguide.com/formal/): Rewrites a message to sound more professional.
-- [/eli5](https://slashguide.com/eli5/): Explains a topic in very simple words, then a bit deeper.
-- [/explain](https://slashguide.com/explain/): Explains a topic at an everyday-adult level, building on what you know.
-- [/define](https://slashguide.com/define/): Gives a plain meaning of a word plus an example sentence.
-- [/jargon](https://slashguide.com/jargon/): Rewrites jargon-heavy text in plain English.
-- [/readthis](https://slashguide.com/readthis/): Helps you understand a photo of a letter, sign or form.
-- [/summarize](https://slashguide.com/summarize/): Pulls out the key points of a long article or document.
-- [/compare](https://slashguide.com/compare/): Puts two or more options side by side for your needs.
-- [/prosandcons](https://slashguide.com/prosandcons/): Lists honest pros and cons to help you decide.
-- [/translate](https://slashguide.com/translate/): Translates your text and notes anything tricky.
-- [/quizme](https://slashguide.com/quizme/): Quizzes you one question at a time to help it stick.
-- [/recipe](https://slashguide.com/recipe/): Gives a simple recipe with a shopping list.
-- [/fridge](https://slashguide.com/fridge/): Suggests meals from food you already have.
-- [/mealplan](https://slashguide.com/mealplan/): Drafts a week of meals that fits your people, budget and tastes.
-- [/grocerylist](https://slashguide.com/grocerylist/): Turns your meals into a shopping list grouped by store section.
-- [/substitute](https://slashguide.com/substitute/): Suggests what to use when you're missing an ingredient.
-- [/scale](https://slashguide.com/scale/): Resizes a recipe up or down to the servings you need.
-- [/fixit](https://slashguide.com/fixit/): Helps you troubleshoot simple home fixes, step by step.
-- [/cleaning](https://slashguide.com/cleaning/): Suggests a cleaning method for a specific mess or item.
-- [/plantcare](https://slashguide.com/plantcare/): Helps you identify a plant and work out what it needs.
-- [/declutter](https://slashguide.com/declutter/): Drafts a gentle, step-by-step declutter plan for a space.
-- [/trip](https://slashguide.com/trip/): Drafts a day-by-day trip plan at the pace you set.
-- [/daytrip](https://slashguide.com/daytrip/): Suggests day-out ideas from where you are.
-- [/packing](https://slashguide.com/packing/): Makes a packing checklist for your trip.
-- [/rainyday](https://slashguide.com/rainyday/): Suggests indoor backup ideas when weather or plans fall through.
-- [/phrasebook](https://slashguide.com/phrasebook/): Gives the handful of useful phrases for your trip.
-- [/etiquette](https://slashguide.com/etiquette/): Explains common local customs and manners for a place or setting.
-- [/jetlag](https://slashguide.com/jetlag/): Drafts a simple day-by-day plan to ease jet lag.
-- [/travelbudget](https://slashguide.com/travelbudget/): Gives a rough trip budget by category, plus ways to save.
-- [/roadtrip](https://slashguide.com/roadtrip/): Drafts a day-by-day road trip plan within your daily driving limit.
-- [/museum](https://slashguide.com/museum/): Drafts a short highlights route for a big museum.
-- [/doctorqs](https://slashguide.com/doctorqs/): Lists questions to ask your doctor at an appointment.
-- [/visitprep](https://slashguide.com/visitprep/): Organizes your symptoms and history into a one-page visit summary.
-- [/labterms](https://slashguide.com/labterms/): Explains what the items on a lab report measure, in plain words.
-- [/medlist](https://slashguide.com/medlist/): Formats your medicines into a clean, printable table.
-- [/symptomlog](https://slashguide.com/symptomlog/): Creates a simple daily diary to track symptoms and possible triggers.
-- [/walkplan](https://slashguide.com/walkplan/): Drafts a gentle week-by-week walking plan.
-- [/sleep](https://slashguide.com/sleep/): Suggests practical habits for better sleep based on your routine.
-- [/insurance](https://slashguide.com/insurance/): Explains health insurance terms and walks through a bill or statement.
-- [/caregiver](https://slashguide.com/caregiver/): Drafts a care checklist or weekly plan for a loved one.
-- [/calm](https://slashguide.com/calm/): Guides you through a short breathing or calming exercise.
-- [/techhelp](https://slashguide.com/techhelp/): Helps troubleshoot a tech problem with simple, numbered steps.
-- [/stepbystep](https://slashguide.com/stepbystep/): Gives instructions one step at a time and waits for you.
-- [/screenshot](https://slashguide.com/screenshot/): Explains what's on your screen and what to tap next.
-- [/scamcheck](https://slashguide.com/scamcheck/): Points out scam warning signs in a message or call.
-- [/passwords](https://slashguide.com/passwords/): Explains simple steps to keep your accounts safe.
-- [/wifi](https://slashguide.com/wifi/): Suggests step-by-step fixes for slow or dropping Wi-Fi.
-- [/backup](https://slashguide.com/backup/): Explains how to back up your photos and files, step by step.
-- [/newgadget](https://slashguide.com/newgadget/): Gives a short day-one setup list for a new device.
-- [/whichbuy](https://slashguide.com/whichbuy/): Helps you compare devices that fit your needs and budget.
-- [/settings](https://slashguide.com/settings/): Shows where a setting usually is on your device, step by step.
-- [/explainbill](https://slashguide.com/explainbill/): Explains each line of a bill and what may have changed.
-- [/budget](https://slashguide.com/budget/): Builds a simple monthly budget from your income and costs.
-- [/formhelp](https://slashguide.com/formhelp/): Explains a form field by field so you can fill it in.
-- [/cancelletter](https://slashguide.com/cancelletter/): Drafts a clear, polite cancellation letter or email.
-- [/dispute](https://slashguide.com/dispute/): Drafts a polite message disputing a wrong charge.
-- [/checklist](https://slashguide.com/checklist/): Makes a checklist for a big task, organized by timeline.
-- [/organize](https://slashguide.com/organize/): Suggests a simple system for organizing your papers and files.
-- [/questionstoask](https://slashguide.com/questionstoask/): Lists questions to ask before you sign or buy something.
-- [/negotiate](https://slashguide.com/negotiate/): Drafts a short script to ask for a better price.
-- [/plainterms](https://slashguide.com/plainterms/): Summarizes fine print into key points in plain words.
-- [/email](https://slashguide.com/email/): Drafts a clear, ready-to-send work email from your notes.
-- [/tighten](https://slashguide.com/tighten/): Shortens your draft to a target length, keeping the key points.
-- [/bluf](https://slashguide.com/bluf/): Rewrites a message so the main point comes first.
-- [/followup](https://slashguide.com/followup/): Drafts a polite follow-up when you are waiting on someone.
-- [/pushback](https://slashguide.com/pushback/): Drafts a professional no or not-yet to a request.
-- [/tone](https://slashguide.com/tone/): Tells you how a message may come across and suggests edits.
-- [/escalate](https://slashguide.com/escalate/): Drafts a calm, factual message raising a problem to leadership.
-- [/intro](https://slashguide.com/intro/): Drafts a short email introducing two people to each other.
-- [/inbox](https://slashguide.com/inbox/): Sorts pasted subject lines into reply, delegate, or ignore.
-- [/agenda](https://slashguide.com/agenda/): Builds a timed meeting agenda around one clear goal.
-- [/prep](https://slashguide.com/prep/): Helps you prepare talking points and answers for a meeting.
-- [/minutes](https://slashguide.com/minutes/): Turns rough meeting notes into clean minutes.
-- [/actions](https://slashguide.com/actions/): Pulls owners, tasks, and due dates from notes into a table.
-- [/recap](https://slashguide.com/recap/): Drafts the follow-up email after a meeting.
-- [/meetingquestions](https://slashguide.com/meetingquestions/): Lists sharp questions to ask in a meeting or demo.
-- [/standup](https://slashguide.com/standup/): Formats your update as done, next, and blocked.
-- [/icebreaker](https://slashguide.com/icebreaker/): Suggests short, low-pressure icebreakers for a group.
-- [/facilitate](https://slashguide.com/facilitate/): Plans how to run a working session, step by step.
-- [/needmeeting](https://slashguide.com/needmeeting/): Helps you decide if a meeting is needed or an email would do.
-- [/tldr](https://slashguide.com/tldr/): Summarizes long text to the length you choose.
-- [/keypoints](https://slashguide.com/keypoints/): Pulls the main arguments and evidence from a text.
-- [/whatchanged](https://slashguide.com/whatchanged/): Compares two versions and lists what changed.
-- [/explainto](https://slashguide.com/explainto/): Explains a topic in terms a specific audience understands.
-- [/glossary](https://slashguide.com/glossary/): Builds a plain-English glossary of terms from a document.
-- [/critique](https://slashguide.com/critique/): Points out weak spots in a proposal or argument.
-- [/faq](https://slashguide.com/faq/): Turns a long document into questions and answers.
-- [/quotes](https://slashguide.com/quotes/): Finds the most quotable lines in a text, word for word.
-- [/readinglist](https://slashguide.com/readinglist/): Suggests what to read to get up to speed on a topic.
-- [/briefing](https://slashguide.com/briefing/): Writes a one-page brief for a busy reader.
-- [/decisionlog](https://slashguide.com/decisionlog/): Writes a short record of a decision, options, and reasons.
-- [/swot](https://slashguide.com/swot/): Runs a quick SWOT check: strengths, weaknesses, opportunities, threats.
-- [/rootcause](https://slashguide.com/rootcause/): Helps you investigate possible causes of a problem.
-- [/premortem](https://slashguide.com/premortem/): Imagines the project failed and lists why, with ways to prevent it.
-- [/options](https://slashguide.com/options/): Brainstorms several possible approaches to a problem, within your limits.
-- [/weigh](https://slashguide.com/weigh/): Scores your options against weighted criteria in a table.
-- [/devilsadvocate](https://slashguide.com/devilsadvocate/): Argues the strongest case against your position so you can prepare.
-- [/assumptions](https://slashguide.com/assumptions/): Lists the hidden assumptions in a plan, ranked by risk.
-- [/tradeoffs](https://slashguide.com/tradeoffs/): Shows what you gain and give up with each choice.
-- [/formula](https://slashguide.com/formula/): Writes a spreadsheet formula and explains how it works.
-- [/fixformula](https://slashguide.com/fixformula/): Helps find why a formula fails and suggests a fix.
-- [/pivot](https://slashguide.com/pivot/): Walks you step by step through building a pivot table.
-- [/cleandata](https://slashguide.com/cleandata/): Gives step-by-step instructions to tidy messy data.
-- [/chart](https://slashguide.com/chart/): Recommends the best chart type for your point and audience.
-- [/insights](https://slashguide.com/insights/): Points out possible patterns and questions in a small table.
-- [/regex](https://slashguide.com/regex/): Writes a pattern (regular expression) to find or clean text.
-- [/macro](https://slashguide.com/macro/): Drafts a simple script to automate a repeated spreadsheet task.
-- [/datacheck](https://slashguide.com/datacheck/): Gives a checklist of sanity checks before you share numbers.
-- [/explaindata](https://slashguide.com/explaindata/): Turns your figures into two plain sentences for an audience.
-- [/outline](https://slashguide.com/outline/): Builds a structured outline before you write.
-- [/slides](https://slashguide.com/slides/): Drafts slide titles with one key point each.
-- [/rewriteforaudience](https://slashguide.com/rewriteforaudience/): Rewrites a passage for a different audience and reading level.
-- [/headline](https://slashguide.com/headline/): Suggests clear title or subject line options.
-- [/speakernotes](https://slashguide.com/speakernotes/): Writes notes to say alongside each slide, timed to your limit.
-- [/sop](https://slashguide.com/sop/): Turns how you do a task into a step-by-step procedure.
-- [/proposal](https://slashguide.com/proposal/): Drafts a one-page proposal with the decision you need up front.
-- [/bio](https://slashguide.com/bio/): Writes a short professional bio from your facts.
-- [/plainlanguage](https://slashguide.com/plainlanguage/): Rewrites text without jargon, keeping the meaning.
-- [/prioritize](https://slashguide.com/prioritize/): Helps rank your tasks by impact, urgency, and time available.
-- [/weekplan](https://slashguide.com/weekplan/): Builds a realistic week plan around your meetings.
-- [/okr](https://slashguide.com/okr/): Turns a goal into objectives and measurable key results.
-- [/raci](https://slashguide.com/raci/): Drafts a table of who does, decides, advises, and is informed.
-- [/breakdown](https://slashguide.com/breakdown/): Breaks a big project into small, ordered steps.
-- [/timeline](https://slashguide.com/timeline/): Builds a dated schedule working backward from your deadline.
-- [/eod](https://slashguide.com/eod/): Writes a short end-of-day update from your notes.
-- [/delegate](https://slashguide.com/delegate/): Writes a clear hand-off note for a task.
-- [/unstuck](https://slashguide.com/unstuck/): Helps you take a small first step on a task you're avoiding.
-- [/retro](https://slashguide.com/retro/): Runs a short look-back after a project with lessons and actions.
+- [/letter: Write a polite letter](https://slashguide.com/letter/): Drafts a clear, polite letter for the purpose you describe.
+- [/reply: Reply to a message or an email](https://slashguide.com/reply/): Drafts a reply to a message you paste in. Drafts a reply to an email you paste in.
+- [/thankyou: Write a thank-you note](https://slashguide.com/thankyou/): Writes a warm, specific thank-you note.
+- [/complaint: Write a calm complaint](https://slashguide.com/complaint/): Drafts a calm, clear complaint that states what you want done.
+- [/condolence: Find words for a sympathy card](https://slashguide.com/condolence/): Helps you write a few gentle words for a sympathy card.
+- [/invite: Write an invitation](https://slashguide.com/invite/): Writes an invitation with all the key details for your event.
+- [/shorter: Make it shorter](https://slashguide.com/shorter/): Cuts your text down while keeping the main point.
+- [/proofread: Fix spelling and grammar](https://slashguide.com/proofread/): Fixes spelling and grammar, then lists what it changed.
+- [/warmer: Make it sound friendlier](https://slashguide.com/warmer/): Rewrites a message to sound friendlier and less stiff.
+- [/formal: Make it sound professional](https://slashguide.com/formal/): Rewrites a message to sound more professional.
+- [/eli5: Explain it like I'm five](https://slashguide.com/eli5/): Explains a topic in very simple words, then a bit deeper.
+- [/explain: Explain it simply](https://slashguide.com/explain/): Explains a topic at an everyday-adult level, building on what you know.
+- [/define: What does this word mean?](https://slashguide.com/define/): Gives a plain meaning of a word plus an example sentence.
+- [/jargon: Turn jargon into plain English](https://slashguide.com/jargon/): Rewrites jargon-heavy text in plain English.
+- [/readthis: Read a letter or form for me](https://slashguide.com/readthis/): Helps you understand a photo of a letter, sign or form.
+- [/summarize: Sum up a long article](https://slashguide.com/summarize/): Pulls out the key points of a long article or document.
+- [/compare: Compare my options](https://slashguide.com/compare/): Puts two or more options side by side for your needs.
+- [/prosandcons: Weigh the pros and cons](https://slashguide.com/prosandcons/): Lists honest pros and cons to help you decide. Lays out pros, cons, and a lean for a decision.
+- [/translate: Translate my text](https://slashguide.com/translate/): Translates your text and notes anything tricky.
+- [/quizme: Quiz me on it](https://slashguide.com/quizme/): Quizzes you one question at a time to help it stick.
+- [/recipe: Give me a simple recipe](https://slashguide.com/recipe/): Gives a simple recipe with a shopping list.
+- [/fridge: Cook with what I have](https://slashguide.com/fridge/): Suggests meals from food you already have.
+- [/mealplan: Plan a week of meals](https://slashguide.com/mealplan/): Drafts a week of meals that fits your people, budget and tastes.
+- [/grocerylist: Make a shopping list](https://slashguide.com/grocerylist/): Turns your meals into a shopping list grouped by store section.
+- [/substitute: Swap a missing ingredient](https://slashguide.com/substitute/): Suggests what to use when you're missing an ingredient.
+- [/scale: Resize a recipe](https://slashguide.com/scale/): Resizes a recipe up or down to the servings you need.
+- [/fixit: Fix something at home](https://slashguide.com/fixit/): Helps you troubleshoot simple home fixes, step by step.
+- [/cleaning: Clean a tricky mess](https://slashguide.com/cleaning/): Suggests a cleaning method for a specific mess or item.
+- [/plantcare: Help my plant](https://slashguide.com/plantcare/): Helps you identify a plant and work out what it needs.
+- [/declutter: Plan a declutter](https://slashguide.com/declutter/): Drafts a gentle, step-by-step declutter plan for a space.
+- [/trip: Plan a trip day by day](https://slashguide.com/trip/): Drafts a day-by-day trip plan at the pace you set.
+- [/daytrip: Find a day out](https://slashguide.com/daytrip/): Suggests day-out ideas from where you are.
+- [/packing: Make a packing list](https://slashguide.com/packing/): Makes a packing checklist for your trip.
+- [/rainyday: Find a rainy day backup](https://slashguide.com/rainyday/): Suggests indoor backup ideas when weather or plans fall through.
+- [/phrasebook: Learn a few useful phrases](https://slashguide.com/phrasebook/): Gives the handful of useful phrases for your trip.
+- [/etiquette: Learn the local manners](https://slashguide.com/etiquette/): Explains common local customs and manners for a place or setting.
+- [/jetlag: Ease jet lag](https://slashguide.com/jetlag/): Drafts a simple day-by-day plan to ease jet lag.
+- [/travelbudget: Budget a trip](https://slashguide.com/travelbudget/): Gives a rough trip budget by category, plus ways to save.
+- [/roadtrip: Plan a road trip](https://slashguide.com/roadtrip/): Drafts a day-by-day road trip plan within your daily driving limit.
+- [/museum: See a museum's highlights](https://slashguide.com/museum/): Drafts a short highlights route for a big museum.
+- [/doctorqs: Questions for my doctor](https://slashguide.com/doctorqs/): Lists questions to ask your doctor at an appointment.
+- [/visitprep: Prepare for a doctor visit](https://slashguide.com/visitprep/): Organizes your symptoms and history into a one-page visit summary.
+- [/labterms: Explain my lab results](https://slashguide.com/labterms/): Explains what the items on a lab report measure, in plain words.
+- [/medlist: Make a list of my medicines](https://slashguide.com/medlist/): Formats your medicines into a clean, printable table.
+- [/symptomlog: Track my symptoms](https://slashguide.com/symptomlog/): Creates a simple daily diary to track symptoms and possible triggers.
+- [/walkplan: Start a walking plan](https://slashguide.com/walkplan/): Drafts a gentle week-by-week walking plan.
+- [/sleep: Sleep better](https://slashguide.com/sleep/): Suggests practical habits for better sleep based on your routine.
+- [/insurance: Explain my health insurance](https://slashguide.com/insurance/): Explains health insurance terms and walks through a bill or statement.
+- [/caregiver: Plan care for a loved one](https://slashguide.com/caregiver/): Drafts a care checklist or weekly plan for a loved one.
+- [/calm: Calm down with a breathing exercise](https://slashguide.com/calm/): Guides you through a short breathing or calming exercise.
+- [/techhelp: Fix a tech problem](https://slashguide.com/techhelp/): Helps troubleshoot a tech problem with simple, numbered steps.
+- [/stepbystep: Walk me through it, one step at a time](https://slashguide.com/stepbystep/): Gives instructions one step at a time and waits for you.
+- [/screenshot: Explain what's on my screen](https://slashguide.com/screenshot/): Explains what's on your screen and what to tap next.
+- [/scamcheck: Check if it's a scam](https://slashguide.com/scamcheck/): Points out scam warning signs in a message or call.
+- [/passwords: Keep my accounts safe](https://slashguide.com/passwords/): Explains simple steps to keep your accounts safe.
+- [/wifi: Fix slow Wi-Fi](https://slashguide.com/wifi/): Suggests step-by-step fixes for slow or dropping Wi-Fi.
+- [/backup: Back up my photos and files](https://slashguide.com/backup/): Explains how to back up your photos and files, step by step.
+- [/newgadget: Set up a new device](https://slashguide.com/newgadget/): Gives a short day-one setup list for a new device.
+- [/whichbuy: Choose which device to buy](https://slashguide.com/whichbuy/): Helps you compare devices that fit your needs and budget.
+- [/settings: Find a setting on my device](https://slashguide.com/settings/): Shows where a setting usually is on your device, step by step.
+- [/explainbill: Explain my bill](https://slashguide.com/explainbill/): Explains each line of a bill and what may have changed.
+- [/budget: Make a monthly budget](https://slashguide.com/budget/): Builds a simple monthly budget from your income and costs.
+- [/formhelp: Help me fill in a form](https://slashguide.com/formhelp/): Explains a form field by field so you can fill it in.
+- [/cancelletter: Cancel a service](https://slashguide.com/cancelletter/): Drafts a clear, polite cancellation letter or email.
+- [/dispute: Dispute a wrong charge](https://slashguide.com/dispute/): Drafts a polite message disputing a wrong charge.
+- [/checklist: Make a checklist for a big task](https://slashguide.com/checklist/): Makes a checklist for a big task, organized by timeline.
+- [/organize: Organize my papers](https://slashguide.com/organize/): Suggests a simple system for organizing your papers and files.
+- [/questionstoask: Questions before I sign or buy](https://slashguide.com/questionstoask/): Lists questions to ask before you sign or buy something.
+- [/negotiate: Ask for a better price](https://slashguide.com/negotiate/): Drafts a short script to ask for a better price.
+- [/plainterms: Explain the fine print](https://slashguide.com/plainterms/): Summarizes fine print into key points in plain words.
+- [/email: Write a work email](https://slashguide.com/email/): Drafts a clear, ready-to-send work email from your notes.
+- [/tighten: Cut my draft to length](https://slashguide.com/tighten/): Shortens your draft to a target length, keeping the key points.
+- [/bluf: Put the main point first](https://slashguide.com/bluf/): Rewrites a message so the main point comes first.
+- [/followup: Send a polite follow-up](https://slashguide.com/followup/): Drafts a polite follow-up when you are waiting on someone.
+- [/pushback: Say no politely](https://slashguide.com/pushback/): Drafts a professional no or not-yet to a request.
+- [/tone: Check how it sounds](https://slashguide.com/tone/): Tells you how a message may come across and suggests edits.
+- [/escalate: Raise a problem with leadership](https://slashguide.com/escalate/): Drafts a calm, factual message raising a problem to leadership.
+- [/intro: Introduce two people](https://slashguide.com/intro/): Drafts a short email introducing two people to each other.
+- [/inbox: Sort my inbox](https://slashguide.com/inbox/): Sorts pasted subject lines into reply, delegate, or ignore.
+- [/agenda: Build a meeting agenda](https://slashguide.com/agenda/): Builds a timed meeting agenda around one clear goal.
+- [/prep: Prepare for a meeting](https://slashguide.com/prep/): Helps you prepare talking points and answers for a meeting.
+- [/minutes: Turn notes into minutes](https://slashguide.com/minutes/): Turns rough meeting notes into clean minutes.
+- [/actions: List who does what by when](https://slashguide.com/actions/): Pulls owners, tasks, and due dates from notes into a table.
+- [/recap: Write the meeting recap](https://slashguide.com/recap/): Drafts the follow-up email after a meeting.
+- [/meetingquestions: Questions to ask in a meeting](https://slashguide.com/meetingquestions/): Lists sharp questions to ask in a meeting or demo.
+- [/standup: Write my standup update](https://slashguide.com/standup/): Formats your update as done, next, and blocked.
+- [/icebreaker: Find an easy icebreaker](https://slashguide.com/icebreaker/): Suggests short, low-pressure icebreakers for a group.
+- [/facilitate: Plan a working session](https://slashguide.com/facilitate/): Plans how to run a working session, step by step.
+- [/needmeeting: Do we need a meeting?](https://slashguide.com/needmeeting/): Helps you decide if a meeting is needed or an email would do.
+- [/tldr: Sum it up to the length I want](https://slashguide.com/tldr/): Summarizes long text to the length you choose.
+- [/keypoints: Pull out the key points](https://slashguide.com/keypoints/): Pulls the main arguments and evidence from a text.
+- [/whatchanged: Show what changed](https://slashguide.com/whatchanged/): Compares two versions and lists what changed.
+- [/explainto: Explain it for my audience](https://slashguide.com/explainto/): Explains a topic in terms a specific audience understands.
+- [/glossary: Make a glossary of terms](https://slashguide.com/glossary/): Builds a plain-English glossary of terms from a document.
+- [/critique: Find the weak spots](https://slashguide.com/critique/): Points out weak spots in a proposal or argument.
+- [/faq: Turn a document into questions](https://slashguide.com/faq/): Turns a long document into questions and answers.
+- [/quotes: Find the best quotes](https://slashguide.com/quotes/): Finds the most quotable lines in a text, word for word.
+- [/readinglist: What should I read first?](https://slashguide.com/readinglist/): Suggests what to read to get up to speed on a topic.
+- [/briefing: Write a one-page brief](https://slashguide.com/briefing/): Writes a one-page brief for a busy reader.
+- [/decisionlog: Record a decision](https://slashguide.com/decisionlog/): Writes a short record of a decision, options, and reasons.
+- [/swot: Run a quick SWOT check](https://slashguide.com/swot/): Runs a quick SWOT check: strengths, weaknesses, opportunities, threats.
+- [/rootcause: Find the root cause](https://slashguide.com/rootcause/): Helps you investigate possible causes of a problem.
+- [/premortem: Imagine it failed](https://slashguide.com/premortem/): Imagines the project failed and lists why, with ways to prevent it.
+- [/options: Brainstorm my options](https://slashguide.com/options/): Brainstorms several possible approaches to a problem, within your limits.
+- [/weigh: Score my options](https://slashguide.com/weigh/): Scores your options against weighted criteria in a table.
+- [/devilsadvocate: Argue against my idea](https://slashguide.com/devilsadvocate/): Argues the strongest case against your position so you can prepare.
+- [/assumptions: Find the hidden assumptions](https://slashguide.com/assumptions/): Lists the hidden assumptions in a plan, ranked by risk.
+- [/tradeoffs: Show the tradeoffs](https://slashguide.com/tradeoffs/): Shows what you gain and give up with each choice.
+- [/formula: Write a spreadsheet formula](https://slashguide.com/formula/): Writes a spreadsheet formula and explains how it works.
+- [/fixformula: Fix a broken formula](https://slashguide.com/fixformula/): Helps find why a formula fails and suggests a fix.
+- [/pivot: Build a pivot table](https://slashguide.com/pivot/): Walks you step by step through building a pivot table.
+- [/cleandata: Tidy messy data](https://slashguide.com/cleandata/): Gives step-by-step instructions to tidy messy data.
+- [/chart: Pick the right chart](https://slashguide.com/chart/): Recommends the best chart type for your point and audience.
+- [/insights: Spot patterns in my data](https://slashguide.com/insights/): Points out possible patterns and questions in a small table.
+- [/regex: Write a text pattern](https://slashguide.com/regex/): Writes a pattern (regular expression) to find or clean text.
+- [/macro: Automate a spreadsheet task](https://slashguide.com/macro/): Drafts a simple script to automate a repeated spreadsheet task.
+- [/datacheck: Check my numbers before sharing](https://slashguide.com/datacheck/): Gives a checklist of sanity checks before you share numbers.
+- [/explaindata: Explain my numbers in plain words](https://slashguide.com/explaindata/): Turns your figures into two plain sentences for an audience.
+- [/outline: Outline it before I write](https://slashguide.com/outline/): Builds a structured outline before you write.
+- [/slides: Draft my slide titles](https://slashguide.com/slides/): Drafts slide titles with one key point each.
+- [/rewriteforaudience: Rewrite it for a new audience](https://slashguide.com/rewriteforaudience/): Rewrites a passage for a different audience and reading level.
+- [/headline: Suggest a title](https://slashguide.com/headline/): Suggests clear title or subject line options.
+- [/speakernotes: Write my speaker notes](https://slashguide.com/speakernotes/): Writes notes to say alongside each slide, timed to your limit.
+- [/sop: Write a step-by-step procedure](https://slashguide.com/sop/): Turns how you do a task into a step-by-step procedure.
+- [/proposal: Write a one-page proposal](https://slashguide.com/proposal/): Drafts a one-page proposal with the decision you need up front.
+- [/bio: Write a short bio](https://slashguide.com/bio/): Writes a short professional bio from your facts.
+- [/plainlanguage: Rewrite it in plain words](https://slashguide.com/plainlanguage/): Rewrites text without jargon, keeping the meaning.
+- [/prioritize: Rank my tasks](https://slashguide.com/prioritize/): Helps rank your tasks by impact, urgency, and time available.
+- [/weekplan: Plan my week](https://slashguide.com/weekplan/): Builds a realistic week plan around your meetings.
+- [/okr: Turn a goal into measurable results](https://slashguide.com/okr/): Turns a goal into objectives and measurable key results.
+- [/raci: Who does, decides and is told](https://slashguide.com/raci/): Drafts a table of who does, decides, advises, and is informed.
+- [/breakdown: Break a project into steps](https://slashguide.com/breakdown/): Breaks a big project into small, ordered steps.
+- [/timeline: Work back from a deadline](https://slashguide.com/timeline/): Builds a dated schedule working backward from your deadline.
+- [/eod: Write my end-of-day update](https://slashguide.com/eod/): Writes a short end-of-day update from your notes.
+- [/delegate: Hand off a task clearly](https://slashguide.com/delegate/): Writes a clear hand-off note for a task.
+- [/unstuck: Get started on a task I'm avoiding](https://slashguide.com/unstuck/): Helps you take a small first step on a task you're avoiding.
+- [/retro: Look back on a project](https://slashguide.com/retro/): Runs a short look-back after a project with lessons and actions.
 
 ## App slash commands
 - [/remind (Slack)](https://slashguide.com/remind/): Sets a reminder.

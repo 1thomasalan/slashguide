@@ -1,28 +1,29 @@
 #!/usr/bin/env python3
-"""Slash Guide library site generator (preview build, 2026-12-11).
+"""Slash Guide site generator, Calm design (live build, 2026-12-18; forked from sitegen_lib).
 
 Reads the researched and tested data in work/research/ and writes a plain static site to
 work/site-lib/ (never to site/). Re-runnable: drop new test files in work/research/
 (out_openai*.json, out_claude_*.json) and run again; a prompt shows "Tested on" only for
 models that actually ran and scored 4 or 5.
 
-Run:  python3 sitegen_lib/build.py
+Run:  python3 sitegen_calm/build.py   ->  work/site-calm/
 """
 import glob, html, json, os, re, shutil, subprocess, sys
 from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-GEN = ROOT / "sitegen_lib"
+GEN = ROOT / "sitegen_calm"
 ED = ROOT / "editions"
 RS = ROOT / "work" / "research"
 MOCK = ROOT / "work" / "library-mockup"
-FINAL = ROOT / "work" / "site-lib"
-OUT = ROOT / "work" / ".site-lib-building"   # built here, then swapped in, so a failed build never leaves a half site
+FINAL = ROOT / "work" / "site-calm"
+OUT = ROOT / "work" / ".site-calm-building"   # built here, then swapped in, so a failed build never leaves a half site
 OLD_ASSETS = ROOT / "site" / "assets"
 SITE_URL = "https://slashguide.com"
 DOMAIN = "slashguide.com"
 SITEMAP = []
+SHORT_JSON = Path(os.environ.get("SG_SHORT_TITLES", ROOT / "work" / "epic" / "calm-live" / "short_titles.json"))
 TITLES = {}
 sys.path[:0] = [str(ED), str(GEN)]
 
@@ -227,12 +228,46 @@ def icon(name, size=18):
     return (f'<svg class="i i-{name}" width="{size}" height="{size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
             f'stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{p}</svg>')
 
+# ---------------------------------------------------------------- Calm data (short titles, real answers, guard, example values)
+SHORT = {(r["cmd"], r["edition"]): r["title"] for r in json.loads(SHORT_JSON.read_text())}
+CALM = {(r["cmd"], r["edition"]): r for r in json.loads((GEN / "calm_answers.json").read_text())}
+CALM_LOG = []
+for x in AI:
+    k = (x["cmd"], x["edition"])
+    x["title"] = SHORT.get(k) or x["does"].rstrip(".")
+    if k not in SHORT: CALM_LOG.append(f"no short title for /{x['cmd']} ({x['edition']})")
+    c = CALM.get(k)
+    if not c: continue
+    if c["prompt"] != x["prompt"] or c["example"] != x["example"]:
+        CALM_LOG.append(f"/{x['cmd']} ({x['edition']}): prompt or example changed since make_answers.py ran; answer left out")
+        continue
+    for f in ("guard", "exv", "answer", "kept"):
+        if f in c: x[f] = c[f]
+
+GUARD_TOK = ("[blank]", "[need: what]")
+TOPIC_ORDER = []
+for x in AI:
+    if x["section"] not in TOPIC_ORDER: TOPIC_ORDER.append(x["section"])
+topic_id = lambda s: "t-" + re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
+
+def ai_href(x, rel):
+    """Each prompt row opens its own page; a slug shared by two prompts opens that prompt's own part of the page."""
+    multi = len([u for u in PAGES[x["slug"]] if u["kind"] == "ai"]) > 1
+    return f'{rel}{x["slug"]}/' + (f'#{x["edition"]}' if multi else "")
+
+# ---------------------------------------------------------------- icons used by the Calm pages
+I_COPY = '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>'
+I_OK = '<svg class="ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'
+I_BACK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>'
+I_CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.3l2.7 2.7L16 9.5"/></svg>'
+I_CHEV = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>'
+
 def copy_btn(text, label="Copy", cls="copy", show_label=True):
     return (f'<button class="{cls}" type="button" data-copy="{e(text)}">{icon("copy", 16)}{icon("check", 16)}'
             f'<span class="copy-l">{e(label)}</span></button>')
 
-# ---------------------------------------------------------------- page shell
-def page(title, desc, body, rel, path, cur="", crumbs=None, extra_ld=None, noindex=False):
+# ---------------------------------------------------------------- page shell (Calm, light only)
+def page(title, desc, body, rel, path, cur="", crumbs=None, extra_ld=None, noindex=False, body_cls=""):
     url = SITE_URL + path
     assert title not in TITLES, f"duplicate title {title} ({path} and {TITLES[title]})"
     TITLES[title] = path
@@ -246,11 +281,6 @@ def page(title, desc, body, rel, path, cur="", crumbs=None, extra_ld=None, noind
     if extra_ld:
         ld.append(extra_ld)
     ld_html = "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in ld)
-    def nl(href, label, key):
-        return f'<a href="{href}"{" aria-current=\"page\"" if cur == key else ""}>{label}</a>'
-    links = (nl(home + "#prompts", "Prompts", "prompts") + nl(home + "#skills", "Skills / Specialties", "skills")
-             + nl(home + "#apps", "App commands", "apps") + nl(rel + "how-to-use/#text-replacement", "Text shortcuts", "tx")
-             + nl(rel + "how-to-use/", "How to use", "how"))
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -267,59 +297,42 @@ def page(title, desc, body, rel, path, cur="", crumbs=None, extra_ld=None, noind
 <meta property="og:url" content="{url}">
 <meta property="og:image" content="{SITE_URL}/assets/cover-everyday.png">
 <meta name="twitter:card" content="summary">
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#111112" media="(prefers-color-scheme: dark)">
-<script>document.documentElement.classList.add("js");try{{var t=localStorage.getItem("sg-theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}}catch(e){{}}</script>
+<meta name="twitter:title" content="{e(title)}">
+<meta name="twitter:description" content="{e(desc)}">
+<meta name="theme-color" content="#ffffff">
+<script>document.documentElement.classList.add("js")</script>
 <link rel="icon" href="{rel}assets/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="{rel}assets/fonts/mono-600.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{rel}assets/style.css">
+<link rel="preload" href="{rel}assets/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{rel}assets/calm.css">
 <script src="https://cdn.usefathom.com/script.js" data-site="RBNLUJFB" defer></script>
 {ld_html}
 </head>
-<body>
+<body{f' class="{body_cls}"' if body_cls else ''}>
 <a class="skip" href="#main">Skip to content</a>
-<header class="nav">
-  <div class="wrap nav-in">
-    <a class="logo" href="{home}" aria-label="Slash Guide home"><b>/</b>slashguide</a>
-    <nav class="links" aria-label="Main">{links}</nav>
-    <div class="nav-r">
-      <a class="navbtn" href="{rel}downloads/">Free PDFs</a>
-      <a class="ib" href="{home}#search" aria-label="Search the library">{icon('search', 20)}</a>
-      <button class="ib theme" type="button" aria-label="Switch between light and dark mode">{icon('moon', 19)}{icon('sun', 19)}</button>
-      <details class="menu"><summary class="ib" aria-label="Menu">{icon('menu', 22)}</summary>
-        <nav class="menu-p" aria-label="Menu">{links}<a href="{rel}downloads/">Free PDFs</a></nav></details>
-    </div>
-  </div>
+<div class="wrap">
+<header class="top">
+<a class="mark" href="{home}" aria-label="Slash Guide home"><b>/</b>Slash Guide</a>
+<a class="otb" href="https://onetobetter.com" rel="noopener">A One to Better project</a>
 </header>
+</div>
 <main id="main">
 {body}
 </main>
+<div class="wrap">
 <footer class="foot">
-  <div class="wrap foot-in">
-    <div>
-      <a class="otb-wm" href="https://onetobetter.com" rel="noopener" aria-label="One to Better"><img class="otb-l" src="{rel}assets/otb-logo.png" width="40" height="40" alt=""><img class="otb-d" src="{rel}assets/otb-logo-dark.png" width="40" height="40" alt="" loading="lazy"><span aria-hidden="true">NE TO BETTER</span></a>
-      <p class="otb-tag">In pursuit of small improvements, better thinking, and a richer life.</p>
-      <a class="otb-proj" href="https://onetobetter.com" rel="noopener">A One to Better project</a>
-    </div>
-    <p class="fine">Free, copy-ready prompts and skills for AI chats, plus the slash commands built into everyday apps. AI answers vary and can be wrong, so check what matters. Not affiliated with or endorsed by OpenAI, Anthropic, Google, Microsoft, GitHub, Slack, Notion, Discord, Obsidian or Hark; names are trademarks of their owners. No ads, no cookies. Visits are counted by Fathom, a privacy-first analytics tool that collects no personal data.</p>
-  </div>
+<nav class="fnav" aria-label="Site"><a href="{home}#prompts">All prompts</a><a href="{home}#apps">Slash commands in your apps</a><a href="{rel}skills/grill-me/">Grill me skill</a><a href="{rel}how-to-use/">How to use a prompt</a><a href="{rel}downloads/">Free PDFs</a></nav>
+<p>Labels like /letter are just labels to help you find a prompt. They are not official commands in any AI tool. AI answers vary and can be wrong, so check what matters.</p>
+<p>Visits are counted by Fathom, a privacy-first analytics tool that collects no personal data. No cookies, no ads.</p>
+<p class="fine">Not affiliated with or endorsed by OpenAI, Anthropic, Google, Microsoft, GitHub, Slack, Notion, Discord, Obsidian or Hark; names are trademarks of their owners.</p>
+<p><a href="https://onetobetter.com" rel="noopener">A One to Better project</a></p>
 </footer>
-<script src="{rel}assets/app.js" defer></script>
+</div>
+<script src="{rel}assets/calm.js" defer></script>
 </body>
 </html>
 """
 
-def prompt_html(t):
-    head, sp, tail = t.partition(" ")
-    out = (f'<span class="cmd">{e(head)}</span>' if head.startswith("/") else e(head)) + (" " if sp else "")
-    for k, part in enumerate(re.split(r"(\[[^\]]+\])", tail)):
-        out += f'<mark class="ph">{e(part)}</mark>' if k % 2 else e(part)
-    return out.replace("\n", "<br>")
-
-def cmd_h1(cmd):
-    c = cmd if cmd.startswith("/") else "/" + cmd
-    return f'<span class="sl">/</span>{e(c[1:])}'
-
+# ---------------------------------------------------------------- helpers kept for the guide pages
 def works(tools, label="Works in"):
     return f'<div class="works">' + (f'<small>{label}</small>' if label else "") + "".join(f"<span>{e(t)}</span>" for t in tools) + "</div>"
 
@@ -344,242 +357,238 @@ def crumb(rel, items):
         out.append(f'<a href="{href}">{e(n)}</a>' if href else f'<span aria-current="page">{e(n)}</span>')
     return '<nav class="crumb" aria-label="Breadcrumb">' + '<span class="sep" aria-hidden="true">/</span>'.join(out) + "</nav>"
 
-# ---------------------------------------------------------------- text shortcut band
-PHONE_ROWS = [("tldr", "Summarize this text"), ("eli5", "Explain this simply"), ("bluf", "Rewrite so the main point"), ("grill", "Before you write anything")]
+def back(rel, label="All prompts", href=None):
+    return f'<a class="back" href="{href or (rel or "./") + "#prompts"}">{I_BACK}{e(label)}</a>'
 
-def tx_band_home():
-    rows = "".join(f'<div class="ph-row"><span>{e(t)}…</span><b>/{s}</b></div>' for s, t in PHONE_ROWS)
-    tl = next(x for x in AI if x["slug"] == "tldr")
-    exp = tl["prompt"].split(" ", 1)[1]
-    exp = exp[:110].rsplit(" ", 1)[0] + "…"
-    return f"""<section class="blk" id="text" aria-labelledby="tx-h"><div class="wrap"><div class="tx">
-<div>
-<h2 id="tx-h">Never hunt for a prompt again.</h2>
-<p>Your iPhone, iPad and Mac already have text replacement built in. Save a prompt once, type its short word in any app, and the full prompt appears.</p>
-<ol class="steps">
-<li><div>On iPhone, open Settings, General, Keyboard, Text Replacement and tap the plus sign.</div></li>
-<li><div>Paste the full prompt as the Phrase. Type the short word, like /tldr, as the Shortcut.</div></li>
-<li><div>Type /tldr and a space in ChatGPT, Claude, Copilot, Gemini or Hark. The full prompt appears.</div></li>
-</ol>
-<div class="txbtns"><a class="btn p" href="how-to-use/#iphone">iPhone steps</a><a class="btn" href="how-to-use/#mac">Mac steps</a><a class="btn" href="how-to-use/#android">Android and Windows</a></div>
-</div>
-<div class="phone" aria-hidden="true">
-<div class="ph-t">9:41</div>
-<div class="ph-h">Text Replacement</div>
-<div class="ph-rows">{rows}</div>
-<div class="typing">In ChatGPT you type <em>/tldr</em><div class="exp">{e(exp)}</div></div>
-</div>
-</div></div></section>"""
+# ---------------------------------------------------------------- the prompt, rendered so it reads without JavaScript
+def is_paste(t):
+    return t.lower().startswith("[paste")
 
-def tx_band_item(rel, short, text, phrase_preview):
-    return f"""<section id="shortcut" aria-labelledby="sc-h"><div class="tx sm">
-<div>
-<h2 id="sc-h">Type {e(short)} instead</h2>
-<p>Save the prompt once as a text shortcut. Then typing {e(short)} and a space writes the whole prompt for you, in any app.</p>
-<ol class="steps">
-<li><div>Tap Copy the phrase below. It is the prompt without the slash word.</div></li>
-<li><div>iPhone: Settings › General › Keyboard › Text Replacement › +. Mac: System Settings › Keyboard › Text Replacements.</div></li>
-<li><div>Paste it as the Phrase. Type <b>{e(short)}</b> as the Shortcut.</div></li>
-</ol>
-<div class="txbtns">{copy_btn(text.split(" ", 1)[1] if text.startswith("/") and " " in text else text, "Copy the phrase", "btn p")}<a class="btn" href="{rel}how-to-use/#text-replacement">Android and Windows</a></div>
+def blanks_html(s, prev_tail=""):
+    """Port of the Calm v2 promptHTML: blanks hold their token text so the prompt reads without JavaScript;
+    calm.js turns .blank into a typing field and .pblank into a paste box."""
+    parts = re.split(r"(\[[^\]]+\])", s)
+    out = ""
+    for i, t in enumerate(parts):
+        if i % 2 == 0:
+            if i > 0 and is_paste(parts[i - 1]) and not re.search(r"\n\s*$", parts[i - 2] if i >= 2 else "") and t.startswith("."):
+                out += '<span class="pdot">.</span>' + e(t[1:])
+            else:
+                out += e(t)
+            continue
+        before = parts[i - 1] if i >= 1 else ""
+        if is_paste(t):
+            block = 1 if re.search(r"\n\s*$", before) else 0
+            dot = 1 if (not block and (parts[i + 1] if i + 1 < len(parts) else "").startswith(".")) else 0
+            out += f'<span class="pblank" data-tok="{e(t)}" data-block="{block}" data-dot="{dot}">{e(t)}</span>'
+        elif t not in GUARD_TOK and not t.startswith("[need:"):
+            out += f'<span class="blank" data-tok="{e(t)}">{e(t)}</span>'
+        else:
+            out += e(t)
+    return out
+
+def prompt_body(x, uid):
+    text, html_ = x["prompt"], ""
+    ct = "/" + x["cmd"]
+    if text.startswith(ct):
+        html_ += f'<span class="cmd">{e(ct)}</span>'
+        text = text[len(ct):]
+    show_guard = x.get("guard") and x.get("answer") and x.get("kept", 0) > 0
+    if show_guard and x["guard"] in text:
+        a, _, b = text.partition(x["guard"])
+        html_ += (blanks_html(a) + f'<span class="guard" data-ans="ans-{uid}">{blanks_html(x["guard"])}</span>' + blanks_html(b))
+    else:
+        html_ += blanks_html(text)
+    return html_
+
+def answer_html(lines):
+    out = ""
+    for l in lines:
+        if l == "": out += '<p class="gap"></p>'
+        elif l == "…": out += '<p class="more" aria-label="Part of the answer is left out here">…</p>'
+        else: out += "<p>" + re.sub(r"\[[^\]]+\]", lambda m: f'<mark class="kept">{m.group(0)}</mark>', e(l)) + "</p>"
+    return out
+
+def toks(x):
+    return [t for t in re.findall(r"\[[^\]]+\]", x["prompt"]) if t not in GUARD_TOK and not t.startswith("[need:")]
+
+def row_html(x, rel, text=None):
+    hay = " ".join([x["cmd"], x["title"], x["does"], x["section"], ACR.get(x["slug"], "")]).lower()
+    return (f'<li data-q="{e(hay)}" data-sec="{topic_id(x["section"])}"><a href="{ai_href(x, rel)}">'
+            f'<span class="c">/{e(x["cmd"])}</span><span class="d">{e(text or x["title"])}</span></a></li>')
+
+def prompt_widget(x, rel, uid, multi):
+    tk = toks(x)
+    np_ = len([t for t in tk if is_paste(t)]); ni = len(tk) - np_
+    hint = ("Paste your text into the box, and tap a red blank to type. Anything you leave empty is copied as it is." if np_ and ni else
+            "Paste your text into the box, then copy the prompt." if np_ else
+            "Tap a red blank and type. Any blank you leave empty is copied as it is." if ni else
+            "Nothing to fill in. Copy it as it is.")
+    show_guard = x.get("guard") and x.get("answer") and x.get("kept", 0) > 0
+    tl = tested_line(x)
+    ans = ""
+    if x.get("answer"):
+        ans = f"""<section class="sec" aria-labelledby="h-ans-{uid}">
+<h{3 if multi else 2} id="h-ans-{uid}">What came back</h{3 if multi else 2}>
+<div class="src"><p>A real answer from Claude, given the example details.</p><details><summary>{I_CHEV}See the example</summary><div class="exbox">{e(x['example'])}</div></details></div>
+<div class="answer" id="ans-{uid}">{answer_html(x['answer'])}</div>
+{'<p class="lesson"><span class="s" aria-hidden="true">/</span>You did not give it, so it left a blank.</p>' if x.get('kept', 0) > 0 else ''}
+</section>"""
+    else:
+        ans = f"""<section class="sec" aria-labelledby="h-ex-{uid}">
+<h{3 if multi else 2} id="h-ex-{uid}">A filled-in example</h{3 if multi else 2}>
+<div class="exbox solo">{e(x['example'])}</div>
+</section>"""
+    chk = (f'<section class="sec" aria-labelledby="h-chk-{uid}"><h{3 if multi else 2} id="h-chk-{uid}">Before you send</h{3 if multi else 2}>'
+           f'<p class="check">{I_CHECK}<span>{e(x["check"])}</span></p></section>') if x.get("check", "").strip() else ""
+    notes = [(TOOL_LONG[k], x["platform_notes"][k]) for k in TAB_ORDER if x.get("platform_notes", {}).get(k)]
+    tips = ""
+    if notes:
+        tips = (f'<details class="tips"><summary>{I_CHEV}Notes for your AI tool</summary><dl>'
+                + "".join(f"<dt>{e(n)}</dt><dd>{e(v)}</dd>" for n, v in notes) + "</dl></details>")
+    hn = 3 if multi else 2
+    return f"""<div class="page-grid pw" data-uid="{uid}"{f' data-exv="{e(json.dumps(x["exv"], ensure_ascii=False))}"' if x.get('exv') else ''}>
+<div class="left">
+<section class="sec" aria-labelledby="h-prompt-{uid}">
+<h{hn} id="h-prompt-{uid}">Your prompt</h{hn}>
+<p class="hint js-only">{hint}</p>
+<p class="hint no-js">Copy the prompt below and replace each word in [brackets] with your own details.</p>
+<div class="prompt">{prompt_body(x, uid)}</div>
+{'<p class="ghint js-only">Tap the dotted sentence to see what it did in a real answer.</p>' if show_guard else ''}
+<div class="actions js-only">
+<button type="button" class="cbtn">{I_COPY}{I_OK}<span class="cbtn-t">Copy prompt</span></button>
+{'<button type="button" class="link fillex">Fill in the example</button>' if x.get('exv') else ''}
+<button type="button" class="link clearb" hidden>{'Clear my text' if np_ else 'Clear blanks'}</button>
 </div>
-<div class="kb" aria-hidden="true">
-<div class="lab2">Text Replacement</div>
-<div class="f"><small>Phrase</small>{e(phrase_preview)}</div>
-<div class="f"><small>Shortcut</small><b>{e(short)}</b></div>
+<p class="vh live" aria-live="polite"></p>
+{f'<p class="tested">{e(tl)}</p>' if tl else ''}
+{tips}
+</section>
 </div>
-</div></section>"""
+<div class="right">
+{ans}
+{chk}
+</div>
+</div>"""
 
 # ---------------------------------------------------------------- home
-SHOW = 4
+JOBS = [("Fix what you wrote", "Paste your own text and get it back corrected, shorter, or in the right tone.", "proofread", ["shorter", "tone", "warmer", "formal", "bluf", "plainlanguage"]),
+        ("Explain it to me", "Ask about a topic, a word, or a confusing letter, and get it in plain English.", "explain", ["eli5", "jargon", "quizme", "define"]),
+        ("Show me how", "Get steps for your own device or problem, one at a time if you like.", "stepbystep", ["techhelp", "fixit", "settings"])]
 
-def rows_html(xs, fn, label):
-    out = "".join(fn(x).replace('<li class="row"', '<li class="row x"', 1) if i >= SHOW else fn(x) for i, x in enumerate(xs))
-    btn = (f'<button class="grp-more" type="button" aria-expanded="false">Show all {len(xs)} {e(label)}</button>' if len(xs) > SHOW else "")
-    return f'<ul class="rows">{out}</ul>{btn}'
-
-def row_ai(x):
-    acr = ACR.get(x["slug"], "")
-    tips = "".join(f'<span class="tip" data-t="{k}"><b>{TOOL_NAME[k]} tip:</b> {e(v)}</span>' for k, v in x["platform_notes"].items() if v)
-    hay = " ".join([x["cmd"], x["does"], x["section"], ED_LABEL[x["edition"]], acr, x["asks_ai"], " ".join(x["give"]), "prompt"]).lower()
-    return (f'<li class="row" data-q="{e(hay)}" data-tools="hark chatgpt claude copilot gemini"><a class="row-a" href="{x["slug"]}/">'
-            f'<span class="cmd">/{e(x["cmd"])}</span><span class="d">{e(x["does"])}</span>{tips}</a>'
-            f'{copy_btn(x["prompt"], "Copy")}</li>')
-
-def row_app(x):
-    acr = ACR.get(x["slug"], "")
-    hay = " ".join([x["cmd"], x["does"], x["app"], acr, x["syntax"], "app command"]).lower()
-    return (f'<li class="row" data-q="{e(hay)}" data-tools=""><a class="row-a" href="{x["slug"]}/">'
-            f'<span class="cmd">/{e(x["cmd"])}</span><span class="d">{e(x["does"])}</span></a>'
-            f'{copy_btn(x["syntax"], "Copy")}</li>')
+def ai_by(cmd):
+    return next(x for x in AI if x["cmd"] == cmd)
 
 def home():
-    tl = next(x for x in AI if x["slug"] == "tldr")
-    rem = next(x for x in APPS if x["slug"] == "remind")
-    allt = [n for _, n in TOOLS]
-    chips = '<button class="chip" type="button" data-tool="all" aria-pressed="true">All tools</button>' + "".join(
-        f'<button class="chip" type="button" data-tool="{k}" aria-pressed="false">{n}</button>' for k, n in TOOLS)
-
-    prompts = ""
+    rel = ""
+    jobs = ""
+    for i, (h, s, f, rs) in enumerate(JOBS):
+        fx = ai_by(f)
+        jobs += (f'<section class="job" aria-labelledby="job{i}"><h2 id="job{i}">{e(h)}</h2><p class="js">{e(s)}</p>'
+                 f'<a class="feat" href="{ai_href(fx, rel)}"><span class="c">/{e(fx["cmd"])}</span><span class="t">{e(fx["title"])}</span><span class="d">{e(fx["does"])}</span></a>'
+                 f'<ul class="rows jrows">' + "".join(f'<li><a href="{ai_href(ai_by(c), rel)}"><span class="c">/{e(c)}</span><span class="d">{e(ai_by(c)["title"])}</span></a></li>' for c in rs) + "</ul></section>")
+    chips = '<button class="chip" type="button" data-sec="all" aria-pressed="true">All</button>' + "".join(
+        f'<button class="chip" type="button" data-sec="{topic_id(s)}" aria-pressed="false">{e(s)}</button>' for s in TOPIC_ORDER)
+    groups = ""
     for ed, sname, xs in SECTIONS:
-        prompts += (f'<div class="grp" id="{sec_id(ed, sname)}"><h3 class="grp-h">{e(sname)}<span class="ed">{ED_LABEL[ed]}</span></h3>'
-                    + rows_html(xs, row_ai, sname + " prompts") + "</div>")
+        groups += (f'<section class="group" id="{sec_id(ed, sname)}" data-sec="{topic_id(sname)}"><h3>{e(sname)}</h3><ul class="rows">'
+                   + "".join(row_html(x, rel) for x in xs) + "</ul></section>")
     apps = ""
     for a in APP_ORDER:
         xs = [x for x in APPS if x["app"] == a]
         meta = APP_META[a]
-        note = meta.get("prereq") or ""
-        if a == "GitHub Copilot":
-            note = "This is GitHub Copilot, the coding assistant, not Microsoft Copilot. " + note.replace(" This is GitHub Copilot, not Microsoft Copilot.", "")
-        apps += (f'<div class="grp" id="app-{APP_ID[a]}"><h3 class="grp-h">{e(a)}<a href="{e(meta["source"])}" rel="noopener">Official list {icon("ext", 14)}</a></h3>'
+        note = "This is GitHub Copilot, the coding assistant, not Microsoft Copilot." if a == "GitHub Copilot" else ""
+        apps += (f'<details class="appg" id="app-{APP_ID[a]}"><summary>{I_CHEV}<span class="an">{e(a)}</span><span class="ac">{len(xs)} commands</span></summary>'
                  + (f'<p class="grp-n">{e(note)}</p>' if note else "")
-                 + rows_html(xs, row_app, a + " commands") + "</div>")
-
-    gm_hay = "grill me skill specialty interview questions before writing claude chatgpt copilot gemini hark skill.md"
-    body = f"""
-<section class="hero"><div class="wrap">
-<h1>Copy it once. Type <span>/tldr</span> forever.</h1>
-<p class="lede">Free artificial intelligence (AI) prompts and skills for Hark, ChatGPT, Claude, Copilot and Gemini, plus the slash commands built into apps like Slack and Notion. Copy what you need, or save it as a text shortcut on your phone or computer.</p>
+                 + '<ul class="rows">' + "".join(
+                     f'<li><a href="{x["slug"]}/"><span class="c">/{e(x["cmd"])}</span><span class="d">{e(x["does"].split(". ")[0].rstrip("."))}</span></a></li>' for x in xs)
+                 + f'</ul><p class="grp-src"><a href="{e(meta["source"])}" rel="noopener">{e(a)}\'s own list of commands</a></p></details>')
+    body = f"""<div class="wrap">
+<section class="hero">
 <form class="search" id="search" role="search" onsubmit="return false">
-<label class="vh" for="q">Search the library</label>
-<span class="k" aria-hidden="true">/</span>
-<input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="Search, like email or recipe">
-<kbd title="Press / to search">/</kbd>
+<span class="sl" aria-hidden="true">/</span>
+<label class="vh" for="q">Search prompts by name or task</label>
+<input id="q" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" placeholder="proofread, explain">
+<span class="caret" aria-hidden="true"></span>
+<button class="clear" id="clr" type="button" aria-label="Clear search"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
 </form>
-<div class="filt"><p class="filt-l" id="filt-l">Show what works in</p><div class="chips" role="group" aria-labelledby="filt-l">{chips}</div></div>
-<p class="count" id="count" aria-live="polite" hidden></p>
-<p class="empty" id="empty" hidden>Nothing matches that yet. Try a simpler word, like <button type="button" data-try="email">email</button> or <button type="button" data-try="recipe">recipe</button>.</p>
-</div></section>
-
-<section class="blk" aria-labelledby="kinds-h"><div class="wrap">
-<h2 id="kinds-h">What's in the library?</h2>
-<p class="h2s">Three kinds of things, each one ready to copy or download.</p>
-<div class="types">
-<a class="type" href="#prompts"><span class="ic">{icon('slash', 22)}</span><h3>Prompts</h3><p>Short words like /tldr and /eli5 that stand for a full prompt. Copy, paste, done.</p><p class="n">{N_PROMPTS} prompts in {N_TOPICS} topics</p></a>
-<a class="type" href="#skills"><span class="ic">{icon('spark', 22)}</span><h3>Skills / Specialties</h3><p>Instruction files you install once. Claude, ChatGPT, Copilot and Gemini call them skills; Hark calls them specialties.</p><p class="n">{N_SKILLS} skill, SKILL.md download</p></a>
-<a class="type" href="#apps"><span class="ic">{icon('app', 22)}</span><h3>App slash commands</h3><p>The real commands built into Slack, Notion, Discord, Obsidian, Teams and GitHub Copilot.</p><p class="n">{N_APPS} commands in {N_APPNAMES} apps</p></a>
-</div></div></section>
-
-<section class="blk" aria-labelledby="start-h" style="padding-top:8px"><div class="wrap">
-<h2 id="start-h">Where should I start?</h2>
-<p class="h2s">One of each. Every item shows which tools it works in.</p>
-<div class="cards">
-<article class="card"><p class="tag">{icon('slash', 16)} Prompt</p><h3><a href="tldr/"><span class="m">/tldr</span> Too Long; Didn't Read</a></h3><p>{e(tl['does'])}</p>{works(allt, "")}<div class="acts">{copy_btn(tl['prompt'], 'Copy prompt', 'btn p')}<a class="btn" href="tldr/">See example</a></div></article>
-<article class="card"><p class="tag">{icon('spark', 16)} Skill / Specialty</p><h3><a href="skills/grill-me/">Grill me</a></h3><p>Has the AI interview you, one question at a time, before it writes anything.</p>{works(["Claude", "ChatGPT", "Copilot", "Gemini", "Hark"], "")}<div class="acts"><a class="btn p" href="skills/grill-me/SKILL.md" download>{icon('download', 16)} Download .md</a><a class="btn" href="skills/grill-me/#install">How to install</a></div></article>
-<article class="card"><p class="tag">{icon('app', 16)} Slack command</p><h3><a href="remind/"><span class="m">/remind</span> in Slack</a></h3><p>{e(rem['does'].split('. ')[0])}.</p>{works(["Slack"], "")}<div class="acts">{copy_btn(rem['syntax'], 'Copy', 'btn p')}<a class="btn" href="remind/">See limits</a></div></article>
-</div></div></section>
-
-<section class="shelf" id="prompts" aria-labelledby="pr-h"><div class="wrap">
-<div class="shelf-h"><h2 id="pr-h">Prompts</h2><p class="count"><span class="shelf-n">{N_PROMPTS}</span> prompts</p></div>
-<p class="h2s">Each one works in Hark, ChatGPT, Claude, Copilot and Gemini. The slash word is a label, not a built-in command: the full prompt does the work. Pick a tool above to see its tips.</p>
-{prompts}
-</div></section>
-
-<section class="shelf" id="skills" aria-labelledby="sk-h"><div class="wrap">
-<div class="shelf-h"><h2 id="sk-h">Skills / Specialties</h2><p class="count"><span class="shelf-n">{N_SKILLS}</span> skill</p></div>
-<p class="h2s">Install a skill once and the AI follows it whenever it fits. Hark calls these specialties.</p>
-<div class="grp"><ul class="rows">
-<li class="row" data-q="{gm_hay}" data-tools="hark chatgpt claude copilot gemini"><a class="row-a" href="skills/grill-me/"><span class="cmd">Grill me</span><span class="d">The AI interviews you, one question at a time, before it writes anything.</span></a><a class="copy" href="skills/grill-me/SKILL.md" download>{icon('download', 16)}<span class="copy-l">SKILL.md</span></a></li>
-</ul></div>
-</div></section>
-
-<section class="shelf" id="apps" aria-labelledby="ap-h"><div class="wrap">
-<div class="shelf-h"><h2 id="ap-h">App slash commands</h2><p class="count"><span class="shelf-n">{N_APPS}</span> commands</p></div>
-<p class="h2s">Real commands built into each app, checked against the app's own help pages. Type them in the app's message box or editor.</p>
-{apps}
-<p class="alsokey">On a website? Press the / key on YouTube, GitHub or Gmail to jump to search. <a href="search-key/">How the / key works</a></p>
-</div></section>
-
-{tx_band_home()}
-
-<section class="blk" aria-labelledby="what-h"><div class="wrap two">
-<div class="qa">
-<h2 id="what-h">What is a slash shortcut?</h2>
-<p class="h2s" style="margin-bottom:0">A short word, like /tldr, that stands for a full prompt.</p>
-<h3>Is /tldr a built-in command?</h3>
-<p>No. No AI app has a built-in /tldr. The slash word is a label that helps you remember the prompt. Paste the full prompt, or set up a text shortcut so typing /tldr writes it for you.</p>
-<h3>Why does a menu pop up when I type /?</h3>
-<p>ChatGPT, Claude, Copilot at work and Gemini use the slash for their own menus. The safest fix is to paste the whole prompt instead of typing the slash first. <a class="inl" href="how-to-use/#slash-menu">More on the slash menu</a></p>
+<div class="lead">
+<h1 class="line">Type <span class="k">/</span>. Get it done.</h1>
+<p class="sub">Tested prompts for artificial intelligence (AI) chat tools. Here is one at work.</p>
 </div>
-<div class="qa">
-<h3 style="margin-top:6px">Which AI tools does it work in?</h3>
-<p>Every prompt works in Hark, ChatGPT, Claude, Microsoft Copilot and Google Gemini. Where a tool needs something different, the prompt's page says so.</p>
-<h3>Are the prompts tested?</h3>
-<p>Each prompt was checked by hand, and most were run on a real AI model. A prompt's page shows which models it was tested on, and only lists a model when the answer was good.</p>
-<h3>How do I save a prompt to reuse?</h3>
-<p>Each AI tool has its own way, from Projects to skills. <a class="inl" href="how-to-use/#save">See the steps for your tool</a></p>
+<figure class="pdemo" id="demo" aria-labelledby="demo-cap">
+<p class="dhead"><span class="dc">/proofread</span><span class="dt">Fix spelling and grammar</span></p>
+<p class="dl">You wrote</p>
+<p class="before">Had a <span class="x">grate</span> time at the lake this <span class="x">weekend, the</span> kids caught <span class="x">there</span> first <span class="x">fish and</span> we <span class="x">didnt</span> want to leave!</p>
+<p class="dl">What came back</p>
+<p class="after">Had a <b>great</b> time at the lake this <b>weekend. The</b> kids caught <b>their</b> first <b>fish, and</b> we <b>didn't</b> want to leave!</p>
+<figcaption id="demo-cap">A real answer from Claude, trimmed to the fixed line.</figcaption>
+<a class="rbtn" href="proofread/">Use <span class="k">/proofread</span></a>
+</figure>
+<script>(function(){{var d=document.getElementById('demo');if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;d.classList.add('pre');var x=d.querySelectorAll('.x');x.forEach(function(e,i){{e.style.transitionDelay=(i*120)+'ms'}});setTimeout(function(){{d.classList.remove('pre');d.querySelector('.after').style.transitionDelay='650ms'}},350)}})();</script>
+<p class="cite">Most writing help people ask AI for is fixing their own text, not writing from scratch. <a href="https://www.nber.org/papers/w34255" rel="noopener">Source: National Bureau of Economic Research (NBER), 2025</a></p>
+</section>
+<div class="jobs" id="jobs">{jobs}</div>
+<h2 class="libhead" id="prompts">All {N_PROMPTS} prompts</h2>
+<section class="lib libgrid" aria-labelledby="prompts">
+<div class="chips js-only" id="chips" role="group" aria-label="Topics">{chips}</div>
+<div>
+<p class="status" id="status" aria-live="polite">Grouped by topic</p>
+<div class="list" id="list">{groups}</div>
+<div class="results" id="results" hidden></div>
+<div class="empty" id="empty" hidden><p>Nothing matches that. Try a shorter word, or <button type="button" id="reset">show every prompt</button>.</p></div>
 </div>
-</div></section>
-
-<section class="blk"><div class="wrap"><div class="pdfs">
-<div><h2>Free PDF editions</h2><p>Every prompt in a printable Portable Document Format (PDF) file. Print them, pin them by your desk, share them with your team. No email needed.</p>
-<a class="btn p" href="downloads/">{icon('download', 18)} Get the free PDFs</a></div>
-<div class="covers" aria-hidden="true"><img src="assets/cover-everyday.png" width="300" height="388" alt=""><img src="assets/cover-work.png" width="300" height="388" alt=""></div>
-</div></div></section>
-"""
+</section>
+<section class="extra" id="apps" aria-labelledby="apps-h">
+<h2 class="libhead" id="apps-h">Slash commands in your apps</h2>
+<p class="sub">These are different: real commands built into Slack, Notion, Discord, Obsidian, Microsoft Teams and GitHub Copilot, checked against each app's own help pages. Type them in the app's message box or editor.</p>
+<div class="appgs">{apps}</div>
+<p class="sub alsokey">On a website? Press the / key on YouTube, GitHub or Gmail to jump to search. <a href="search-key/">How the / key works</a></p>
+</section>
+<section class="extra" id="skills" aria-labelledby="more-h">
+<h2 class="libhead" id="more-h">More from Slash Guide</h2>
+<ul class="rows morel">
+<li><a href="skills/grill-me/"><span class="c">Grill me</span><span class="d">A skill that has the AI interview you, one question at a time, before it writes anything</span></a></li>
+<li><a href="how-to-use/"><span class="c">How to use</span><span class="d">Paste a prompt in any AI tool, avoid the / menu, and make /tldr type the whole prompt</span></a></li>
+<li><a href="downloads/"><span class="c">Free PDFs</span><span class="d">Every prompt in a printable Portable Document Format (PDF) file, no email needed</span></a></li>
+</ul>
+</section>
+</div>"""
     ld = {"@context": "https://schema.org", "@type": "WebSite", "name": "Slash Guide", "url": SITE_URL + "/",
           "potentialAction": {"@type": "SearchAction", "target": SITE_URL + "/?q={search_term_string}", "query-input": "required name=search_term_string"}}
-    return page("Slash Guide: free AI prompts, skills and app slash commands",
-                f"{N_PROMPTS} free, tested AI prompts and a skill for Hark, ChatGPT, Claude, Copilot and Gemini, plus {N_APPS} slash commands for Slack, Notion, Discord, Obsidian, Teams and GitHub Copilot.",
-                body, "", "/", "", None, ld)
+    return page("Slash Guide: fix it, explain it, show me how",
+                f"{N_PROMPTS} tested prompts for AI chat tools, led by the three things people ask AI for most: fixing what they wrote, explaining things, and showing how.",
+                body, "", "/", "", None, ld, body_cls="home")
 
-# ---------------------------------------------------------------- AI prompt use block
-def ai_use(x, lvl, rel):
-    h = f"h{lvl}"
-    cls = ' class="sh"' if lvl == 3 else ""
-    slug = x["slug"]
-    give = "".join(f"<li>{e(g)}</li>" for g in x["give"])
-    needs = ""
-    if x.get("needs"):
-        needs = f'<div class="callout"><p><b>You need:</b> {e(x["needs"])}</p>' + (f'<p>{e(x["fallback"])}</p>' if x.get("fallback") else "") + "</div>"
-    notes = [(k, TOOL_LONG[k], f'<p>{e(x["platform_notes"][k])}</p>') for k in TAB_ORDER if x["platform_notes"].get(k)]
-    uid = f'{slug}-{x["edition"]}'
-    if notes:
-        tips = (f'<section><{h}{cls}>Does it work differently in my AI tool?</{h}>'
-                f'<p class="h2s">Only where a tool needs something extra. Everywhere else, paste the prompt and send.</p>'
-                + tabs(uid, notes, "Tips by AI tool")
-                + f'<p class="howlink">New to this? <a href="{rel}how-to-use/">How to use a prompt in any AI tool</a></p></section>')
-    else:
-        tips = (f'<section><{h}{cls}>Does it work differently in my AI tool?</{h}>'
-                f'<p>No. Paste it into Hark, ChatGPT, Claude, Copilot or Gemini and send. Answers vary a little by tool.</p>'
-                f'<p class="howlink">New to this? <a href="{rel}how-to-use/">How to use a prompt in any AI tool</a></p></section>')
-    srcs = ""
-    if x.get("sources"):
-        srcs = (f'<section><{h}{cls}>Where do the tool tips come from?</{h}><div class="srcs">'
-                + "".join(f'<a href="{e(u)}" rel="noopener">{e(re.sub(r"^https?://", "", u))}</a>' for u in x["sources"]) + "</div></section>")
-    return f"""<section><{h}{cls}>What does it do?</{h}><p>{e(x['asks_ai'])}</p></section>
-<section><{h}{cls}>The full prompt</{h}>
-<div class="box"><div class="fbar"><span>Copy, paste, then fill in the <mark class="ph">[brackets]</mark></span><div class="mini">{copy_btn(x['prompt'], 'Copy prompt')}</div></div>
-<p class="ptext">{prompt_html(x['prompt'])}</p></div></section>
-<section><{h}{cls}>What should I give it?</{h}><ul class="give">{give}</ul>{needs}</section>
-<section><{h}{cls}>What does a filled-in example look like?</{h}>
-<div class="box"><div class="fbar"><span>Example</span><div class="mini">{copy_btn(x['example'], 'Copy example')}</div></div>
-<p class="ptext">{prompt_html(x['example'])}</p></div></section>
-{tips}
-<section><{h}{cls}>What should I check?</{h}><div class="callout chk"><p>{e(x['check'])}</p></div></section>
-{srcs}"""
+# ---------------------------------------------------------------- prompt and app command pages
+MULTI_H1 = {"reply": "Reply to a message or an email", "prosandcons": "Weigh the pros and cons"}
 
-def app_use(x, lvl, rel):
+def app_block(x, rel, lvl):
     h = f"h{lvl}"
-    cls = ' class="sh"' if lvl == 3 else ""
     meta = APP_META[x["app"]]
-    pre = ""
-    if meta.get("prereq"):
-        pre = f'<div class="callout"><p><b>Before you start:</b> {e(meta["prereq"])}</p></div>'
-    srcs = "".join(f'<a href="{e(u)}" rel="noopener">{e(re.sub(r"^https?://", "", u))}</a>' for u in x["sources"])
-    pd = (f'<section><{h}{cls}>Is it different on phone or desktop?</{h}><p>{e(x["platform_differences"])}</p></section>'
+    pre = f'<p class="note"><b>Before you start:</b> {e(meta["prereq"])}</p>' if meta.get("prereq") else ""
+    srcs = "".join(f'<li><a href="{e(u)}" rel="noopener">{e(re.sub(r"^https?://", "", u))}</a></li>' for u in x["sources"])
+    pd = (f'<section class="sec"><{h}>Is it different on phone or desktop?</{h}><p>{e(x["platform_differences"])}</p></section>'
           if x.get("platform_differences") else "")
-    return f"""<section><{h}{cls}>How do I type it?</{h}>
-<div class="box"><div class="fbar"><span>{e(x['app'])} syntax</span><div class="mini">{copy_btn(x['syntax'], 'Copy')}</div></div>
-<p class="ptext m">{e(x['syntax'])}</p></div>
-<p class="ptip">Words in [brackets] are yours to fill in. Leave out the brackets.</p></section>
-<section><{h}{cls}>Where do I type it?</{h}><p>{e(x['where'])}</p>{pre}</section>
-<section><{h}{cls}>Example</{h}>
-<div class="box"><div class="fbar"><span>Example</span><div class="mini">{copy_btn(x['example'], 'Copy example')}</div></div>
-<p class="ptext m">{e(x['example'])}</p></div></section>
-<section><{h}{cls}>What are the limits?</{h}><p>{e(x['limits'])}</p></section>
+    return f"""<div class="page-grid">
+<div class="left">
+<section class="sec"><{h}>How do I type it?</{h}>
+<p class="hint">Words in [brackets] are yours to fill in. Leave out the brackets.</p>
+<div class="prompt mono">{e(x['syntax'])}</div>
+<div class="actions">{copy_btn(x['syntax'], 'Copy command', 'cbtn')}</div>
+</section>
+<section class="sec"><{h}>Example</{h}><div class="exbox solo mono">{e(x['example'])}</div><div class="actions">{copy_btn(x['example'], 'Copy example', 'link')}</div></section>
+</div>
+<div class="right">
+<section class="sec"><{h}>Where do I type it?</{h}><p>{e(x['where'])}</p>{pre}</section>
+<section class="sec"><{h}>What are the limits?</{h}><p>{e(x['limits'])}</p></section>
 {pd}
-<section><{h}{cls}>Where is this from?</{h}><p>A real command built into {e(x['app'])}, checked against its own help pages on 2026-12-11.</p><div class="srcs" style="margin-top:10px">{srcs}</div></section>"""
+<section class="sec"><{h}>Where is this from?</{h}><p>A real command built into {e(x['app'])}, checked against its own help pages on 2026-12-11.</p><ul class="srcl">{srcs}</ul></section>
+</div>
+</div>"""
+
+def more_rows(rows_html_, heading):
+    return f'<section class="sec more pend" aria-label="{e(heading)}"><h2>{e(heading)}</h2><ul class="rows">{rows_html_}</ul></section>'
 
 def related_ai(x, n=4):
     xs = next(s[2] for s in SECTIONS if (s[0], s[1]) == (x["edition"], x["section"]))
@@ -589,102 +598,69 @@ def related_ai(x, n=4):
 def item_page(slug, uses):
     rel = "../"
     first = uses[0]
-    multi = len(uses) > 1
     cmd = "/" + first["cmd"]
     acr = ACR.get(slug, "")
     ai_uses = [u for u in uses if u["kind"] == "ai"]
     app_uses = [u for u in uses if u["kind"] == "app"]
-    # header
-    if first["kind"] == "ai":
-        crumbs_v = [("Library", "../"), ("Prompts", "../#prompts"), (first["section"], f"../#{sec_id(first['edition'], first['section'])}"), (cmd, None)]
-        crumbs_ld = [("Library", "/"), ("Prompts", "/#prompts"), (cmd, f"/{slug}/")]
-        tl = " · ".join(dict.fromkeys(t for t in (tested_line(u) for u in ai_uses) if t))
-        tested = f'<p class="tested">{icon("badge", 18)}{e(tl)}</p>' if tl else ""
-        wk = works([n for _, n in TOOLS]) + (works([u["app"] for u in app_uses], "Also a command in") if app_uses else "")
-        acts = (copy_btn(first["prompt"], "Copy prompt", "btn p")
-                + f'<a class="btn" href="#shortcut">Save as text shortcut <kbd>{e(cmd)}</kbd></a>'
-                + f'<a class="btn" href="../how-to-use/">How to use a prompt {icon("arrow", 16)}</a>')
-        lede = first["does"]
-    else:
-        a = first["app"]
-        crumbs_v = [("Library", "../"), ("App commands", "../#apps"), (a, f"../#app-{APP_ID[a]}"), (cmd, None)]
-        crumbs_ld = [("Library", "/"), ("App commands", "/#apps"), (cmd, f"/{slug}/")]
-        tested = ""
-        wk = works([u["app"] for u in uses], "Built into")
-        acts = (copy_btn(first["syntax"], "Copy command", "btn p")
-                + f'<a class="btn" href="{e(first["sources"][0])}" rel="noopener">{e(a)} help page {icon("ext", 16)}</a>'
-                + f'<a class="btn" href="../#app-{APP_ID[a]}">All {e(a)} commands {icon("arrow", 16)}</a>')
-        lede = first["does"]
-    # main
-    main = ""
-    for u in uses:
-        if multi:
-            lab = USE_LABEL[u["edition"]] if u["kind"] == "ai" else f"In {u['app']}"
-            if u["kind"] == "ai" and len(ai_uses) == 1:
-                lab = "As an AI prompt"
-            main += f'<h2 class="use-h">{e(lab)}</h2>'
-            if u is not first:
-                main += f'<p class="lede" style="margin:-8px 0 24px">{e(u["does"])}</p>'
-        main += ai_use(u, 3 if multi else 2, rel) if u["kind"] == "ai" else app_use(u, 3 if multi else 2, rel)
     if ai_uses:
-        p0 = ai_uses[0]["prompt"]
-        prev = p0.split(" ", 1)[1] if " " in p0 else p0
-        main += tx_band_item(rel, cmd, p0, prev[:70].rsplit(" ", 1)[0] + "…")
-    # aside
-    if first["kind"] == "ai":
-        tl_short = "Not yet" if not any(tested_line(u) for u in ai_uses) else ", ".join(dict.fromkeys(FAMILY[f] for u in ai_uses for f in passed(u)))
-        glance = (f'<dt>Type</dt><dd>Prompt</dd><dt>Topic</dt><dd>{e(first["section"])}</dd>'
-                  f'<dt>Edition</dt><dd>{" and ".join(dict.fromkeys(ED_LABEL[u["edition"]] for u in ai_uses))}</dd>'
-                  f'<dt>Text shortcut</dt><dd><span class="m">{e(cmd)}</span></dd><dt>Tested on</dt><dd>{e(tl_short)}</dd><dt>Cost</dt><dd>Free</dd>')
-        rels = related_ai(first)
-        rel_html = "".join(f'<a class="rel" href="../{r["slug"]}/"><b>/{e(r["cmd"])}</b><small>{e(r["does"])}</small></a>' for r in rels)
-        more = f'<a class="more" href="../#{sec_id(first["edition"], first["section"])}">All {e(first["section"])} prompts {icon("arrow", 16)}</a>'
-        honest = ('<p class="credit">The slash word is a label, not a built-in command. The full prompt does the work, '
-                  'and answers vary by tool. <a href="../how-to-use/#slash-menu">Why a menu may pop up</a></p>')
-        side_h = f"More {e(first['section'].lower())} prompts" if False else f"More in {e(first['section'])}"
+        a0 = ai_uses[0]
+        multi = len(ai_uses) > 1
+        h1 = MULTI_H1.get(slug) if multi else a0["title"]
+        dek = "" if multi else f'<p class="dek">{e(a0["does"])}</p>'
+        topic = '<p class="topics">' + "".join(dict.fromkeys(f'<a class="topic" href="../#{sec_id(u["edition"], u["section"])}">{e(u["section"])}</a>' for u in ai_uses)) + "</p>"
+        main = ""
+        for u in ai_uses:
+            uid = f'{slug}-{u["edition"]}'
+            if multi:
+                main += (f'<section class="usehead" id="{u["edition"]}" aria-labelledby="uh-{uid}"><p class="label sm">{e(USE_LABEL[u["edition"]])}</p>'
+                         f'<h2 id="uh-{uid}">{e(u["title"])}</h2><p class="dek">{e(u["does"])}</p></section>')
+            main += prompt_widget(u, rel, uid, multi)
+        for u in app_uses:
+            main += (f'<section class="usehead" id="app" aria-labelledby="uh-app"><p class="label sm">Also a command in {e(u["app"])}</p>'
+                     f'<h2 id="uh-app">{e(cmd)} in {e(u["app"])}</h2><p class="dek">{e(u["does"])}</p></section>' + app_block(u, rel, 3))
+        rels = related_ai(a0)
+        more = more_rows("".join(row_html(r, rel) for r in rels), f"More in {a0['section']}")
+        more += f'<p class="moreall"><a href="../#{sec_id(a0["edition"], a0["section"])}">All {e(a0["section"])} prompts</a></p>'
+        head = f"""<header class="phead">
+<p class="label">{e(cmd)}{f' <span class="acr">{e(acr)}</span>' if acr else ''}</p>
+<h1>{e(h1)}</h1>
+{dek}
+{topic}
+</header>"""
+        body = f'<div class="wrap ppage">{back(rel)}{head}{main}{more}</div>'
+        acr_t = f" ({acr})" if acr else ""
+        title = f"{h1} ({cmd}) · Slash Guide"
+        does = " ".join(u["does"] for u in ai_uses)
+        desc = f"{cmd}{acr_t}: {does} A tested, copy-ready AI prompt: fill in the blanks, copy it, and see a real answer."
+        crumbs_ld = [("Slash Guide", "/"), ("Prompts", "/#prompts"), (cmd, f"/{slug}/")]
+        body_cls = "prompt-page"
     else:
         a = first["app"]
-        glance = (f'<dt>Type</dt><dd>Built-in command</dd><dt>App</dt><dd>{" and ".join(dict.fromkeys(e(u["app"]) for u in uses))}</dd>'
-                  f'<dt>Checked</dt><dd>2026-12-11</dd><dt>Cost</dt><dd>Free with the app</dd>')
         sib = [x for x in APPS if x["app"] == a]
         i = sib.index(first)
         rels = (sib[i + 1:] + sib[:i])[:4]
-        rel_html = "".join(f'<a class="rel" href="../{r["slug"]}/"><b>/{e(r["cmd"])}</b><small>{e(r["does"].split(". ")[0].rstrip("."))}.</small></a>' for r in rels)
-        more = f'<a class="more" href="../#app-{APP_ID[a]}">All {e(a)} commands {icon("arrow", 16)}</a>'
-        honest = ""
-        side_h = f"More in {e(a)}"
-    acr_html = f'<p class="acr-l">{e(acr)}</p>' if acr else ""
-    body = f"""<div class="wrap">
-{crumb(rel, crumbs_v)}
-<header class="head">
-<div>
-<h1 class="m">{cmd_h1(cmd)}</h1>
-{acr_html}
-<p class="lede">{e(lede)}</p>
-{wk}
-{tested}
-</div>
-<div class="side-acts">{acts}</div>
-</header>
-<div class="body">
-<article class="main">{main}</article>
-<aside class="side">
-<div class="sbox"><h2>At a glance</h2><dl class="glance">{glance}</dl></div>
-<div class="sbox"><h2>{side_h}</h2>{rel_html}{more}</div>
-{honest}
-</aside>
-</div></div>"""
-    # title + description
-    acr_t = f" ({acr})" if acr else ""
-    if first["kind"] == "ai":
-        title = f"{cmd}{acr_t}: {first['does'].rstrip('.')} | Slash Guide"
-        desc = f"{cmd}{acr_t}: {first['does']} Free copy-ready AI prompt with an example and tips for ChatGPT, Claude, Copilot, Gemini and Hark."
-    else:
+        rows = "".join(f'<li><a href="../{r["slug"]}/"><span class="c">/{e(r["cmd"])}</span><span class="d">{e(r["does"].split(". ")[0].rstrip("."))}</span></a></li>' for r in rels)
         apps_s = " and ".join(dict.fromkeys(u["app"] for u in uses))
+        main = ""
+        for u in uses:
+            if len(uses) > 1:
+                main += f'<section class="usehead"><p class="label sm">In {e(u["app"])}</p><h2>{e(cmd)} in {e(u["app"])}</h2><p class="dek">{e(u["does"])}</p></section>'
+            main += app_block(u, rel, 3 if len(uses) > 1 else 2)
+        head = f"""<header class="phead">
+<p class="label">{e(apps_s)} command</p>
+<h1 class="mono-h">{e(cmd)}{f' <span class="acr">{e(acr)}</span>' if acr else ''}</h1>
+{'' if len(uses) > 1 else f'<p class="dek">{e(first["does"])}</p>'}
+<a class="topic" href="../#app-{APP_ID[a]}">All {e(a)} commands</a>
+</header>"""
+        more = more_rows(rows, f"More in {a}")
+        body = f'<div class="wrap ppage">{back(rel, "All app commands", "../#apps")}{head}{main}{more}</div>'
+        acr_t = f" ({acr})" if acr else ""
         title = f"{cmd} in {apps_s}{acr_t}: {first['does'].split('. ')[0].rstrip('.')} | Slash Guide"
         desc = f"How to use {cmd} in {apps_s}: syntax, where to type it, limits and an example, checked against the official help pages."
+        crumbs_ld = [("Slash Guide", "/"), ("App commands", "/#apps"), (cmd, f"/{slug}/")]
+        body_cls = "app-page"
     if len(desc) > 300: desc = desc[:297].rsplit(" ", 1)[0] + "…"
-    return page(title, desc, body, rel, f"/{slug}/", "prompts" if first["kind"] == "ai" else "apps", crumbs_ld)
+    return page(title, desc, body, rel, f"/{slug}/", "", crumbs_ld, body_cls=body_cls)
 
 # ---------------------------------------------------------------- search-key (the / key on websites)
 def search_key_page():
@@ -986,19 +962,19 @@ def downloads():
 
 # ---------------------------------------------------------------- small pages
 def not_found():
-    body = """<div class="wrap nf"><h1>/404</h1><p>That page isn't here. The shortcut may have a different name now.</p>
-<a class="btn p" id="home" href="/">Search the library</a></div>"""
+    body = """<div class="wrap nf"><p class="label">/404</p><h1>That page isn't here</h1><p class="dek">The shortcut may have a different name now. Search the prompts to find it.</p>
+<a class="rbtn" id="home" href="/#search">Search the prompts</a></div>"""
     return page("Page not found | Slash Guide", "This page is not on Slash Guide. Search the library of AI prompts, skills and app commands.",
                 body, "/", "/404.html", "", None, None, noindex=True)
 
 def removed(slug, why):
-    body = f"""<div class="wrap nf"><h1>/{e(slug)}</h1><p>{e(why)}</p>
-<a class="btn p" href="../#app-discord">See the Discord commands</a></div>"""
+    body = f"""<div class="wrap nf"><p class="label">/{e(slug)}</p><h1>This command was removed</h1><p class="dek">{e(why)}</p>
+<a class="rbtn" href="../#app-discord">See the Discord commands</a></div>"""
     return page(f"/{slug} was removed | Slash Guide", f"/{slug} is no longer listed as a built-in Discord command.", body, "../", f"/{slug}/", "apps", None, None, noindex=True)
 
 def renamed(old, new):
-    links = " or ".join(f'<a class="inl" href="../{n}/">/{n}</a>' for n in new)
-    body = f'<div class="wrap nf"><h1>/{e(old)}</h1><p>This shortcut now has clearer names: {links}.</p></div>'
+    links = " or ".join(f'<a href="../{n}/">/{n}</a>' for n in new)
+    body = f'<div class="wrap nf"><p class="label">/{e(old)}</p><h1>This shortcut has new names</h1><p class="dek">Try {links}.</p></div>'
     return page(f"/{old} has new names | Slash Guide", f"/{old} is now " + ", ".join("/" + n for n in new) + ".", body, "../", f"/{old}/", "", None, None, noindex=True)
 
 def redirect_stub(new):
@@ -1009,8 +985,8 @@ def redirect_stub(new):
 
 def llms_txt():
     L = ["# Slash Guide", "",
-         f"> Free, copy-ready AI prompts ({N_PROMPTS}) and skills for Hark, ChatGPT, Claude, Microsoft Copilot and Google Gemini, plus {N_APPS} built-in slash commands for Slack, Notion, Discord, Obsidian, Microsoft Teams and GitHub Copilot. A One to Better project.", "",
-         "AI slash shortcuts such as /tldr are labels for a full prompt, not built-in commands of any AI app. Each prompt page has the full prompt, an example, what to give it, what to check, and tool-specific tips. App command pages are checked against each app's official help pages.", "",
+         f"> Free, tested AI prompts ({N_PROMPTS}) and a skill for Hark, ChatGPT, Claude, Microsoft Copilot and Google Gemini, plus {N_APPS} built-in slash commands for Slack, Notion, Discord, Obsidian, Microsoft Teams and GitHub Copilot. A One to Better project.", "",
+         "AI slash shortcuts such as /tldr are labels for a full prompt, not built-in commands of any AI app. Each prompt page has the full prompt with blanks to fill in, a real answer from a test run where one exists, and what to check before you send. App command pages are checked against each app's official help pages.", "",
          "## Guides", f"- [How to use a prompt in any AI tool]({SITE_URL}/how-to-use/): paste and run, the / menu, saving prompts, text replacement on iPhone, Mac, Android and Windows",
          f"- [Grill me skill]({SITE_URL}/skills/grill-me/): a SKILL.md that makes the AI interview you before writing; install steps for Claude, ChatGPT, Copilot, Gemini and Hark",
          f"- [Free PDF editions]({SITE_URL}/downloads/)", "", "## Prompts"]
@@ -1018,7 +994,8 @@ def llms_txt():
     for x in AI:
         if x["slug"] in seen: continue
         seen.add(x["slug"])
-        L.append(f"- [/{x['cmd']}]({SITE_URL}/{x['slug']}/): {x['does']}")
+        us = [u for u in PAGES[x["slug"]] if u["kind"] == "ai"]
+        L.append(f"- [/{x['cmd']}: {MULTI_H1.get(x['slug'], x['title'])}]({SITE_URL}/{x['slug']}/): " + " ".join(u["does"] for u in us))
     L += ["", "## App slash commands"]
     for x in APPS:
         if x["slug"] in seen: continue
@@ -1042,8 +1019,8 @@ def assets():
         shutil.copy(OLD_ASSETS / f, a / f)
     for pdf in ("slash-guide-everyday.pdf", "slash-guide-work.pdf"):
         shutil.copy(ED / pdf, OUT / "downloads" / pdf)
-    shutil.copy(GEN / "style.css", a / "style.css")
-    shutil.copy(GEN / "app.js", a / "app.js")
+    shutil.copy(GEN / "calm.css", a / "calm.css")
+    shutil.copy(GEN / "calm.js", a / "calm.js")
     g = OUT / "skills" / "grill-me"; g.mkdir(parents=True, exist_ok=True)
     (g / "SKILL.md").write_text(GM_SKILL)
     shutil.copy(MOCK / "grill-me.zip", g / "grill-me.zip")
@@ -1051,6 +1028,8 @@ def assets():
 def write(p, text):
     p.parent.mkdir(parents=True, exist_ok=True)
     p.write_text(text)
+
+ROBOTS = f"User-agent: *\nAllow: /\nDisallow: /next/\nSitemap: {SITE_URL}/sitemap.xml\n"
 
 def main():
     if OUT.exists():
@@ -1083,16 +1062,17 @@ def main():
     write(OUT / "404.html", not_found())
     write(OUT / ".nojekyll", "")
     write(OUT / "CNAME", DOMAIN + "\n")
-    write(OUT / "robots.txt", f"User-agent: *\nAllow: /\nSitemap: {SITE_URL}/sitemap.xml\n")
+    write(OUT / "robots.txt", ROBOTS)
     write(OUT / "llms.txt", llms_txt())
     write(OUT / "sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
           + "".join(f"  <url><loc>{SITE_URL}{p}</loc><lastmod>{date.today().isoformat()}</lastmod></url>\n" for p in SITEMAP) + "</urlset>\n")
     if FINAL.exists():
         shutil.rmtree(FINAL)
     OUT.rename(FINAL)
-    n_tested = sum(1 for x in AI if tested_line(x))
+    n_ans = sum(1 for x in AI if x.get("answer"))
     print(f"built {len(PAGES)} item pages ({len({x['slug'] for x in AI})} prompt pages, {N_APPS} app commands), {len(SITEMAP)} sitemap URLs -> {FINAL}")
-    print(f"prompts with a Tested line: {n_tested}/{N_PROMPTS}; test files: " + "; ".join(TEST_LOG))
+    print(f"prompts with a real answer: {n_ans}/{N_PROMPTS}; short titles: {sum(1 for x in AI if (x['cmd'], x['edition']) in SHORT)}/{N_PROMPTS}")
+    for l in CALM_LOG: print("note:", l)
 
 if __name__ == "__main__":
     main()
