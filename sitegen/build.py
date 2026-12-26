@@ -31,6 +31,7 @@ import beginners_data as BD  # noqa: E402
 import knowledge_data as KD  # noqa: E402
 import apps_data as AD  # noqa: E402
 import shorts as SH  # noqa: E402
+import shortcut as SC  # noqa: E402
 
 e = lambda s: html.escape(str(s), quote=True)
 ACR = {}
@@ -417,6 +418,55 @@ def row_html(x, rel, text=None):
     return (f'<li data-q="{e(hay)}" data-sec="{topic_id(x["section"])}"><a href="{ai_href(x, rel)}">'
             f'<span class="c">/{e(x["cmd"])}</span><span class="d">{e(text or x["title"])}</span></a></li>')
 
+# ---------------------------------------------------------------- keyboard shortcut step (calm v3)
+SC_SRC = {"apple": "https://support.apple.com/en-us/104995",
+          "apple_sync": "https://support.apple.com/guide/iphone/use-text-replacements-iph6d01d862/ios",
+          "samsung": "https://www.samsung.com/us/support/answer/ANS10013525",
+          "gboard": "https://support.google.com/gboard/answer/10742542"}
+SC_REPORT = []
+
+def path_steps(*parts):
+    return " <i aria-hidden=\"true\">&gt;</i> ".join(f"<b>{e(p)}</b>" for p in parts)
+
+def shortcut_step(x, uid, multi):
+    text, status, notes = SC.convert(x["prompt"], x["cmd"])
+    code = ";" + x["cmd"] + ("work" if multi and x["edition"] == "work" else "")
+    SC_REPORT.append({"cmd": x["cmd"], "edition": x["edition"], "code": code, "status": status, "notes": notes,
+                      "chars": len(text), "shortcut_text": text})
+    sa = lambda k, label: f'<a href="{SC_SRC[k]}" rel="noopener">{label}</a>'
+    m = re.search(r"At the end I give: (.*?)\. (?:Words in round brackets refer to these\. )?Here is my text:$", text)
+    after_line = (f'<p class="kbd-after">After it appears, add: {e(m.group(1))}.</p>' if m else
+                  '<p class="kbd-after">After it appears, paste or type your text.</p>')
+    return f"""<details class="kbd" id="kbd-{uid}">
+<summary>{I_CHEV}<span>Use this often? Make your phone type it for you.</span></summary>
+<div class="kbd-in">
+<p>Save this version once as a keyboard shortcut. Then type <code class="sc">{e(code)}</code> in any app and your phone writes the whole prompt. It ends with "Here is my text:", so you add your part after it.</p>
+<p class="kbd-l">Shortcut version</p>
+<div class="prompt sc-text" id="sct-{uid}">{e(text)}</div>
+{after_line}
+<div class="actions"><button type="button" class="sbtn" data-copy="{e(text)}">{I_COPY}{I_OK}<span class="copy-l">Copy shortcut version</span></button></div>
+<p>Suggested shortcut: <code class="sc">{e(code)}</code>. Why not <code class="sc">/</code>? AI apps open their own menu when you type /.</p>
+<h4>iPhone and iPad</h4>
+<ol class="steps">
+<li><div>Open {path_steps("Settings", "General", "Keyboard", "Text Replacement")}, then tap <b>+</b>.</div></li>
+<li><div>Paste the shortcut version in <b>Phrase</b>.</div></li>
+<li><div>Type <code class="sc">{e(code)}</code> in <b>Shortcut</b>, then tap <b>Save</b>.</div></li>
+</ol>
+<p class="kbd-n">Line breaks become spaces, which is fine for a prompt. {sa("apple", "Source: Apple")}</p>
+<h4>Mac</h4>
+<p class="kbd-n">The same Text Replacement syncs to your Mac through iCloud when both use the same Apple Account. {sa("apple_sync", "Source: Apple")}</p>
+<h4>Samsung Keyboard</h4>
+<ol class="steps">
+<li><div>Open {path_steps("Settings", "General management", "Samsung Keyboard settings", "Text shortcuts")}, then tap <b>+</b>.</div></li>
+<li><div>Type <code class="sc">{e(code)}</code> as the shortcut, paste the shortcut version as the expanded phrase, and tap <b>Add</b>.</div></li>
+<li><div>Type <code class="sc">{e(code)}</code>, then tap the suggestion above the keyboard.</div></li>
+</ol>
+<p class="kbd-n">Menus vary by model. {sa("samsung", "Source: Samsung")}</p>
+<h4>Gboard</h4>
+<p class="kbd-n">Gboard's own shortcuts are too short to hold a full prompt. Pin it to your clipboard instead: copy the shortcut version, open the clipboard on Gboard, touch and hold the prompt, then tap <b>Pin</b>. {sa("gboard", "Source: Google")}</p>
+</div>
+</details>"""
+
 def prompt_widget(x, rel, uid, multi):
     tk = toks(x)
     np_ = len([t for t in tk if is_paste(t)]); ni = len(tk) - np_
@@ -462,6 +512,7 @@ def prompt_widget(x, rel, uid, multi):
 </div>
 <p class="vh live" aria-live="polite"></p>
 {f'<p class="tested">{e(tl)}</p>' if tl else ''}
+{shortcut_step(x, uid, multi)}
 {tips}
 </section>
 </div>
@@ -478,6 +529,11 @@ JOBS = [("Fix what you wrote", "Paste your own text and get it back corrected, s
 
 def ai_by(cmd):
     return next(x for x in AI if x["cmd"] == cmd)
+
+# Hero copy (calm v3, live 2026-12-26); see work/epic/calm-v3/plan.md
+HERO_H1 = "Prompt shortcuts for everyday jobs."
+HERO_SUB = (f"{N_PROMPTS} tested prompts for ChatGPT, Claude, Gemini and Copilot. "
+            "Copy one, add your text, paste it.")
 
 def home():
     rel = ""
@@ -505,30 +561,34 @@ def home():
                  + f'</ul><p class="grp-src"><a href="{e(meta["source"])}" rel="noopener">{e(a)}\'s own list of commands</a></p></details>')
     body = f"""<div class="wrap">
 <section class="hero">
+<div class="lead">
+<h1 class="line">{HERO_H1}</h1>
+<p class="sub">{HERO_SUB}</p>
+</div>
 <form class="search" id="search" role="search" onsubmit="return false">
 <span class="sl" aria-hidden="true">/</span>
-<label class="vh" for="q">Search prompts by name or task</label>
-<input id="q" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" placeholder="proofread, explain">
-<span class="caret" aria-hidden="true"></span>
+<label class="vh" for="q">Search prompts by task or name</label>
+<input id="q" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" placeholder="What do you need help with?">
 <button class="clear" id="clr" type="button" aria-label="Clear search"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
 </form>
-<div class="lead">
-<h1 class="line">Type <span class="k">/</span>. Get it done.</h1>
-<p class="sub">Tested prompts for artificial intelligence (AI) chat tools. Here is one at work.</p>
-</div>
 <figure class="pdemo" id="demo" aria-labelledby="demo-cap">
 <p class="dhead"><span class="dc">/proofread</span><span class="dt">Fix spelling and grammar</span></p>
+<div class="ba">
 <p class="dl">You wrote</p>
 <p class="before">Had a <span class="x">grate</span> time at the lake this <span class="x">weekend, the</span> kids caught <span class="x">there</span> first <span class="x">fish and</span> we <span class="x">didnt</span> want to leave!</p>
 <p class="dl">What came back</p>
 <p class="after">Had a <b>great</b> time at the lake this <b>weekend. The</b> kids caught <b>their</b> first <b>fish, and</b> we <b>didn't</b> want to leave!</p>
+</div>
+<div class="dfoot">
 <figcaption id="demo-cap">A real answer from Claude, trimmed to the fixed line.</figcaption>
 <a class="rbtn" href="proofread/">Use <span class="k">/proofread</span></a>
+</div>
 </figure>
 <script>(function(){{var d=document.getElementById('demo');if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;d.classList.add('pre');var x=d.querySelectorAll('.x');x.forEach(function(e,i){{e.style.transitionDelay=(i*120)+'ms'}});setTimeout(function(){{d.classList.remove('pre');d.querySelector('.after').style.transitionDelay='650ms'}},350)}})();</script>
 <p class="cite">Most writing help people ask AI for is fixing their own text, not writing from scratch. <a href="https://www.nber.org/papers/w34255" rel="noopener">Source: National Bureau of Economic Research (NBER), 2025</a></p>
 </section>
 <div class="jobs" id="jobs">{jobs}</div>
+<p class="cite-m">Most writing help people ask AI for is fixing their own text, not writing from scratch. <a href="https://www.nber.org/papers/w34255" rel="noopener">Source: National Bureau of Economic Research (NBER), 2025</a></p>
 <h2 class="libhead" id="prompts">All {N_PROMPTS} prompts</h2>
 <section class="lib libgrid" aria-labelledby="prompts">
 <div class="chips js-only" id="chips" role="group" aria-label="Topics">{chips}</div>
@@ -549,15 +609,15 @@ def home():
 <h2 class="libhead" id="more-h">More from Slash Guide</h2>
 <ul class="rows morel">
 <li><a href="skills/grill-me/"><span class="c">Grill me</span><span class="d">A skill that has the AI interview you, one question at a time, before it writes anything</span></a></li>
-<li><a href="how-to-use/"><span class="c">How to use</span><span class="d">Paste a prompt in any AI tool, avoid the / menu, and make /tldr type the whole prompt</span></a></li>
+<li><a href="how-to-use/"><span class="c">How to use</span><span class="d">Paste a prompt in any AI tool, avoid the / menu, and make ;tldr type the whole prompt</span></a></li>
 <li><a href="downloads/"><span class="c">Free PDFs</span><span class="d">Every prompt in a printable Portable Document Format (PDF) file, no email needed</span></a></li>
 </ul>
 </section>
 </div>"""
     ld = {"@context": "https://schema.org", "@type": "WebSite", "name": "Slash Guide", "url": SITE_URL + "/",
           "potentialAction": {"@type": "SearchAction", "target": SITE_URL + "/?q={search_term_string}", "query-input": "required name=search_term_string"}}
-    return page("Slash Guide: fix it, explain it, show me how",
-                f"{N_PROMPTS} tested prompts for AI chat tools, led by the three things people ask AI for most: fixing what they wrote, explaining things, and showing how.",
+    return page("Slash Guide: prompt shortcuts for everyday jobs",
+                f"{N_PROMPTS} tested prompts for ChatGPT, Claude, Gemini and Copilot. Copy one, add your text, paste it. Fix what you wrote, get things explained, and get step-by-step help.",
                 body, "", "/", "", None, ld, body_cls="home")
 
 # ---------------------------------------------------------------- prompt and app command pages
@@ -747,7 +807,7 @@ def grill_me():
 </div>
 <div class="side-acts">
 {copy_btn(GM_SKILL, "Copy the skill", "btn p")}
-<a class="btn" href="#shortcut">Add as text shortcut <kbd>/grill</kbd></a>
+<a class="btn" href="#shortcut">Add as text shortcut <kbd>;grill</kbd></a>
 <a class="btn" href="SKILL.md" download>Download .md <kbd>SKILL.md</kbd></a>
 </div>
 </header>
@@ -777,16 +837,16 @@ def grill_me():
 </section>
 <section id="shortcut"><div class="tx sm">
 <div>
-<h2>No install? Type /grill.</h2>
+<h2>No install? Type ;grill.</h2>
 <p>Works in any AI chat. Save it once on your iPhone or Mac and it expands to the full prompt.</p>
 <ol class="steps">
 <li><div>Tap <b>Copy prompt</b>.</div></li>
 <li><div>iPhone: Settings › General › Keyboard › Text Replacement › +. Mac: System Settings › Keyboard › Text Replacements.</div></li>
-<li><div>Paste it as the Phrase. Type <b>/grill</b> as the Shortcut.</div></li>
+<li><div>Paste it as the Phrase. Type <b>;grill</b> as the Shortcut.</div></li>
 </ol>
 <div class="txbtns">{copy_btn(GM_PROMPT, "Copy prompt", "btn p")}<a class="btn" href="{rel}how-to-use/#text-replacement">Android and Windows</a></div>
 </div>
-<div class="kb" aria-hidden="true"><div class="lab2">Text Replacement</div><div class="f"><small>Phrase</small>Before you write anything, interview me one question at a time…</div><div class="f"><small>Shortcut</small><b>/grill</b></div></div>
+<div class="kb" aria-hidden="true"><div class="lab2">Text Replacement</div><div class="f"><small>Phrase</small>Before you write anything, interview me one question at a time…</div><div class="f"><small>Shortcut</small><b>;grill</b></div></div>
 </div></section>
 <section>
 <h2>What's in the skill?</h2>
@@ -796,7 +856,7 @@ def grill_me():
 </section>
 </article>
 <aside class="side">
-<div class="sbox"><h2>At a glance</h2><dl class="glance"><dt>Type</dt><dd>Skill / Specialty</dd><dt>Text shortcut</dt><dd><span class="m">/grill</span></dd><dt>File</dt><dd>SKILL.md, under 1 KB</dd><dt>Best for</dt><dd>Emails, plans, briefs</dd><dt>Cost</dt><dd>Free</dd></dl></div>
+<div class="sbox"><h2>At a glance</h2><dl class="glance"><dt>Type</dt><dd>Skill / Specialty</dd><dt>Text shortcut</dt><dd><span class="m">;grill</span></dd><dt>File</dt><dd>SKILL.md, under 1 KB</dd><dt>Best for</dt><dd>Emails, plans, briefs</dd><dt>Cost</dt><dd>Free</dd></dl></div>
 <div class="sbox"><h2>Pairs well with</h2>{pairs}</div>
 <p class="credit">Our plain-English version of an idea from Matt Pocock's open <a href="{SRC['matt']}" rel="noopener">grill-me skill</a> (MIT license).</p>
 </aside>
@@ -862,7 +922,8 @@ def how_to_use():
     tr = PL["text_replacement"]
     ip, mac = tr["iphone"], tr["mac"]
     andr, win = tr.get("android_gboard") or tr.get("android") or {}, tr["windows"]
-    mac_steps = [e(s) for s in mac["steps"]]
+    semi = lambda t: t.replace("/tldr", ";tldr")   # keyboard shortcuts start with ; not / (AI apps open a menu on /)
+    mac_steps = [e(semi(s)) for s in mac["steps"]]
     menu = PL["slash_menu"]
     sm_rows = [("ChatGPT", "Opens a menu of actions for the chat (web) or app commands (desktop)."),
                ("Claude", "Opens a menu of options, commands and your skills."),
@@ -878,8 +939,8 @@ def how_to_use():
 {crumb(rel, [("Library", "../"), ("How to use", None)])}
 <header class="head" style="grid-template-columns:1fr"><div>
 <h1>How to use a prompt in any AI tool</h1>
-<p class="lede">A shortcut like /tldr is not a button inside an artificial intelligence (AI) app. It is a short word that stands for a full prompt. Paste the full prompt, or set up your phone or computer so typing /tldr writes it for you.</p>
-<nav class="toc" aria-label="On this page"><a href="#paste">Paste and run</a><a href="#slash-menu">The / menu</a><a href="#save">Save to reuse</a><a href="#text-replacement">Text shortcuts</a></nav>
+<p class="lede">A label like /tldr is not a button inside an artificial intelligence (AI) app. It is a short name for a full prompt. Paste the full prompt, or set up your phone or computer so typing ;tldr writes it for you.</p>
+<nav class="toc" aria-label="On this page"><a href="#paste">Paste and run</a><a href="#slash-menu">The / menu</a><a href="#save">Save to reuse</a><a href="#text-replacement">Keyboard shortcuts</a></nav>
 </div></header>
 <div class="guide">
 <section id="paste" aria-labelledby="paste-h">
@@ -896,7 +957,7 @@ def how_to_use():
 <p><b>Paste the whole prompt. Don't type the slash first.</b> When the full prompt goes in at once, no menu gets in the way.</p></div>
 {sm_tbl}
 <h3 style="margin:26px 0 10px">If a menu still opens</h3>
-{ol(["Keep typing, or press Space.", "Don't press Enter while a menu item is highlighted. Enter may pick the item instead of sending.", "Using a text shortcut? Type /tldr and a space, then check the box shows the full prompt before you send.", "If a tool keeps grabbing the slash, paste the prompt from a notes app."])}
+{ol(["Keep typing, or press Space.", "Don't press Enter while a menu item is highlighted. Enter may pick the item instead of sending.", "Using a keyboard shortcut? Start it with ; instead of /, for example ;tldr, so the menu never opens.", "If a tool keeps grabbing the slash, paste the prompt from a notes app."])}
 <p class="note">Sources: {", ".join(f'<a href="{e(u)}" rel="noopener">{e(re.sub(r"^https?://", "", u).split("/")[0] + " (" + u.rstrip("/").split("/")[-1].split("?")[0].replace(".md", "").replace("-", " ")[:40] + ")")}</a>' for u in sm_src)}</p>
 </section>
 <section id="save" aria-labelledby="save-h">
@@ -905,18 +966,20 @@ def how_to_use():
 {save_tabs}
 </section>
 <section id="text-replacement" aria-labelledby="tr-h">
-<h2 id="tr-h">How do I make /tldr type the whole prompt?</h2>
-<p class="h2s">Use your device's text replacement. Save the prompt once, then type its short word in any app.</p>
+<h2 id="tr-h">How do I make my phone type a whole prompt?</h2>
+<p class="h2s">Use your keyboard's text replacement. Save the prompt once, then type its short code in any app. Start the code with ; rather than /, because AI apps open their own menu when you type /.</p>
+<p>Every prompt page has a <b>shortcut version</b> under "Use this often?". It ends with "Here is my text:", so nothing needs filling in mid-sentence after it appears.</p>
 <div class="dev">
-<div id="iphone"><h3>iPhone and iPad</h3>{ol([e(s) for s in ip['steps']])}
-<p class="note">To sync to your other Apple devices, turn on iCloud Drive and use the same Apple Account. Apple doesn't state a length limit or whether line breaks are kept, so test long prompts. {src_a(ip['source'], 'Apple: Use text replacements')}</p></div>
+<div id="iphone"><h3>iPhone and iPad</h3>{ol([e(semi(s)) for s in ip['steps']])}
+<p class="note">Line breaks in the prompt become spaces. To sync to your other Apple devices, turn on iCloud Drive and use the same Apple Account. {src_a('https://support.apple.com/en-us/104995', 'Apple: Text Replacement')}, {src_a(ip['source'], 'Apple: sync')}</p></div>
 <div id="mac"><h3>Mac</h3>{ol(mac_steps)}
 <p class="note">Apple says text replacement doesn't work in every app. Turn off "Use smart quotes and dashes" if your prompt has two hyphens in a row. {src_a((mac.get('sources') or [mac.get('source', '')])[0], 'Apple: Replace text on Mac')}</p></div>
+<div id="samsung"><h3>Samsung Keyboard</h3>
+{ol(["Open Settings, General management, Samsung Keyboard settings, Text shortcuts.", "Tap +.", "Type ;tldr as the shortcut and paste the full prompt as the expanded phrase, then tap Add.", "Type ;tldr and tap the suggestion above the keyboard."])}
+<p class="note">Menus vary by model; older phones list it under Language and input. {src_a('https://www.samsung.com/us/support/answer/ANS10013525', 'Samsung: Text shortcuts')}</p></div>
 <div id="android"><h3>Android (Gboard)</h3>
-<p><b>Google's own way: pin the prompt to your clipboard.</b></p>{ol([e(s) for s in pin.get('steps', [])])}
-<p class="note">{src_a(pin.get('source', ''), 'Google: Gboard clipboard')}</p>
-<p style="margin-top:18px"><b>A shortcut that types it for you.</b></p><span class="pending">Not on Google's current help pages. Check on your phone</span>
-{ol([e(s) for s in andr_steps])}</div>
+<p>Gboard's own shortcuts are too short to hold a full prompt. <b>Pin the prompt to your clipboard instead.</b></p>{ol([e(s) for s in pin.get('steps', [])])}
+<p class="note">{src_a(pin.get('source', ''), 'Google: Gboard clipboard')}</p></div>
 <div id="windows"><h3>Windows</h3>
 <p>Windows has no built-in text replacement for every app. The official option is to pin prompts in clipboard history.</p>
 {ol([e(s) for s in win['clipboard_history']['steps']])}
@@ -926,7 +989,7 @@ def how_to_use():
 <p class="note" style="margin-top:40px">Checked against each company's help pages on {e(PL['checked'])}.</p>
 </div></div>"""
     return page("How to use an AI prompt in ChatGPT, Claude, Copilot, Gemini and Hark | Slash Guide",
-                "Step-by-step: paste and run a prompt, avoid the / menu, save a prompt to reuse, and make /tldr type the full prompt on iPhone, Mac, Android and Windows.",
+                "Step-by-step: paste and run a prompt, avoid the / menu, save a prompt to reuse, and make ;tldr type the full prompt on iPhone, Mac, Samsung, Android and Windows.",
                 body, rel, "/how-to-use/", "how", [("Library", "/"), ("How to use", "/how-to-use/")])
 
 # ---------------------------------------------------------------- downloads
@@ -1073,6 +1136,10 @@ def main():
     print(f"built {len(PAGES)} item pages ({len({x['slug'] for x in AI})} prompt pages, {N_APPS} app commands), {len(SITEMAP)} sitemap URLs -> {FINAL}")
     print(f"prompts with a real answer: {n_ans}/{N_PROMPTS}; short titles: {sum(1 for x in AI if (x['cmd'], x['edition']) in SHORT)}/{N_PROMPTS}")
     for l in CALM_LOG: print("note:", l)
+    rep = ROOT / "work" / "epic" / "calm-v3" / "shortcut_versions_live.json"
+    rep.write_text(json.dumps(SC_REPORT, indent=1, ensure_ascii=False))
+    from collections import Counter
+    print("shortcut versions:", dict(Counter(r["status"] for r in SC_REPORT)), "->", rep)
 
 if __name__ == "__main__":
     main()
